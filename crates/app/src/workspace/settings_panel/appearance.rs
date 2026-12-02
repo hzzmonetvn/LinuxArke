@@ -156,6 +156,7 @@ pub(super) fn draw(p: &Page<'_>, cx: &mut Context<SettingsPanel>) -> Vec<AnyElem
                     (Language::De, t!("settings.language_de")),
                     (Language::Es, t!("settings.language_es")),
                     (Language::PtBr, t!("settings.language_pt_br")),
+                    (Language::Vi, t!("settings.language_vi")),
                 ],
                 s.language,
                 |st, v| st.language = v,

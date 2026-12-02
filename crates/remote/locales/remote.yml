@@ -8,6 +8,7 @@ remote.no_host:
   es: No se encuentra el servidor %{host}
   pt-BR: Não foi possível encontrar o servidor %{host}
   ja: サーバー %{host} が見つかりません
+  vi: "Không tìm thấy máy chủ %{host}"
 remote.unreachable:
   en: "Can't connect to %{host}; check the address and port"
   zh-TW: "無法連線到 %{host}，請檢查位址和連接埠"
@@ -16,6 +17,7 @@ remote.unreachable:
   es: No se puede conectar con %{host}; compruebe la dirección y el puerto
   pt-BR: Não foi possível conectar a %{host}; verifique o endereço e a porta
   ja: "%{host} に接続できません。アドレスとポートを確認してください"
+  vi: "Không thể kết nối tới %{host}; hãy kiểm tra địa chỉ và port"
 remote.timeout:
   en: "The server isn't responding"
   zh-TW: "伺服器沒有回應"
@@ -24,6 +26,7 @@ remote.timeout:
   es: El servidor no responde
   pt-BR: O servidor não está respondendo
   ja: サーバーが応答しません
+  vi: Máy chủ không phản hồi
 remote.lost:
   en: The connection to the server was lost
   zh-TW: 與伺服器的連線中斷了
@@ -32,6 +35,7 @@ remote.lost:
   es: Se perdió la conexión con el servidor
   pt-BR: A conexão com o servidor foi perdida
   ja: サーバーとの接続が切断されました
+  vi: Đã mất kết nối với máy chủ
 remote.needs_login:
   en: You need to sign in to this server
   zh-TW: 需要登入這台伺服器
@@ -40,6 +44,7 @@ remote.needs_login:
   es: Debe iniciar sesión en este servidor
   pt-BR: É preciso entrar neste servidor
   ja: このサーバーにサインインする必要があります
+  vi: Bạn cần đăng nhập vào máy chủ này
 remote.login_failed:
   en: The user name or password is incorrect
   zh-TW: 使用者名稱或密碼不正確
@@ -48,6 +53,7 @@ remote.login_failed:
   es: El nombre de usuario o la contraseña son incorrectos
   pt-BR: O nome de usuário ou a senha está incorreto
   ja: ユーザー名またはパスワードが正しくありません
+  vi: Tên đăng nhập hoặc mật khẩu không đúng
 remote.host_unknown:
   en: "First connection to this server. Check that its key fingerprint is %{fingerprint}"
   zh-TW: "第一次連線到這台伺服器，請確認它的金鑰指紋是 %{fingerprint}"
@@ -56,6 +62,7 @@ remote.host_unknown:
   es: Primera conexión a este servidor. Compruebe que la huella digital de su clave sea %{fingerprint}
   pt-BR: Primeira conexão com este servidor. Confirme que a impressão digital da chave é %{fingerprint}
   ja: このサーバーへの初回接続です。キーのフィンガープリントが %{fingerprint} であることを確認してください
+  vi: "Kết nối lần đầu tới máy chủ này. Hãy kiểm tra fingerprint khóa là %{fingerprint}"
 remote.host_changed:
   en: "The key of %{host} has changed. Someone may be intercepting the connection; Arke did not connect"
   zh-TW: "%{host} 的金鑰變了，可能有人在攔截連線，Arke 沒有連線"
@@ -64,6 +71,7 @@ remote.host_changed:
   es: La clave de %{host} ha cambiado. Alguien puede estar interceptando la conexión; Arke no se conectó
   pt-BR: A chave de %{host} mudou. Alguém pode estar interceptando a conexão; o Arke não se conectou
   ja: "%{host} のキーが変更されました。接続が傍受されている可能性があるため、Arke は接続しませんでした"
+  vi: "Khóa của %{host} đã thay đổi. Có thể ai đó đang chặn kết nối; Arke đã ngắt kết nối"
 remote.insecure:
   en: "The password would go unencrypted over http; sign in to allow it"
   zh-TW: "密碼會以 http 明文傳送，登入時可選擇允許"
@@ -72,6 +80,7 @@ remote.insecure:
   es: La contraseña viajaría sin cifrar por http; inicie sesión para permitirlo
   pt-BR: A senha iria sem criptografia por http; entre para permitir
   ja: パスワードが http で暗号化されずに送信されます。許可するにはサインインしてください
+  vi: Mật khẩu sẽ được gửi không mã hóa qua http; hãy đăng nhập để cho phép
 remote.bad_key:
   en: "Can't use the key file: %{reason}"
   zh-TW: "無法使用金鑰檔：%{reason}"
@@ -80,6 +89,7 @@ remote.bad_key:
   es: "No se puede usar el archivo de clave: %{reason}"
   pt-BR: "Não foi possível usar o arquivo de chave: %{reason}"
   ja: "キー ファイルを使用できません: %{reason}"
+  vi: "Không thể dùng tệp khóa: %{reason}"
 remote.not_found:
   en: The item was not found on the server
   zh-TW: 伺服器上找不到這個項目
@@ -88,6 +98,7 @@ remote.not_found:
   es: No se encontró el elemento en el servidor
   pt-BR: O item não foi encontrado no servidor
   ja: サーバー上に項目が見つかりません
+  vi: Không tìm thấy mục này trên máy chủ
 remote.denied:
   en: The server denied access
   zh-TW: 伺服器拒絕存取
@@ -96,6 +107,7 @@ remote.denied:
   es: El servidor denegó el acceso
   pt-BR: O servidor negou o acesso
   ja: サーバーがアクセスを拒否しました
+  vi: Máy chủ từ chối truy cập
 remote.exists:
   en: An item with that name already exists
   zh-TW: 已有同名的項目
@@ -104,6 +116,7 @@ remote.exists:
   es: Ya existe un elemento con ese nombre
   pt-BR: Já existe um item com esse nome
   ja: その名前の項目が既に存在します
+  vi: Đã có một mục trùng tên
 remote.too_large:
   en: Too large to preview from the server
   zh-TW: 檔案太大，無法從伺服器預覽
@@ -112,6 +125,7 @@ remote.too_large:
   es: Demasiado grande para la vista previa desde el servidor
   pt-BR: Grande demais para visualizar a partir do servidor
   ja: 大きすぎてサーバーからプレビューできません
+  vi: Quá lớn để xem trước từ máy chủ
 remote.cancelled:
   en: Cancelled
   zh-TW: 已取消
@@ -120,6 +134,7 @@ remote.cancelled:
   es: Cancelado
   pt-BR: Cancelado
   ja: キャンセルしました
+  vi: Đã hủy
 remote.server:
   en: "The server reported an error: %{reason}"
   zh-TW: "伺服器回報錯誤：%{reason}"
@@ -128,6 +143,7 @@ remote.server:
   es: "El servidor informó de un error: %{reason}"
   pt-BR: "O servidor relatou um erro: %{reason}"
   ja: "サーバーがエラーを報告しました: %{reason}"
+  vi: "Máy chủ báo lỗi: %{reason}"
 remote.cert:
   en: "The server's certificate isn't trusted"
   zh-TW: 伺服器的憑證不受信任
@@ -136,6 +152,7 @@ remote.cert:
   es: El certificado del servidor no es de confianza
   pt-BR: O certificado do servidor não é confiável
   ja: サーバーの証明書は信頼されていません
+  vi: Chứng chỉ của máy chủ không đáng tin cậy
 remote.read_only:
   en: Arke can only read from phones for now
   zh-TW: Arke 目前只能讀取手機上的檔案
@@ -144,6 +161,7 @@ remote.read_only:
   es: Por ahora Arke solo puede leer de los teléfonos
   pt-BR: Por enquanto o Arke só consegue ler de celulares
   ja: 現在、Arke はスマートフォンからの読み取りにのみ対応しています
+  vi: Hiện tại Arke chỉ hỗ trợ đọc dữ liệu từ điện thoại
 remote.locked:
   en: The phone denied access. Unlock it and choose File transfer on it
   zh-TW: 手機拒絕存取。請解鎖手機，並在手機上選擇「檔案傳輸」
@@ -152,6 +170,7 @@ remote.locked:
   es: El teléfono denegó el acceso. Desbloquéalo y elige Transferencia de archivos en él
   pt-BR: O celular negou o acesso. Desbloqueie-o e escolha Transferência de arquivos nele
   ja: スマートフォンがアクセスを拒否しました。ロックを解除し、スマートフォンで「ファイル転送」を選んでください
+  vi: Điện thoại đã từ chối truy cập. Hãy mở khóa điện thoại và chọn Truyền tệp (File transfer)
 remote.device_gone:
   en: The device was disconnected
   zh-TW: 裝置已中斷連線
@@ -160,3 +179,4 @@ remote.device_gone:
   es: El dispositivo se desconectó
   pt-BR: O dispositivo foi desconectado
   ja: デバイスの接続が切れました
+  vi: Thiết bị đã ngắt kết nối

@@ -290,14 +290,14 @@ nav.refresh:
   ja: 最新の情報に更新 (F5)
   vi: Làm mới (F5)
 path.placeholder:
-  en: Type a path, e.g. C:\Windows or %USERPROFILE%
-  zh-TW: 輸入路徑，例如 C:\Windows 或 %USERPROFILE%
-  zh-CN: 输入路径，例如 C:\Windows 或 %USERPROFILE%
-  de: "Pfad eingeben, z. B. C:\\Windows oder %USERPROFILE%"
-  es: "Escriba una ruta, p. ej. C:\\Windows o %USERPROFILE%"
-  pt-BR: "Digite um caminho, por exemplo C:\\Windows ou %USERPROFILE%"
-  ja: "パスを入力（例: C:\\Windows、%USERPROFILE%）"
-  vi: "Nhập đường dẫn, vd. C:\\Windows hoặc %USERPROFILE%"
+  en: Type a path, e.g. /home or ~
+  zh-TW: 輸入路徑，例如 /home 或 ~
+  zh-CN: 输入路径，例如 /home 或 ~
+  de: Pfad eingeben, z. B. /home oder ~
+  es: Escriba una ruta, p. ej. /home o ~
+  pt-BR: Digite um caminho, por exemplo /home ou ~
+  ja: "パスを入力（例: /home、~）"
+  vi: Nhập đường dẫn, vd. /home hoặc ~
 filter.placeholder:
   en: Search (Ctrl+F)
   zh-TW: 搜尋（Ctrl+F）
@@ -1345,14 +1345,14 @@ settings.theme:
   ja: テーマ
   vi: Chủ đề
 settings.theme_desc:
-  en: "Light, dark, or follow Windows"
-  zh-TW: "淺色、深色，或跟隨 Windows"
-  zh-CN: "浅色、深色，或跟随 Windows"
-  de: Hell, dunkel oder wie Windows
-  es: Claro, oscuro o el de Windows
-  pt-BR: Claro, escuro ou seguir o Windows
-  ja: ライト、ダーク、または Windows に合わせる
-  vi: Sáng, tối hoặc theo Windows
+  en: Light, dark, or follow system
+  zh-TW: 淺色、深色，或跟隨系統
+  zh-CN: 浅色、深色，或跟随系统
+  de: Hell, dunkel oder wie das System
+  es: Claro, oscuro o según el sistema
+  pt-BR: Claro, escuro ou seguir o sistema
+  ja: ライト、ダーク、またはシステムに合わせる
+  vi: Sáng, tối hoặc theo hệ thống
 settings.theme_system:
   en: System
   zh-TW: "跟隨系統"
@@ -1471,14 +1471,14 @@ settings.accent_desc:
   ja: 選択、フォーカス、ボタン
   vi: Vùng chọn, tiêu điểm và nút bấm
 settings.accent_windows:
-  en: Windows
-  zh-TW: "跟隨 Windows"
-  zh-CN: 跟随 Windows
-  de: Windows
-  es: Windows
-  pt-BR: Windows
-  ja: Windows
-  vi: Windows
+  en: System
+  zh-TW: 跟隨系統
+  zh-CN: 跟随系统
+  de: System
+  es: Sistema
+  pt-BR: Sistema
+  ja: システム
+  vi: Hệ thống
 settings.custom:
   en: Custom
   zh-TW: 自訂
@@ -2155,14 +2155,14 @@ openwith.remove:
   ja: 削除
   vi: Gỡ bỏ
 menupref.pinned_title:
-  en: Pinned Windows commands
-  zh-TW: 釘到主選單的 Windows 命令
-  zh-CN: 固定到主菜单的 Windows 命令
-  de: Angeheftete Windows-Befehle
-  es: Comandos de Windows anclados
-  pt-BR: Comandos do Windows fixados
-  ja: ピン留めした Windows コマンド
-  vi: Lệnh Windows đã ghim
+  en: Pinned system commands
+  zh-TW: 釘到主選單的系統命令
+  zh-CN: 固定到主菜单的系统命令
+  de: Angeheftete Systembefehle
+  es: Comandos del sistema anclados
+  pt-BR: Comandos do sistema fixados
+  ja: ピン留めしたシステム コマンド
+  vi: Lệnh hệ thống đã ghim
 menupref.pinned_desc:
   en: "In More options, click the pin next to a command or submenu to show it in the main menu"
   zh-TW: "在「更多選項」中按命令或子選單旁的圖釘，就會顯示在主選單"
@@ -2254,14 +2254,14 @@ menupref.blank:
   ja: フォルダーの空白部分
   vi: Trên vùng trống trong thư mục
 menupref.more_note:
-  en: "The original Windows menu"
-  zh-TW: "Windows 原本的右鍵選單"
-  zh-CN: "Windows 原来的右键菜单"
-  de: Das ursprüngliche Windows-Menü
-  es: El menú original de Windows
-  pt-BR: O menu original do Windows
-  ja: 元の Windows メニュー
-  vi: Menu gốc của Windows
+  en: The system context menu
+  zh-TW: 系統右鍵選單
+  zh-CN: 系统右键菜单
+  de: Das Systemkontextmenü
+  es: El menú contextual del sistema
+  pt-BR: O menu de contexto do sistema
+  ja: システムのコンテキスト メニュー
+  vi: Menu ngữ cảnh hệ thống
 report.title:
   en: Report a problem
   zh-TW: 回報問題
@@ -2371,14 +2371,14 @@ report.settings:
   ja: 設定
   vi: Cài đặt
 report.shell:
-  en: "Open folders in Arke and Win+E"
-  zh-TW: "用 Arke 開啟資料夾與 Win+E"
-  zh-CN: "用 Arke 打开文件夹与 Win+E"
-  de: Ordner in Arke öffnen und Win+E
-  es: Abrir carpetas en Arke y Win+E
-  pt-BR: Abrir pastas no Arke e Win+E
-  ja: Arke でフォルダーを開く / Win+E
-  vi: Mở thư mục trong Arke và Win+E
+  en: Open folders in Arke
+  zh-TW: 用 Arke 開啟資料夾
+  zh-CN: 用 Arke 打开文件夹
+  de: Ordner in Arke öffnen
+  es: Abrir carpetas en Arke
+  pt-BR: Abrir pastas no Arke
+  ja: Arke でフォルダーを開く
+  vi: Mở thư mục trong Arke
 report.log:
   en: Recent log
   zh-TW: 最近的記錄
@@ -2605,14 +2605,14 @@ update.rolled_back:
   ja: 新しいバージョンを起動できませんでした（ウイルス対策ソフトがブロックした可能性があります）。Arke はこのバージョンのままです。ウイルス対策ソフトで arke.exe を許可してから、もう一度更新してください。(%{error})
   vi: "phiên bản mới không thể khởi chạy (có thể phần mềm diệt virus đã chặn), nên Arke giữ nguyên phiên bản này. Hãy cho phép arke.exe trong phần mềm diệt virus rồi cập nhật lại. (%{error})"
 update.setup_canceled:
-  en: "the installer stopped before installing (for example, the Windows approval prompt was declined), so Arke stays on this version. Update again to retry."
-  zh-TW: 安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」），Arke 維持在目前版本。再更新一次即可重試。
-  zh-CN: 安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”），Arke 保持在当前版本。再更新一次即可重试。
-  de: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Windows-Bestätigung abgelehnt wurde); Arke bleibt auf dieser Version. Aktualisieren Sie erneut, um es noch einmal zu versuchen.
-  es: el instalador se detuvo antes de instalar (por ejemplo, se rechazó el aviso de aprobación de Windows), por lo que Arke se queda en esta versión. Actualice de nuevo para reintentar.
-  pt-BR: o instalador parou antes de instalar (por exemplo, a solicitação de aprovação do Windows foi recusada), então o Arke permanece nesta versão. Atualize novamente para tentar de novo.
-  ja: インストールの前にインストーラーが停止しました（Windows の承認画面が拒否された場合など）。Arke はこのバージョンのままです。もう一度更新してください。
-  vi: "trình cài đặt đã dừng trước khi cài (ví dụ: hộp thoại cấp quyền Windows bị từ chối), nên Arke giữ nguyên phiên bản này. Hãy cập nhật lại để thử lại."
+  en: the installer stopped before installing (for example, the system authorization prompt was declined), so Arke stays on this version. Update again to retry.
+  zh-TW: 安裝程式在安裝前就結束了（例如系統權限確認被拒絕），Arke 維持在目前版本。再更新一次即可重試。
+  zh-CN: 安装程序在安装前就退出了（例如系统权限确认被拒绝），Arke 保持在当前版本。再更新一次即可重试。
+  de: das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Systemabfrage abgelehnt wurde); Arke bleibt auf dieser Version. Aktualisieren Sie erneut, um es noch einmal zu versuchen.
+  es: el instalador se detuvo antes de instalar (por ejemplo, se rechazó la solicitud de autorización del sistema), por lo que Arke se queda en esta versión. Actualice de nuevo para reintentar.
+  pt-BR: o instalador parou antes de instalar (por exemplo, a solicitação de autorização do sistema foi recusada), então o Arke permanece nesta versão. Atualize novamente para tentar de novo.
+  ja: インストールの前にインストーラーが停止しました（システムの承認画面が拒否された場合など）。Arke はこのバージョンのままです。もう一度更新してください。
+  vi: "trình cài đặt đã dừng trước khi cài (ví dụ: hộp thoại cấp quyền hệ thống bị từ chối), nên Arke giữ nguyên phiên bản này. Hãy cập nhật lại để thử lại."
 update.canceled_short:
   en: Not updated
   zh-TW: 未更新
@@ -2623,14 +2623,14 @@ update.canceled_short:
   ja: 未更新
   vi: Chưa cập nhật
 update.canceled:
-  en: "%{version} wasn't installed: the installer stopped before installing (for example, the Windows approval prompt was declined). Arke stays on this version."
-  zh-TW: 沒有安裝 %{version}：安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」）。Arke 維持在目前版本。
-  zh-CN: 没有安装 %{version}：安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”）。Arke 保持在当前版本。
-  de: "%{version} wurde nicht installiert: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Windows-Bestätigung abgelehnt wurde). Arke bleibt auf dieser Version."
-  es: "%{version} no se instaló: el instalador se detuvo antes de instalar (por ejemplo, se rechazó el aviso de aprobación de Windows). Arke se queda en esta versión."
-  pt-BR: "%{version} não foi instalada: o instalador parou antes de instalar (por exemplo, a solicitação de aprovação do Windows foi recusada). O Arke permanece nesta versão."
-  ja: "%{version} はインストールされませんでした。インストールの前にインストーラーが停止しました（Windows の承認画面が拒否された場合など）。Arke はこのバージョンのままです。"
-  vi: "Chưa cài đặt %{version}: trình cài đặt đã dừng trước khi cài (ví dụ: hộp thoại cấp quyền Windows bị từ chối). Arke giữ nguyên phiên bản này."
+  en: "%{version} wasn't installed: the installer stopped before installing (for example, the system authorization prompt was declined). Arke stays on this version."
+  zh-TW: "沒有安裝 %{version}：安裝程式在安裝前就結束了（例如系統權限確認被拒絕）。Arke 維持在目前版本。"
+  zh-CN: "没有安装 %{version}：安装程序在安装前就退出了（例如系统权限确认被拒绝）。Arke 保持在当前版本。"
+  de: "%{version} wurde nicht installiert: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Systemabfrage abgelehnt wurde). Arke bleibt auf dieser Version."
+  es: "%{version} no se instaló: el instalador se detuvo antes de instalar (por ejemplo, se rechazó la solicitud de autorización del sistema). Arke se queda en esta versión."
+  pt-BR: "%{version} não foi instalada: o instalador parou antes de instalar (por exemplo, a solicitação de autorização do sistema foi recusada). O Arke permanece nesta versão."
+  ja: "%{version} はインストールされませんでした。インストールの前にインストーラーが停止しました（システムの承認画面が拒否された場合など）。Arke はこのバージョンのままです。"
+  vi: "Chưa cài đặt %{version}: trình cài đặt đã dừng trước khi cài (ví dụ: hộp thoại cấp quyền hệ thống bị từ chối). Arke giữ nguyên phiên bản này."
 update.retry:
   en: Try again
   zh-TW: 再試一次
@@ -3289,14 +3289,14 @@ settings.last_tab_home:
   ja: ホームを開く
   vi: Mở Trang chính
 settings.portable:
-  en: "Portable mode: everything stays in the data folder next to arke.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
-  zh-TW: "可攜模式：所有檔案都放在 arke.exe 旁的 data 資料夾，所以會寫入 Windows 的選項（開始功能表、開機啟動、資料夾接管、搜尋服務）都已關閉。"
-  zh-CN: "便携模式：所有文件都放在 arke.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
-  de: "Portabler Modus: Alles bleibt im Ordner data neben arke.exe, daher sind die Optionen, die in Windows schreiben würden (Startmenü, Autostart, Ordnerübernahme, Suchdienst), aus."
-  es: "Modo portátil: todo queda en la carpeta data junto a arke.exe, así que las opciones que escribirían en Windows (menú Inicio, inicio automático, gestión de carpetas, servicio de búsqueda) están desactivadas."
-  pt-BR: "Modo portátil: tudo fica na pasta data ao lado do arke.exe, então as opções que gravariam no Windows (menu Iniciar, inicialização, tratamento de pastas, serviço de pesquisa) estão desativadas."
-  ja: "ポータブルモード: すべてのファイルは arke.exe の隣の data フォルダーに保存されるため、Windows に書き込む設定（スタートメニュー、自動起動、フォルダーの引き継ぎ、検索サービス）はオフです。"
-  vi: "Chế độ di động: mọi dữ liệu nằm trong thư mục data cạnh arke.exe, nên các tùy chọn ghi vào Windows (menu Start, khởi động cùng hệ thống, xử lý thư mục, dịch vụ tìm kiếm) đều tắt."
+  en: "Portable mode: everything stays in the data folder next to arke, so options that write to the system (application menu, startup, folder handling) are off."
+  zh-TW: 可攜模式：所有檔案都放在 arke 旁的 data 資料夾，所以會寫入系統的選項（應用程式選單、開機啟動、資料夾接管）都已關閉。
+  zh-CN: 便携模式：所有文件都放在 arke 旁的 data 文件夹，所以会写入系统的选项（应用菜单、开机启动、文件夹接管）都已关闭。
+  de: "Portabler Modus: Alles bleibt im Ordner data neben arke, daher sind Optionen, die ins System schreiben würden (Anwendungsmenü, Autostart, Ordnerübernahme), aus."
+  es: "Modo portátil: todo queda en la carpeta data junto a arke, así que las opciones que escribirían en el sistema (menú de aplicaciones, inicio automático, gestión de carpetas) están desactivadas."
+  pt-BR: "Modo portátil: tudo fica na pasta data ao lado de arke, então as opções que gravariam no sistema (menu de aplicativos, inicialização, tratamento de pastas) estão desativadas."
+  ja: "ポータブルモード: すべてのファイルは arke の隣の data フォルダーに保存されるため、システムに書き込む設定（アプリ メニュー、自動起動、フォルダーの引き継ぎ）はオフです。"
+  vi: "Chế độ di động: mọi dữ liệu nằm trong thư mục data cạnh arke, nên các tùy chọn ghi vào hệ thống (menu ứng dụng, khởi động cùng hệ thống, xử lý thư mục) đều tắt."
 settings.sidebar_peek:
   en: Open the collapsed sidebar when the pointer rests on it
   zh-TW: 收起的側邊欄在滑鼠停住時展開
@@ -3874,14 +3874,14 @@ settings.size_units:
   ja: ファイル サイズの単位
   vi: Đơn vị kích thước tệp
 settings.size_units_binary:
-  en: "1 KB = 1024 bytes (like Windows)"
-  zh-TW: "1 KB = 1024 位元組（同 Windows）"
-  zh-CN: "1 KB = 1024 字节（与 Windows 相同）"
-  de: 1 KB = 1024 Bytes (wie Windows)
-  es: 1 KB = 1024 bytes (como Windows)
-  pt-BR: 1 KB = 1024 bytes (como no Windows)
-  ja: 1 KB = 1024 バイト (Windows と同じ)
-  vi: "1 KB = 1024 byte (giống Windows)"
+  en: "1 KB = 1024 bytes (binary)"
+  zh-TW: "1 KB = 1024 位元組（二進位）"
+  zh-CN: "1 KB = 1024 字节（二进制）"
+  de: "1 KB = 1024 Bytes (binär)"
+  es: "1 KB = 1024 bytes (binario)"
+  pt-BR: "1 KB = 1024 bytes (binário)"
+  ja: "1 KB = 1024 バイト (2進)"
+  vi: "1 KB = 1024 byte (nhị phân)"
 settings.size_units_decimal:
   en: "1 KB = 1000 bytes"
   zh-TW: "1 KB = 1000 位元組"
@@ -3892,14 +3892,14 @@ settings.size_units_decimal:
   ja: 1 KB = 1000 バイト
   vi: "1 KB = 1000 byte"
 settings.autostart:
-  en: "Start when I sign in to Windows"
-  zh-TW: "登入 Windows 時啟動"
-  zh-CN: "登录 Windows 时启动"
-  de: Beim Anmelden an Windows starten
-  es: Iniciar al iniciar sesión en Windows
-  pt-BR: Iniciar quando eu entrar no Windows
-  ja: Windows にサインインしたときに起動
-  vi: Khởi chạy khi tôi đăng nhập Windows
+  en: Start when I sign in
+  zh-TW: 登入時自動啟動
+  zh-CN: 登录时自动启动
+  de: Beim Anmelden starten
+  es: Iniciar al iniciar sesión
+  pt-BR: Iniciar ao entrar na sessão
+  ja: サインイン時に起動
+  vi: Khởi chạy khi đăng nhập
 settings.autostart_desc:
   en: "Waits in the background without a window"
   zh-TW: "在背景待命，不開視窗"
@@ -3946,14 +3946,14 @@ settings.takeover:
   ja: フォルダーを Arke で開く
   vi: Mở thư mục trong Arke
 settings.takeover_desc:
-  en: "Registers Arke as the folder handler for this Windows account, so \"Show in folder\" in other apps opens Arke too. Turn it off to undo it"
-  zh-TW: "將 Arke 登錄為這個 Windows 帳戶的資料夾開啟程式，其他程式的「在資料夾中顯示」也會開 Arke，關閉即還原"
-  zh-CN: "将 Arke 注册为这个 Windows 账户的文件夹打开程序，其他程序的“在文件夹中显示”也会打开 Arke，关闭即还原"
-  de: Registriert Arke als Ordner-Handler für dieses Windows-Konto, sodass „Im Ordner anzeigen“ in anderen Apps ebenfalls Arke öffnet. Zum Rückgängigmachen ausschalten
-  es: Registra Arke como controlador de carpetas de esta cuenta de Windows, de modo que «Mostrar en carpeta» en otras aplicaciones también abra Arke. Desactívelo para deshacerlo
-  pt-BR: "Registra o Arke como manipulador de pastas desta conta do Windows, para que \"Mostrar na pasta\" em outros aplicativos também abra o Arke. Desative para desfazer"
-  ja: この Windows アカウントのフォルダー ハンドラーとして Arke を登録し、他のアプリの「フォルダーを開く」でも Arke を開きます。オフにすると元に戻ります
-  vi: "Đăng ký Arke làm trình xử lý thư mục cho tài khoản Windows này, giúp \"Hiển thị trong thư mục\" ở ứng dụng khác cũng mở bằng Arke. Tắt để hoàn tác"
+  en: "Registers Arke as the folder handler for this Linux account, so \"Show in folder\" in other apps opens Arke too. Turn it off to undo it"
+  zh-TW: 將 Arke 登錄為這個 Linux 帳戶的資料夾開啟程式，其他程式的「在資料夾中顯示」也會開 Arke，關閉即還原
+  zh-CN: 将 Arke 注册为这个 Linux 账户的文件夹打开程序，其他程序的“在文件夹中显示”也会打开 Arke，关闭即还原
+  de: Registriert Arke als Ordner-Handler für dieses Linux-Konto, sodass „Im Ordner anzeigen“ in anderen Apps ebenfalls Arke öffnet. Zum Rückgängigmachen ausschalten
+  es: Registra Arke como controlador de carpetas de esta cuenta de Linux, de modo que «Mostrar en carpeta» en otras aplicaciones también abra Arke. Desactívelo para deshacerlo
+  pt-BR: "Registra o Arke como manipulador de pastas desta conta Linux, para que \"Mostrar na pasta\" em outros aplicativos também abra o Arke. Desative para desfazer"
+  ja: この Linux アカウントのフォルダー ハンドラーとして Arke を登録し、他のアプリの「フォルダーを開く」でも Arke を開きます。オフにすると元に戻ります
+  vi: "Đăng ký Arke làm trình xử lý thư mục cho tài khoản Linux này, giúp \"Hiển thị trong thư mục\" ở ứng dụng khác cũng mở bằng Arke. Tắt để hoàn tác"
 settings.single_window:
   en: "Single window"
   zh-TW: "單一視窗"
@@ -3964,14 +3964,14 @@ settings.single_window:
   ja: シングル ウィンドウ
   vi: Một cửa sổ duy nhất
 settings.single_window_desc:
-  en: "Folders from other apps, Win+E and starting Arke again add a tab to the window you used last. Off: each gets a new window"
-  zh-TW: "從其他程式開啟的資料夾、Win+E 和再次啟動 Arke 都加成最近使用視窗的分頁。關閉則每次都開新視窗"
-  zh-CN: "从其他程序打开的文件夹、Win+E 和再次启动 Arke 都加为最近使用窗口的标签页。关闭则每次都开新窗口"
-  de: "Ordner aus anderen Apps, Win+E und ein erneuter Start von Arke fügen dem zuletzt verwendeten Fenster eine Registerkarte hinzu. Aus: Jeweils ein neues Fenster"
-  es: "Las carpetas de otras aplicaciones, Win+E y volver a iniciar Arke añaden una pestaña a la última ventana usada. Desactivado: cada una abre una ventana nueva"
-  pt-BR: "Pastas de outros aplicativos, Win+E e iniciar o Arke novamente adicionam uma guia à última janela usada. Desativado: cada um abre uma nova janela"
-  ja: "他のアプリからのフォルダー、Win+E、Arke の再起動は、最後に使ったウィンドウにタブとして追加されます。オフ: それぞれ新しいウィンドウで開きます"
-  vi: "Thư mục từ ứng dụng khác, Win+E và khi mở lại Arke sẽ thêm tab vào cửa sổ dùng gần nhất. Tắt: mỗi lần mở một cửa sổ mới"
+  en: "Folders from other apps and starting Arke again add a tab to the window you used last. Off: each gets a new window"
+  zh-TW: 從其他程式開啟的資料夾與再次啟動 Arke 都加成最近使用視窗的分頁。關閉則每次都開新視窗
+  zh-CN: 从其他程序打开的文件夹与再次启动 Arke 都加为最近使用窗口的标签页。关闭则每次都开新窗口
+  de: "Ordner aus anderen Apps und ein erneuter Start von Arke fügen dem zuletzt verwendeten Fenster eine Registerkarte hinzu. Aus: Jeweils ein neues Fenster"
+  es: "Las carpetas de otras aplicaciones y volver a iniciar Arke añaden una pestaña a la última ventana usada. Desactivado: cada una abre una ventana nueva"
+  pt-BR: "Pastas de outros aplicativos e iniciar o Arke novamente adicionam uma guia à última janela usada. Desativado: cada um abre uma nova janela"
+  ja: "他のアプリからのフォルダーや Arke の再起動は、最後に使ったウィンドウにタブとして追加されます。オフ: それぞれ新しいウィンドウで開きます"
+  vi: "Thư mục từ ứng dụng khác và khi mở lại Arke sẽ thêm tab vào cửa sổ dùng gần nhất. Tắt: mỗi lần mở một cửa sổ mới"
 settings.win_e:
   en: "Win+E and the File Explorer icon open Arke too"
   zh-TW: "Win+E 和檔案總管圖示也開 Arke"
@@ -4054,14 +4054,14 @@ settings.fast_recycle:
   ja: 高速ごみ箱
   vi: Thùng rác nhanh
 settings.fast_recycle_desc:
-  en: "On local drives, big folders go to the Recycle Bin at once instead of Windows checking every file first. Restore works as usual; anything else is left to Windows"
-  zh-TW: "在本機磁碟上，大資料夾直接進回收筒，不用等 Windows 先逐一檢查每個檔案。還原方式不變，其他情況照樣交給 Windows"
-  zh-CN: "在本机磁盘上，大文件夹直接进回收站，不用等 Windows 先逐一检查每个文件。还原方式不变，其他情况照样交给 Windows"
-  de: Auf lokalen Laufwerken wandern große Ordner sofort in den Papierkorb, ohne dass Windows zuerst jede Datei prüft. Wiederherstellen funktioniert wie gewohnt; alles andere übernimmt Windows
-  es: En unidades locales, las carpetas grandes van a la Papelera de reciclaje de una vez, sin que Windows compruebe antes cada archivo. Restaurar funciona como siempre; el resto lo gestiona Windows
-  pt-BR: Em unidades locais, pastas grandes vão para a Lixeira de uma vez, em vez de o Windows verificar cada arquivo antes. Restaurar funciona normalmente; o resto fica com o Windows
-  ja: ローカル ドライブでは、Windows が全ファイルを確認する代わりに、大きなフォルダーをすぐごみ箱に移動します。復元は通常どおり。それ以外は Windows に任せます
-  vi: Trên ổ đĩa cục bộ, thư mục lớn được đưa vào Thùng rác ngay lập tức thay vì để Windows kiểm tra từng tệp trước. Khôi phục vẫn bình thường; các trường hợp khác giao lại cho Windows
+  en: On local drives, big folders go to the Trash at once instead of checking every file first. Restore works as usual; anything else is left to the system
+  zh-TW: 在本機磁碟上，大資料夾直接進垃圾桶，不用先逐一檢查每個檔案。還原方式不變，其他情況照樣交給系統
+  zh-CN: 在本机磁盘上，大文件夹直接进回收站，不用先逐一检查每个文件。还原方式不变，其他情况照样交给系统
+  de: Auf lokalen Laufwerken wandern große Ordner sofort in den Papierkorb, ohne zuerst jede Datei zu prüfen. Wiederherstellen funktioniert wie gewohnt; alles andere übernimmt das System
+  es: En unidades locales, las carpetas grandes van a la Papelera de una vez, sin comprobar antes cada archivo. Restaurar funciona como siempre; el resto lo gestiona el sistema
+  pt-BR: Em unidades locais, pastas grandes vão para a Lixeira de uma vez, sem verificar cada arquivo antes. Restaurar funciona normalmente; o resto fica com o sistema
+  ja: ローカル ドライブでは、全ファイルを確認する代わりに大きなフォルダーをすぐゴミ箱に移動します。復元は通常どおり。それ以外はシステムに任せます
+  vi: Trên ổ đĩa cục bộ, thư mục lớn được đưa vào Thùng rác ngay lập tức thay vì kiểm tra từng tệp trước. Khôi phục vẫn bình thường; các trường hợp khác giao lại cho hệ thống
 settings.fast_copy:
   en: "Fast copy"
   zh-TW: "快速複製"
@@ -4333,14 +4333,14 @@ settings.about:
   ja: バージョン情報
   vi: Giới thiệu
 settings.about_tagline:
-  en: A fast file explorer for Windows
-  zh-TW: 快速的 Windows 檔案總管
-  zh-CN: 快速的 Windows 文件管理器
-  de: Ein schneller Datei-Explorer für Windows
-  es: Un explorador de archivos rápido para Windows
-  pt-BR: Um explorador de arquivos rápido para Windows
-  ja: Windows 向けの高速なファイル エクスプローラー
-  vi: Trình quản lý tệp tốc độ cao cho Windows
+  en: A fast file explorer for Linux
+  zh-TW: 快速的 Linux 檔案總管
+  zh-CN: 快速的 Linux 文件管理器
+  de: Ein schneller Datei-Explorer für Linux
+  es: Un explorador de archivos rápido para Linux
+  pt-BR: Um explorador de arquivos rápido para Linux
+  ja: Linux 向けの高速なファイル エクスプローラー
+  vi: Trình quản lý tệp tốc độ cao cho Linux
 settings.version_line:
   en: "Version %{version}"
   zh-TW: "版本 %{version}"
@@ -4659,14 +4659,14 @@ list.blank_disc_hint:
   ja: Arke はまだディスクに書き込めません。
   vi: Arke chưa hỗ trợ ghi đĩa.
 list.burn_in_explorer:
-  en: Burn with File Explorer
-  zh-TW: 用檔案總管燒錄
-  zh-CN: 用文件资源管理器刻录
-  de: Mit Datei-Explorer brennen
-  es: Grabar con el Explorador de archivos
-  pt-BR: Gravar com o Explorador de Arquivos
-  ja: エクスプローラーで書き込む
-  vi: Ghi đĩa bằng File Explorer
+  en: Burn with system tool
+  zh-TW: 用系統工具燒錄
+  zh-CN: 用系统工具刻录
+  de: Mit Systemwerkzeug brennen
+  es: Grabar con la herramienta del sistema
+  pt-BR: Gravar com a ferramenta do sistema
+  ja: システム ツールで書き込む
+  vi: Ghi đĩa bằng công cụ hệ thống
 list.no_shares:
   en: No shared folders
   zh-TW: 沒有共用資料夾
@@ -4933,23 +4933,23 @@ menu.copy_path:
   ja: パスのコピー
   vi: Sao chép đường dẫn
 menu.open_in_explorer:
-  en: Open in Windows File Explorer
-  zh-TW: 在 Windows 檔案總管中開啟
-  zh-CN: 在 Windows 文件资源管理器中打开
-  de: Im Windows-Datei-Explorer öffnen
-  es: Abrir en el Explorador de archivos de Windows
-  pt-BR: Abrir no Explorador de Arquivos do Windows
-  ja: Windows エクスプローラーで開く
-  vi: Mở trong Windows File Explorer
+  en: Open in system file manager
+  zh-TW: 在系統檔案總管中開啟
+  zh-CN: 在系统文件管理器中打开
+  de: Im System-Dateimanager öffnen
+  es: Abrir en el gestor de archivos del sistema
+  pt-BR: Abrir no gerenciador de arquivos do sistema
+  ja: システムのファイル マネージャーで開く
+  vi: Mở trong trình quản lý tệp hệ thống
 menu.reveal_in_explorer:
-  en: Show in Windows File Explorer
-  zh-TW: 在 Windows 檔案總管中顯示
-  zh-CN: 在 Windows 文件资源管理器中显示
-  de: Im Windows-Datei-Explorer anzeigen
-  es: Mostrar en el Explorador de archivos de Windows
-  pt-BR: Mostrar no Explorador de Arquivos do Windows
-  ja: Windows エクスプローラーで表示
-  vi: Hiển thị trong Windows File Explorer
+  en: Show in default file manager
+  zh-TW: 在系統檔案總管中顯示
+  zh-CN: 在系统文件管理器中显示
+  de: Im externen Dateimanager anzeigen
+  es: Mostrar en el gestor de archivos del sistema
+  pt-BR: Mostrar no gerenciador de arquivos do sistema
+  ja: システムのファイル マネージャーで表示
+  vi: Hiển thị trong file manager hệ thống
 menu.open:
   en: Open
   zh-TW: 開啟
@@ -5698,14 +5698,14 @@ menu.unpin_command:
   ja: メイン メニューからピン留めを外す
   vi: Bỏ ghim khỏi menu chính
 menu.host_start_failed:
-  en: "Couldn't load the Windows menu: %{error}"
-  zh-TW: "無法載入 Windows 選單：%{error}"
-  zh-CN: "无法加载 Windows 菜单：%{error}"
-  de: "Windows-Menü konnte nicht geladen werden: %{error}"
-  es: "No se pudo cargar el menú de Windows: %{error}"
-  pt-BR: "Não foi possível carregar o menu do Windows: %{error}"
-  ja: "Windows のメニューを読み込めませんでした: %{error}"
-  vi: "Không thể tải menu Windows: %{error}"
+  en: "Couldn't load the system menu: %{error}"
+  zh-TW: "無法載入系統選單：%{error}"
+  zh-CN: "无法加载系统菜单：%{error}"
+  de: "Systemmenü konnte nicht geladen werden: %{error}"
+  es: "No se pudo cargar el menú del sistema: %{error}"
+  pt-BR: "Não foi possível carregar o menu do sistema: %{error}"
+  ja: "システム メニューを読み込めませんでした: %{error}"
+  vi: "Không thể tải menu hệ thống: %{error}"
 net.login_title:
   en: Sign in to the shared folder
   zh-TW: 登入共用資料夾
@@ -5788,14 +5788,14 @@ net.user:
   ja: ユーザー名
   vi: Tên người dùng
 net.user_optional:
-  en: User name (leave empty to use your Windows account)
-  zh-TW: "使用者名稱（使用目前的 Windows 帳戶則留空）"
-  zh-CN: 用户名（使用当前 Windows 帐户则留空）
-  de: Benutzername (leer lassen, um Ihr Windows-Konto zu verwenden)
-  es: Nombre de usuario (déjelo vacío para usar su cuenta de Windows)
-  pt-BR: Nome de usuário (deixe vazio para usar sua conta do Windows)
-  ja: ユーザー名（空欄の場合は Windows アカウントを使用）
-  vi: Tên người dùng (để trống để dùng tài khoản Windows của bạn)
+  en: User name (leave empty to use your system account)
+  zh-TW: 使用者名稱（使用目前的系統帳戶則留空）
+  zh-CN: 用户名（使用当前系统账户则留空）
+  de: Benutzername (leer lassen, um Ihr Systemkonto zu verwenden)
+  es: Nombre de usuario (déjelo vacío para usar su cuenta del sistema)
+  pt-BR: Nome de usuário (deixe vazio para usar sua conta do sistema)
+  ja: ユーザー名（空欄の場合はシステム アカウントを使用）
+  vi: Tên người dùng (để trống để dùng tài khoản hệ thống)
 net.user_hint:
   en: 'name, or DOMAIN\name'
   zh-TW: '名稱，或 網域\名稱'
@@ -5851,14 +5851,14 @@ net.password:
   ja: パスワード
   vi: Mật khẩu
 net.remember:
-  en: "Remember my credentials (kept by Windows)"
-  zh-TW: "記住我的認證（由 Windows 保存）"
-  zh-CN: "记住我的凭据（由 Windows 保存）"
-  de: Anmeldedaten speichern (von Windows verwaltet)
-  es: Recordar mis credenciales (las guarda Windows)
-  pt-BR: Lembrar minhas credenciais (guardadas pelo Windows)
-  ja: 資格情報を記憶する (Windows が保持)
-  vi: Ghi nhớ thông tin đăng nhập (do Windows lưu giữ)
+  en: Remember my credentials (kept by system)
+  zh-TW: 記住我的認證（由系統保存）
+  zh-CN: 记住我的凭据（由系统保存）
+  de: Anmeldedaten speichern (vom System verwaltet)
+  es: Recordar mis credenciales (las guarda el sistema)
+  pt-BR: Lembrar minhas credenciais (guardadas pelo sistema)
+  ja: 資格情報を記憶する (システムが保持)
+  vi: Ghi nhớ thông tin đăng nhập (do hệ thống lưu giữ)
 net.need_folder:
   en: 'Enter a shared folder, like \\server\share'
   zh-TW: "請輸入共用資料夾，例如 \\\\server\\share"
@@ -5896,14 +5896,14 @@ net.connecting:
   ja: 接続中…
   vi: Đang kết nối…
 net.use_system:
-  en: Use the Windows dialog…
-  zh-TW: "改用 Windows 對話方塊…"
-  zh-CN: "改用 Windows 对话框…"
-  de: Windows-Dialog verwenden…
-  es: Usar el cuadro de diálogo de Windows…
-  pt-BR: Usar a caixa de diálogo do Windows…
-  ja: Windows のダイアログを使う…
-  vi: Dùng hộp thoại Windows…
+  en: Use the system dialog…
+  zh-TW: 改用系統對話方塊…
+  zh-CN: 改用系统对话框…
+  de: Systemdialog verwenden…
+  es: Usar el cuadro de diálogo del sistema…
+  pt-BR: Usar a caixa de diálogo do sistema…
+  ja: システムのダイアログを使う…
+  vi: Dùng hộp thoại hệ thống…
 net.bad_login:
   en: The user name or password is wrong
   zh-TW: "使用者名稱或密碼不正確"
@@ -6265,32 +6265,32 @@ tray.update:
   ja: Arke %{version} に更新
   vi: "Cập nhật lên Arke %{version}"
 menu.host_blocked:
-  en: "The Windows menu was blocked (usually by antivirus)"
-  zh-TW: "Windows 選單遭到封鎖（通常是防毒軟體）"
-  zh-CN: "Windows 菜单被拦截了（通常是杀毒软件）"
-  de: Das Windows-Menü wurde blockiert (meist durch Antivirensoftware)
-  es: El menú de Windows fue bloqueado (normalmente por el antivirus)
-  pt-BR: O menu do Windows foi bloqueado (geralmente por antivírus)
-  ja: Windows のメニューがブロックされました（通常はウイルス対策ソフトによる）
-  vi: Menu Windows đã bị chặn (thường do phần mềm diệt virus)
+  en: The system menu was blocked
+  zh-TW: 系統選單遭到封鎖
+  zh-CN: 系统菜单被拦截
+  de: Das Systemmenü wurde blockiert
+  es: El menú del sistema fue bloqueado
+  pt-BR: O menu do sistema foi bloqueado
+  ja: システム メニューがブロックされました
+  vi: Menu hệ thống đã bị chặn
 menu.host_gone:
-  en: "The Windows menu closed; try again"
-  zh-TW: "Windows 選單已關閉，請再試一次"
-  zh-CN: "Windows 菜单已关闭，请重试"
-  de: Das Windows-Menü wurde geschlossen; erneut versuchen
-  es: El menú de Windows se cerró; inténtelo de nuevo
-  pt-BR: O menu do Windows foi fechado; tente novamente
-  ja: Windows のメニューが閉じました。もう一度お試しください
-  vi: Menu Windows đã đóng; hãy thử lại
+  en: The system menu closed; try again
+  zh-TW: 系統選單已關閉，請再試一次
+  zh-CN: 系统菜单已关闭，请重试
+  de: Das Systemmenü wurde geschlossen; erneut versuchen
+  es: El menú del sistema se cerró; inténtelo de nuevo
+  pt-BR: O menu do sistema foi fechado; tente novamente
+  ja: システム メニューが閉じました。もう一度お試しください
+  vi: Menu hệ thống đã đóng; hãy thử lại
 menu.host_timeout:
-  en: "The Windows menu took too long"
-  zh-TW: "Windows 選單回應逾時"
-  zh-CN: "Windows 菜单响应超时"
-  de: Das Windows-Menü hat zu lange gebraucht
-  es: El menú de Windows tardó demasiado
-  pt-BR: O menu do Windows demorou demais
-  ja: Windows のメニューの応答に時間がかかりすぎました
-  vi: Menu Windows phản hồi quá lâu
+  en: The system menu took too long
+  zh-TW: 系統選單回應逾時
+  zh-CN: 系统菜单响应超时
+  de: Das Systemmenü hat zu lange gebraucht
+  es: El menú del sistema tardó demasiado
+  pt-BR: O menu do sistema demorou demais
+  ja: システム メニューの応答に時間がかかりすぎました
+  vi: Menu hệ thống phản hồi quá lâu
 menu.load_failed:
   en: "Couldn't read: %{error}"
   zh-TW: 讀取失敗：%{error}
@@ -6301,32 +6301,32 @@ menu.load_failed:
   ja: "読み取れませんでした: %{error}"
   vi: "Không thể đọc: %{error}"
 menu.thread_start_failed:
-  en: "Couldn't load the Windows menu"
-  zh-TW: "無法載入 Windows 選單"
-  zh-CN: "无法加载 Windows 菜单"
-  de: Windows-Menü konnte nicht geladen werden
-  es: No se pudo cargar el menú de Windows
-  pt-BR: Não foi possível carregar o menu do Windows
-  ja: Windows のメニューを読み込めませんでした
-  vi: Không thể tải menu Windows
+  en: "Couldn't load the system menu"
+  zh-TW: 無法載入系統選單
+  zh-CN: 无法加载系统菜单
+  de: Systemmenü konnte nicht geladen werden
+  es: No se pudo cargar el menú del sistema
+  pt-BR: Não foi possível carregar o menu do sistema
+  ja: システム メニューを読み込めませんでした
+  vi: Không thể tải menu hệ thống
 menu.thread_gone:
-  en: "The Windows menu closed"
-  zh-TW: "Windows 選單已關閉"
-  zh-CN: "Windows 菜单已关闭"
-  de: Das Windows-Menü wurde geschlossen
-  es: El menú de Windows se cerró
-  pt-BR: O menu do Windows foi fechado
-  ja: Windows のメニューが閉じました
-  vi: Menu Windows đã đóng
+  en: The system menu closed
+  zh-TW: 系統選單已關閉
+  zh-CN: 系统菜单已关闭
+  de: Das Systemmenü wurde geschlossen
+  es: El menú del sistema se cerró
+  pt-BR: O menu do sistema foi fechado
+  ja: システム メニューが閉じました
+  vi: Menu hệ thống đã đóng
 menu.thread_no_reply:
-  en: "The Windows menu isn't responding"
-  zh-TW: "Windows 選單沒有回應"
-  zh-CN: "Windows 菜单没有响应"
-  de: Das Windows-Menü reagiert nicht
-  es: El menú de Windows no responde
-  pt-BR: O menu do Windows não está respondendo
-  ja: Windows のメニューが応答しません
-  vi: Menu Windows không phản hồi
+  en: "The system menu isn't responding"
+  zh-TW: 系統選單沒有回應
+  zh-CN: 系统菜单没有响应
+  de: Das Systemmenü reagiert nicht
+  es: El menú del sistema no responde
+  pt-BR: O menu do sistema não está respondendo
+  ja: システム メニューが応答しません
+  vi: Menu hệ thống không phản hồi
 menu.expired:
   en: This menu has expired; open it again
   zh-TW: 這個選單已經失效，請重新開啟
@@ -6987,14 +6987,14 @@ error.open_blocked:
   ja: "%{error}（ウイルス対策ソフトまたは会社のポリシーによりブロックされている可能性があります）"
   vi: "%{error} (có thể do phần mềm diệt virus hoặc chính sách công ty đang chặn)"
 error.reveal_failed:
-  en: "Couldn't open File Explorer: %{error}"
-  zh-TW: 無法開啟檔案總管：%{error}
-  zh-CN: 无法打开文件资源管理器：%{error}
-  de: "Datei-Explorer konnte nicht geöffnet werden: %{error}"
-  es: "No se pudo abrir el Explorador de archivos: %{error}"
-  pt-BR: "Não foi possível abrir o Explorador de Arquivos: %{error}"
-  ja: "エクスプローラーを開けませんでした: %{error}"
-  vi: "Không thể mở File Explorer: %{error}"
+  en: "Couldn't open file manager: %{error}"
+  zh-TW: "無法開啟系統檔案總管：%{error}"
+  zh-CN: "无法打开系统文件管理器：%{error}"
+  de: "Dateimanager konnte nicht geöffnet werden: %{error}"
+  es: "No se pudo abrir el gestor de archivos: %{error}"
+  pt-BR: "Não foi possível abrir o gerenciador de arquivos: %{error}"
+  ja: "ファイル マネージャーを開けませんでした: %{error}"
+  vi: "Không thể mở trình quản lý tệp: %{error}"
 error.system_menu_failed:
   en: "Couldn't show the system menu: %{error}"
   zh-TW: 無法顯示系統選單：%{error}
@@ -7538,14 +7538,14 @@ props.file_system:
   ja: ファイル システム
   vi: Hệ thống tệp
 props.windows_properties:
-  en: Windows properties…
-  zh-TW: Windows 內容…
-  zh-CN: Windows 属性…
-  de: Windows-Eigenschaften…
-  es: Propiedades de Windows…
-  pt-BR: Propriedades do Windows…
-  ja: Windows のプロパティ…
-  vi: Thuộc tính Windows…
+  en: System properties…
+  zh-TW: 系統內容…
+  zh-CN: 系统属性…
+  de: Systemeigenschaften…
+  es: Propiedades del sistema…
+  pt-BR: Propriedades do sistema…
+  ja: システムのプロパティ…
+  vi: Thuộc tính hệ thống…
 props.used_of:
   en: "%{used} used of %{total}"
   zh-TW: "已使用 %{used}，共 %{total}"
@@ -10838,23 +10838,23 @@ preview.sheets_n_other:
 
 # ─── Start menu (Settings > Startup, first-run card)
 settings.start_menu:
-  en: "Show Arke in the Start menu"
-  zh-TW: "在開始功能表顯示 Arke"
-  zh-CN: "在开始菜单中显示 Arke"
-  de: Arke im Startmenü anzeigen
-  es: Mostrar Arke en el menú Inicio
-  pt-BR: Mostrar o Arke no menu Iniciar
-  ja: スタート メニューに Arke を表示
-  vi: Hiển thị Arke trong menu Start
+  en: Show Arke in the application menu
+  zh-TW: 在應用程式選單顯示 Arke
+  zh-CN: 在应用菜单中显示 Arke
+  de: Arke im Anwendungsmenü anzeigen
+  es: Mostrar Arke en el menú de aplicaciones
+  pt-BR: Mostrar o Arke no menu de aplicativos
+  ja: アプリ メニューに Arke を表示
+  vi: Hiển thị Arke trong menu ứng dụng
 settings.start_menu_desc:
-  en: "A shortcut in your Start menu folder; follows Arke if you move it"
-  zh-TW: "在開始功能表資料夾放一個捷徑；搬動 Arke 時會跟著更新"
-  zh-CN: "在开始菜单文件夹放一个快捷方式；移动 Arke 后会自动更新"
-  de: Eine Verknüpfung in Ihrem Startmenüordner; folgt Arke, wenn Sie es verschieben
-  es: Un acceso directo en la carpeta del menú Inicio; sigue a Arke si lo mueve
-  pt-BR: Um atalho na pasta do menu Iniciar; acompanha o Arke se você o mover
-  ja: スタート メニュー フォルダーにショートカットを作成します。Arke を移動しても追従します
-  vi: Một shortcut trong thư mục Start menu; tự cập nhật theo Arke nếu bạn di chuyển ứng dụng
+  en: A desktop entry in your application menu; follows Arke if you move it
+  zh-TW: 在應用程式選單建立一個捷徑；搬動 Arke 時會跟著更新
+  zh-CN: 在应用菜单中创建一个快捷方式；移动 Arke 后会自动更新
+  de: Ein Eintrag in Ihrem Anwendungsmenü; folgt Arke, wenn Sie es verschieben
+  es: Una entrada en su menú de aplicaciones; sigue a Arke si lo mueve
+  pt-BR: Uma entrada no menu de aplicativos; acompanha o Arke se você o mover
+  ja: アプリ メニューにショートカットを作成します。Arke を移動しても追従します
+  vi: Một mục .desktop trong menu ứng dụng; tự cập nhật theo Arke nếu bạn di chuyển ứng dụng
 welcome.later_hint:
   en: "You can change this later in Settings › Startup"
   zh-TW: "之後可以在 設定 › 啟動 更改"
@@ -10903,14 +10903,14 @@ onboarding.source_desc:
   ja: "使い慣れた動作に合わせられます。あとから [設定] ですべて変更できます。"
   vi: Arke có thể hoạt động theo cách bạn đã quen. Mọi thứ đều có thể thay đổi sau trong Cài đặt.
 onboarding.from_explorer:
-  en: "Windows File Explorer"
-  zh-TW: "Windows 檔案總管"
-  zh-CN: "Windows 文件资源管理器"
-  de: "Windows-Datei-Explorer"
-  es: "Explorador de archivos"
-  pt-BR: "Explorador de Arquivos"
-  ja: "Windows エクスプローラー"
-  vi: Windows File Explorer
+  en: System file manager
+  zh-TW: 系統檔案總管
+  zh-CN: 系统文件管理器
+  de: System-Dateimanager
+  es: Gestor de archivos del sistema
+  pt-BR: Gerenciador de arquivos
+  ja: システム ファイル マネージャー
+  vi: Trình quản lý tệp hệ thống
 onboarding.pick_hint:
   en: "Or go on with Arke's own defaults."
   zh-TW: "也可以直接用 Arke 的預設值繼續。"
@@ -10993,23 +10993,23 @@ onboarding.connect_title:
   ja: "フォルダーを Arke で開きますか?"
   vi: "Mở thư mục bằng Arke?"
 onboarding.connect_desc:
-  en: "Choose how much of File Explorer's work Arke takes on."
-  zh-TW: "選擇要讓 Arke 接手多少檔案總管的工作。"
-  zh-CN: "选择让 Arke 接手多少文件资源管理器的工作。"
-  de: "Wählen Sie, wie viel Arke vom Datei-Explorer übernimmt."
-  es: "Elija cuánto del trabajo del Explorador de archivos asume Arke."
-  pt-BR: "Escolha quanto do trabalho do Explorador de Arquivos o Arke assume."
-  ja: "エクスプローラーの役割をどこまで Arke に任せるかを選びます。"
-  vi: Chọn mức độ mà Arke sẽ đảm nhiệm thay cho File Explorer.
+  en: "Choose how much of the system file manager's work Arke takes on."
+  zh-TW: 選擇要讓 Arke 接手多少系統檔案總管的工作。
+  zh-CN: 选择让 Arke 接手多少系统文件管理器的工作。
+  de: Wählen Sie, wie viel Arke vom System-Dateimanager übernimmt.
+  es: Elija cuánto del trabajo del gestor de archivos asume Arke.
+  pt-BR: Escolha quanto do trabalho do gerenciador de arquivos o Arke assume.
+  ja: システム ファイル マネージャーの役割をどこまで Arke に任せるかを選びます。
+  vi: Chọn mức độ mà Arke sẽ đảm nhiệm thay cho trình quản lý tệp hệ thống.
 onboarding.takeover_off:
-  en: "Keep File Explorer"
-  zh-TW: "繼續用檔案總管"
-  zh-CN: "继续使用文件资源管理器"
-  de: "Datei-Explorer behalten"
-  es: "Seguir con el Explorador de archivos"
-  pt-BR: "Manter o Explorador de Arquivos"
-  ja: "エクスプローラーのまま"
-  vi: Giữ File Explorer
+  en: Keep system file manager
+  zh-TW: 保留系統檔案總管
+  zh-CN: 保留系统文件管理器
+  de: System-Dateimanager behalten
+  es: Seguir con el gestor del sistema
+  pt-BR: Manter o gerenciador do sistema
+  ja: システムのままにする
+  vi: Giữ trình quản lý tệp hệ thống
 onboarding.takeover_off_desc:
   en: "Arke opens only when you start it"
   zh-TW: "只有你自己啟動時才開 Arke"
@@ -11029,23 +11029,23 @@ onboarding.takeover_folders_desc:
   ja: "ほかのアプリのフォルダーを Arke で開きます"
   vi: Thư mục từ các ứng dụng khác sẽ mở trong Arke
 onboarding.takeover_all:
-  en: "Also Win+E"
-  zh-TW: "連 Win+E 也是"
-  zh-CN: "包括 Win+E"
-  de: "Auch Win+E"
-  es: "También Win+E"
-  pt-BR: "Também Win+E"
-  ja: "Win+E も"
-  vi: Cả phím Win+E
+  en: Default handler
+  zh-TW: 設為預設程式
+  zh-CN: 设为默认程序
+  de: Als Standard setzen
+  es: Como predeterminado
+  pt-BR: Como padrão
+  ja: 既定に設定
+  vi: Đặt làm mặc định
 onboarding.takeover_all_desc:
-  en: "Win+E and the File Explorer icon open Arke too"
-  zh-TW: "Win+E 和檔案總管圖示也開 Arke"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
-  de: "Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Arke"
-  es: "Win+E y el icono del Explorador también abren Arke"
-  pt-BR: "Win+E e o ícone do Explorador também abrem o Arke"
-  ja: "Win+E とエクスプローラーのアイコンでも Arke を開きます"
-  vi: Win+E và biểu tượng File Explorer cũng sẽ mở Arke
+  en: Open folders and system file manager links in Arke
+  zh-TW: 使用 Arke 開啟資料夾與系統檔案總管連結
+  zh-CN: 使用 Arke 打开文件夹和系统文件管理器链接
+  de: Ordner und Links des Dateimanagers ebenfalls in Arke öffnen
+  es: Abrir carpetas y enlaces del gestor de archivos también en Arke
+  pt-BR: Abrir pastas e links do gerenciador de arquivos também no Arke
+  ja: フォルダーやファイル マネージャーの起動でも Arke を開きます
+  vi: Mở thư mục và liên kết trình quản lý tệp bằng Arke
 onboarding.registry_note:
   en: "Arke registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
   zh-TW: "Arke 只為你的帳戶登錄，位置在 HKEY_CURRENT_USER\\Software\\Classes。關閉時會原樣還原。"
@@ -11056,14 +11056,14 @@ onboarding.registry_note:
   ja: "Arke は HKEY_CURRENT_USER\\Software\\Classes に、このアカウントだけを対象に登録します。オフにすると元の状態にそのまま戻ります。"
   vi: "Arke chỉ đăng ký riêng cho tài khoản của bạn tại HKEY_CURRENT_USER\\Software\\Classes. Khi tắt đi, mọi thứ sẽ trở lại nguyên trạng ban đầu."
 onboarding.registry_none:
-  en: "Nothing changes in Windows."
-  zh-TW: "不會變更 Windows 的任何設定。"
-  zh-CN: "不会更改 Windows 的任何设置。"
-  de: "An Windows wird nichts geändert."
-  es: "No se cambia nada en Windows."
-  pt-BR: "Nada muda no Windows."
-  ja: "Windows の設定は何も変わりません。"
-  vi: Không có gì thay đổi trong Windows.
+  en: Nothing changes on Linux.
+  zh-TW: 不會變更 Linux 的任何設定。
+  zh-CN: 不会更改 Linux 的任何设置。
+  de: An Linux wird nichts geändert.
+  es: No se cambia nada en Linux.
+  pt-BR: Nada muda no Linux.
+  ja: Linux の設定は何も変わりません。
+  vi: Không có gì thay đổi trên Linux.
 onboarding.background_needed:
   en: "Needed to open folders in Arke"
   zh-TW: "用 Arke 開啟資料夾時必須開著"
@@ -11083,14 +11083,14 @@ onboarding.pins_title:
   ja: "クイック アクセスのフォルダーを取り込む"
   vi: Mang theo các thư mục Quick access
 onboarding.pins_desc:
-  en: "Folders pinned in File Explorer, added to your favorites. File Explorer stays as it is."
-  zh-TW: "把檔案總管裡釘選的資料夾加到最愛。檔案總管不會被更動。"
-  zh-CN: "把文件资源管理器中固定的文件夹添加到收藏夹。文件资源管理器不会被改动。"
-  de: "In Datei-Explorer angeheftete Ordner werden zu Ihren Favoriten. Datei-Explorer bleibt, wie er ist."
-  es: "Las carpetas ancladas en el Explorador de archivos se agregan a sus favoritos. El Explorador no cambia."
-  pt-BR: "Pastas fixadas no Explorador de Arquivos entram nos seus favoritos. O Explorador fica como está."
-  ja: "エクスプローラーでピン留めしたフォルダーをお気に入りに追加します。エクスプローラーは変更しません。"
-  vi: Các thư mục đã ghim trong File Explorer sẽ được thêm vào mục ưa thích của bạn. File Explorer vẫn giữ nguyên.
+  en: Bookmarks from your system file manager, added to your favorites. Existing bookmarks stay as they are.
+  zh-TW: 把系統檔案總管的書籤加到最愛。原本的書籤不會被更動。
+  zh-CN: 把系统文件管理器的书签添加到收藏夹。原有书签不会被改动。
+  de: Lesezeichen Ihres Dateimanagers werden zu Ihren Favoriten. Vorhandene Lesezeichen bleiben erhalten.
+  es: Los marcadores del gestor de archivos se agregan a sus favoritos. Los marcadores existentes no cambian.
+  pt-BR: Os favoritos do gerenciador de arquivos entram nos seus favoritos. Os existentes ficam como estão.
+  ja: システム ファイル マネージャーのブックマークをお気に入りに追加します。元の設定は変更しません。
+  vi: Các dấu trang từ trình quản lý tệp hệ thống sẽ được thêm vào mục ưa thích của bạn. Dấu trang cũ vẫn giữ nguyên.
 onboarding.pins_reading:
   en: "Reading Quick access…"
   zh-TW: "正在讀取快速存取…"
@@ -11101,14 +11101,14 @@ onboarding.pins_reading:
   ja: "クイック アクセスを読み込んでいます…"
   vi: Đang đọc Quick access…
 onboarding.pins_failed:
-  en: "File Explorer's Quick access couldn't be read."
-  zh-TW: "無法讀取檔案總管的快速存取。"
-  zh-CN: "无法读取文件资源管理器的快速访问。"
-  de: "Der Schnellzugriff von Datei-Explorer konnte nicht gelesen werden."
-  es: "No se pudo leer el Acceso rápido del Explorador de archivos."
-  pt-BR: "Não foi possível ler o Acesso rápido do Explorador de Arquivos."
-  ja: "エクスプローラーのクイック アクセスを読み込めませんでした。"
-  vi: Không thể đọc Quick access của File Explorer.
+  en: "System bookmarks couldn't be read."
+  zh-TW: 無法讀取系統書籤。
+  zh-CN: 无法读取系统书签。
+  de: Systemlesezeichen konnten nicht gelesen werden.
+  es: No se pudieron leer los marcadores del sistema.
+  pt-BR: Não foi possível ler os favoritos do sistema.
+  ja: システムのブックマークを読み込めませんでした。
+  vi: Không thể đọc dấu trang hệ thống.
 onboarding.pins_none:
   en: "Everything pinned there is already in your favorites."
   zh-TW: "那裡釘選的資料夾都已經在最愛裡了。"
@@ -12480,14 +12480,14 @@ access.copy_rel:
   ja: "V"
   vi: D
 access.reveal:
-  en: "X"
-  zh-TW: "X"
-  zh-CN: "X"
-  de: "X"
-  es: "W"
-  pt-BR: "W"
-  ja: "X"
-  vi: X
+  en: D
+  zh-TW: X
+  zh-CN: X
+  de: X
+  es: O
+  pt-BR: O
+  ja: X
+  vi: F
 access.props:
   en: "R"
   zh-TW: "R"
@@ -12606,14 +12606,14 @@ access.refresh:
   ja: "E"
   vi: M
 access.open_explorer:
-  en: "F"
-  zh-TW: "F"
-  zh-CN: "F"
-  de: "I"
-  es: "W"
-  pt-BR: "N"
-  ja: "F"
-  vi: F
+  en: F
+  zh-TW: F
+  zh-CN: F
+  de: I
+  es: B
+  pt-BR: N
+  ja: F
+  vi: R
 access.view:
   en: "V"
   zh-TW: "V"

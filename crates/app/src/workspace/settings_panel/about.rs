@@ -210,10 +210,13 @@ fn open_licenses() {
             .and_then(|()| std::fs::write(&path, crate::build_info::licenses_text()));
         match written {
             Ok(()) => {
+                #[cfg(windows)]
                 let _ = std::process::Command::new("rundll32.exe")
                     .arg("url.dll,FileProtocolHandler")
                     .arg(&path)
                     .spawn();
+                #[cfg(target_os = "linux")]
+                let _ = arke_platform::linux::open::open_path(&path);
             }
             Err(err) => log::warn!("writing {}: {err}", path.display()),
         }

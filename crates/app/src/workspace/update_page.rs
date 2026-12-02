@@ -354,9 +354,12 @@ pub(crate) fn open_url(url: &str, cx: &mut App) {
         let _ = cx;
         let url = url.to_string();
         crate::explorer::spawn_thread("open-url", move || {
+            #[cfg(windows)]
             let _ = std::process::Command::new("rundll32.exe")
                 .args(["url.dll,FileProtocolHandler", &url])
                 .spawn();
+            #[cfg(target_os = "linux")]
+            let _ = arke_platform::linux::open::open_path(std::path::Path::new(&url));
         });
     }
 }

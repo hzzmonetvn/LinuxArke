@@ -577,10 +577,6 @@ pub(crate) fn run_elevated(_exe: &Path, _args: &str) -> Result<u32, std::io::Err
     Err(std::io::Error::from(std::io::ErrorKind::Unsupported))
 }
 
-pub(crate) const fn windows_version() -> Option<(u32, u32, u32)> {
-    None
-}
-
 pub(crate) const fn drive_seeks(_root: &Path) -> bool {
     false
 }

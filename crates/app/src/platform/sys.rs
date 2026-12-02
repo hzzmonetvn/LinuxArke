@@ -244,5 +244,5 @@ pub(crate) use super::linux::{
     start_unelevated, supports_mica, sync_ui_settings, system_accent, system_display_locale,
     take_taskbar_identity, take_virtual_drop, text_locale, trim_working_set, ui_locale,
     update_jump_list, user_locale_name, wait_for_process, warm_up_recycle_bin, watch_drives,
-    webdav_transport, windows_front_to_back, windows_version, without_any_console, without_console,
+    webdav_transport, windows_front_to_back, without_any_console, without_console,
 };

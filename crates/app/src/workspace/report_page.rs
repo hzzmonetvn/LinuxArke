@@ -28,7 +28,7 @@ use crate::theme;
 const LOG_LINES: usize = 120;
 
 /// Where a report can also be sent, for people without a GitHub account.
-const SUPPORT_EMAIL: &str = "service@koimsurai.com";
+const SUPPORT_EMAIL: &str = "hzzmonet7@gmail.com";
 
 /// Result of the last action, shown in the card: a message or the error text.
 #[derive(Clone, Default)]
@@ -68,10 +68,18 @@ fn draft(cx: &App) -> ReportDraft {
 /// Who the report must not name: from the environment.
 fn identity() -> arke_core::scrub::Identity {
     let var = |name: &str| std::env::var(name).ok().filter(|v| !v.trim().is_empty());
+    let hostname = || {
+        var("HOSTNAME").or_else(|| {
+            std::fs::read_to_string("/etc/hostname")
+                .ok()
+                .map(|s| s.trim().to_owned())
+                .filter(|s| !s.is_empty())
+        })
+    };
     arke_core::scrub::Identity {
-        profile: var("USERPROFILE"),
-        user: var("USERNAME"),
-        computer: var("COMPUTERNAME"),
+        profile: var("USERPROFILE").or_else(|| var("HOME")),
+        user: var("USERNAME").or_else(|| var("USER")),
+        computer: var("COMPUTERNAME").or_else(hostname),
     }
 }
 
@@ -96,12 +104,37 @@ enum ReportError {
 
 impl gpui::Global for ReportNote {}
 
-/// Version, Windows build and language.
+/// Operating system name and build/distro summary.
+fn os_summary() -> String {
+    #[cfg(windows)]
+    {
+        crate::platform::sys::windows_version()
+            .map_or_else(String::new, |(a, b, c)| format!("{a}.{b} (build {c})"))
+    }
+    #[cfg(target_os = "linux")]
+    {
+        std::fs::read_to_string("/etc/os-release")
+            .ok()
+            .and_then(|text| {
+                text.lines()
+                    .find_map(|line| line.strip_prefix("PRETTY_NAME="))
+                    .map(|val| val.trim().trim_matches('"').to_owned())
+                    .filter(|s| !s.is_empty())
+            })
+            .unwrap_or_else(|| "Linux".to_owned())
+    }
+    #[cfg(not(any(windows, target_os = "linux")))]
+    {
+        std::env::consts::OS.to_owned()
+    }
+}
+
+/// Version, OS build/distro and language.
 fn environment() -> String {
-    let windows = crate::platform::sys::windows_version()
-        .map_or_else(String::new, |(a, b, c)| format!("{a}.{b} (build {c})"));
+    let os = os_summary();
+    let os_label = if cfg!(windows) { "Windows" } else { "Linux" };
     format!(
-        "- Arke: {}\n- Windows: {windows}\n- Locale: {}\n",
+        "- Arke: {}\n- {os_label}: {os}\n- Locale: {}\n",
         build_info::describe(),
         &*rust_i18n::locale()
     )
@@ -218,8 +251,7 @@ const MAX_URL: usize = 7_500;
 /// and in Log the report itself (already scrubbed) with as many of the latest log lines as the URL
 /// can hold. The whole report is on the clipboard as well.
 pub(super) fn issue_url(repo: &str, report: &str) -> String {
-    let windows = crate::platform::sys::windows_version()
-        .map_or_else(String::new, |(a, b, c)| format!("{a}.{b} (build {c})"));
+    let os = os_summary();
     let arch = if cfg!(target_arch = "aarch64") {
         "ARM64"
     } else {
@@ -230,7 +262,7 @@ pub(super) fn issue_url(repo: &str, report: &str) -> String {
             "https://github.com/{repo}/issues/new?template=bug_report.yml&title={}&version={}&windows={}&arch={}&log={}",
             encode(&t!("report.default_title")),
             encode(build_info::VERSION),
-            encode(&windows),
+            encode(&os),
             arch,
             encode(log)
         )
@@ -444,7 +476,11 @@ pub(super) fn report_card(
     scrollbar: &crate::scrollbar::ScrollbarDrag,
     cx: &mut Context<SettingsPanel>,
 ) -> gpui::AnyElement {
-    let repo = build_info::RELEASES_REPO;
+    let repo = if build_info::RELEASES_REPO.is_empty() {
+        build_info::ISSUES_REPO
+    } else {
+        build_info::RELEASES_REPO
+    };
     let note = cx.try_global::<ReportNote>().cloned().unwrap_or_default().0;
     let mut actions = div().flex().flex_wrap().gap(theme::s_8());
     if !repo.is_empty() {

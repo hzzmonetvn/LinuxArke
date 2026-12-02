@@ -1,6 +1,6 @@
 [package]
 name = "arke-app"
-description = "Arke: a fast file explorer for Windows (GPUI app and Windows integration)"
+description = "Arke: a fast file explorer for Linux (GPUI app and Linux integration)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

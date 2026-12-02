@@ -89,6 +89,10 @@ features = [
 [build-dependencies]
 embed-resource = "3"
 
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+gpui_platform = { workspace = true, features = ["wayland", "x11"] }
+
 [dev-dependencies]
 tempfile.workspace = true
 # Node ids for accessibility actions in tests; the version gpui uses.

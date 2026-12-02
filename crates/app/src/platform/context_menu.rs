@@ -10,3 +10,9 @@ pub(crate) use super::windows::menu::{
 };
 #[cfg(windows)]
 pub(crate) use super::windows::menu_parts::{drop_handlers, handlers};
+
+#[cfg(target_os = "linux")]
+pub(crate) use super::linux::context_menu::{
+    drop_handlers, fill_submenu, flush_clipboard, handlers, invoke, query, query_drop_handler,
+    query_handler, release, warm_send_to,
+};

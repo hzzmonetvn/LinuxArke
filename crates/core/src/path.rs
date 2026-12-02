@@ -6,7 +6,7 @@ use std::path::{Component, Path, PathBuf, Prefix};
 
 /// Turns path bar input into an absolute path. String handling only; never touches the
 /// file system (network paths could block). Environment variables are expanded in the app
-/// layer since that needs the Windows API.
+/// layer since that needs the OS API.
 pub fn resolve_input(current: &Path, input: &str) -> Option<PathBuf> {
     let trimmed = input.trim().trim_matches('"').trim();
     if trimmed.is_empty() {
@@ -19,18 +19,37 @@ pub fn resolve_input(current: &Path, input: &str) -> Option<PathBuf> {
     if let Some(here) = crate::remote::RemoteUrl::from_path(current) {
         return Some(here.join(trimmed).to_path());
     }
-    let mut s = trimmed.replace('/', "\\");
-    // "C:" -> "C:\"; bare "C:" means the drive's current directory, which is surprising.
-    if s.len() == 2 && s.ends_with(':') {
-        s.push('\\');
+    #[cfg(unix)]
+    {
+        let expanded = if trimmed == "~" {
+            std::env::var_os("HOME").map(PathBuf::from)
+        } else if let Some(rest) = trimmed.strip_prefix("~/") {
+            std::env::var_os("HOME").map(|home| PathBuf::from(home).join(rest))
+        } else {
+            None
+        };
+        if let Some(home_path) = expanded {
+            return Some(normalize(&home_path));
+        }
+        let p = PathBuf::from(trimmed);
+        let joined = if p.is_absolute() { p } else { current.join(p) };
+        return Some(normalize(&joined));
     }
-    let p = PathBuf::from(&s);
-    let joined = if p.is_absolute() || s.starts_with("\\\\") {
-        p
-    } else {
-        current.join(p)
-    };
-    Some(normalize(&joined))
+    #[cfg(not(unix))]
+    {
+        let mut s = trimmed.replace('/', "\\");
+        // "C:" -> "C:\"; bare "C:" means the drive's current directory, which is surprising.
+        if s.len() == 2 && s.ends_with(':') {
+            s.push('\\');
+        }
+        let p = PathBuf::from(&s);
+        let joined = if p.is_absolute() || s.starts_with("\\\\") {
+            p
+        } else {
+            current.join(p)
+        };
+        Some(normalize(&joined))
+    }
 }
 
 /// Removes `.` and resolves `..` without following symlinks.
@@ -147,11 +166,15 @@ pub fn breadcrumbs(path: &Path) -> Vec<(String, PathBuf)> {
                 out.push((label, acc.clone()));
             }
             Component::RootDir => {
-                acc.push("\\");
+                #[cfg(unix)]
+                let root_sep = "/";
+                #[cfg(not(unix))]
+                let root_sep = "\\";
+                acc.push(root_sep);
                 if let Some(last) = out.last_mut() {
                     last.1.clone_from(&acc);
                 } else {
-                    out.push(("\\".into(), acc.clone()));
+                    out.push((root_sep.into(), acc.clone()));
                 }
             }
             Component::Normal(name) => {
@@ -257,15 +280,29 @@ pub fn unverbatim(path: &Path) -> PathBuf {
     }
 }
 
-/// `path` as Windows compares it, as a string: `/` taken as `\`, no trailing separator (a drive
-/// root `C:\` is `c:`), lowercase. No `\\?\` handling, no `.` or `..`. String work only.
+/// `path` as the OS compares it, as a string:
+/// - On Windows: `/` taken as `\`, no trailing separator (a drive root `C:\` is `c:`), lowercase.
+/// - On Unix: `/` separators and exact case kept; `"/"` stays `"/"`, other paths drop trailing `/`.
 ///
 /// Custom place names are saved under it (`place_names.rs`), so its output must not change.
 pub fn compare_key(path: &Path) -> String {
-    path.to_string_lossy()
-        .replace('/', "\\")
-        .trim_end_matches('\\')
-        .to_lowercase()
+    #[cfg(unix)]
+    {
+        let s = path.to_string_lossy();
+        let trimmed = s.trim_end_matches('/');
+        if trimmed.is_empty() && s.starts_with('/') {
+            "/".to_owned()
+        } else {
+            trimmed.to_owned()
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        path.to_string_lossy()
+            .replace('/', "\\")
+            .trim_end_matches('\\')
+            .to_lowercase()
+    }
 }
 
 /// `text` without a leading `\\?\` (`\\?\UNC\server` becomes `\\server`); other text as it is.
@@ -280,14 +317,26 @@ pub fn strip_verbatim_text(text: &str) -> Cow<'_, str> {
     }
 }
 
-/// Whether `path` is `top` or inside it, compared the way Windows does (ignoring case, either
-/// slash, a trailing slash). String handling only.
+/// Whether `path` is `top` or inside it. String handling only.
 pub fn is_same_or_inside(path: &Path, top: &Path) -> bool {
     let (path, top) = (compare_key(path), compare_key(top));
-    path == top
-        || path
-            .strip_prefix(&top)
-            .is_some_and(|rest| rest.starts_with('\\'))
+    #[cfg(unix)]
+    {
+        if top == "/" {
+            return path.starts_with('/');
+        }
+        path == top
+            || path
+                .strip_prefix(&top)
+                .is_some_and(|rest| rest.starts_with('/'))
+    }
+    #[cfg(not(unix))]
+    {
+        path == top
+            || path
+                .strip_prefix(&top)
+                .is_some_and(|rest| rest.starts_with('\\'))
+    }
 }
 
 /// Whether the Windows shell (Explorer's copy engine, the Recycle Bin) chokes on this name even
@@ -310,15 +359,19 @@ pub enum PathMove {
     Up(usize),
 }
 
-/// The components of `path` after normalizing, as lowercase strings for comparing (Windows
-/// paths are case-insensitive) next to the original components.
+/// The components of `path` after normalizing, as strings for comparing next to the original
+/// components.
 fn parts(path: &Path) -> Vec<(String, std::ffi::OsString)> {
     normalize(path)
         .components()
-        .filter(|c| !matches!(c, Component::RootDir))
+        .filter(|c| cfg!(unix) || !matches!(c, Component::RootDir))
         .map(|c| {
             let os = c.as_os_str().to_os_string();
-            (os.to_string_lossy().to_lowercase(), os)
+            #[cfg(unix)]
+            let key = os.to_string_lossy().into_owned();
+            #[cfg(not(unix))]
+            let key = os.to_string_lossy().to_lowercase();
+            (key, os)
         })
         .collect()
 }
@@ -392,38 +445,51 @@ pub enum NameError {
     Reserved,
 }
 
-/// Checks that a file name is valid on Windows.
+/// Checks that a file name is valid for the OS.
 pub fn validate_file_name(name: &str) -> Result<(), NameError> {
     if name.trim().is_empty() {
         return Err(NameError::Empty);
     }
-    if name.chars().any(|c| {
-        matches!(c, '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*') || c.is_control()
-    }) {
-        return Err(NameError::BadChars);
+    #[cfg(unix)]
+    {
+        if name == "." || name == ".." || name.chars().any(|c| c == '/' || c == '\0') {
+            return Err(NameError::BadChars);
+        }
+        if name.len() > NAME_MAX {
+            return Err(NameError::TooLong);
+        }
+        Ok(())
     }
-    if name.ends_with(['.', ' ']) {
-        return Err(NameError::Trailing);
+    #[cfg(not(unix))]
+    {
+        if name.chars().any(|c| {
+            matches!(c, '<' | '>' | ':' | '"' | '/' | '\\' | '|' | '?' | '*') || c.is_control()
+        }) {
+            return Err(NameError::BadChars);
+        }
+        if name.ends_with(['.', ' ']) {
+            return Err(NameError::Trailing);
+        }
+        // Counted as the file system counts: a character outside the Basic Multilingual Plane (most
+        // emoji) takes two units.
+        if name.encode_utf16().nth(NAME_MAX).is_some() {
+            return Err(NameError::TooLong);
+        }
+        // Reserved device names in any case and with any extension, e.g. CON, nul.txt, COM1.
+        let stem = name
+            .split('.')
+            .next()
+            .unwrap_or(name)
+            .trim_end()
+            .to_ascii_uppercase();
+        let numbered = (stem.starts_with("COM") || stem.starts_with("LPT"))
+            && stem.len() == 4
+            && matches!(stem.as_bytes()[3], b'1'..=b'9');
+        if matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL") || numbered {
+            return Err(NameError::Reserved);
+        }
+        Ok(())
     }
-    // Counted as the file system counts: a character outside the Basic Multilingual Plane (most
-    // emoji) takes two units.
-    if name.encode_utf16().nth(NAME_MAX).is_some() {
-        return Err(NameError::TooLong);
-    }
-    // Reserved device names in any case and with any extension, e.g. CON, nul.txt, COM1.
-    let stem = name
-        .split('.')
-        .next()
-        .unwrap_or(name)
-        .trim_end()
-        .to_ascii_uppercase();
-    let numbered = (stem.starts_with("COM") || stem.starts_with("LPT"))
-        && stem.len() == 4
-        && matches!(stem.as_bytes()[3], b'1'..=b'9');
-    if matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL") || numbered {
-        return Err(NameError::Reserved);
-    }
-    Ok(())
 }
 
 /// Unique name: `New folder`, `New folder (2)`, `New folder (3)`, ...
@@ -797,5 +863,64 @@ mod tests {
         for name in ["a.txt", ".gitignore", "console", "x.y"] {
             assert!(!shell_unsafe_name(name), "{name}");
         }
+    }
+}
+
+#[cfg(all(test, unix))]
+mod unix_tests {
+    use super::*;
+
+    fn down(names: &[&str]) -> PathMove {
+        PathMove::Down(names.iter().map(std::ffi::OsString::from).collect())
+    }
+
+    #[test]
+    fn resolve_unix_paths() {
+        let cur = Path::new("/home/user/docs");
+        assert_eq!(resolve_input(cur, "../pics"), Some(PathBuf::from("/home/user/pics")));
+        assert_eq!(resolve_input(cur, "/etc/hosts"), Some(PathBuf::from("/etc/hosts")));
+        assert_eq!(resolve_input(cur, "/../.."), Some(PathBuf::from("/")));
+        assert_eq!(resolve_input(cur, "  "), None);
+        assert_eq!(
+            resolve_input(cur, "sftp://u@h/home/My%20Docs/"),
+            Some(PathBuf::from("sftp://u@h/home/My Docs"))
+        );
+    }
+
+    #[test]
+    fn unix_breadcrumbs() {
+        let c = breadcrumbs(Path::new("/home/user/me"));
+        let labels: Vec<_> = c.iter().map(|(l, _)| l.as_str()).collect();
+        assert_eq!(labels, ["/", "home", "user", "me"]);
+        assert_eq!(c[0].1, PathBuf::from("/"));
+        assert_eq!(c[3].1, PathBuf::from("/home/user/me"));
+        assert_eq!(parent(Path::new("/")), None);
+        assert_eq!(parent(Path::new("/home")), Some(PathBuf::from("/")));
+    }
+
+    #[test]
+    fn unix_inside_and_moves() {
+        assert!(is_same_or_inside(Path::new("/home/a/b"), Path::new("/")));
+        assert!(is_same_or_inside(Path::new("/home/a/b"), Path::new("/home/a/")));
+        assert!(is_same_or_inside(Path::new("/home/a"), Path::new("/home/a")));
+        assert!(!is_same_or_inside(Path::new("/home/ab"), Path::new("/home/a")));
+        assert_eq!(path_move(Path::new("/"), Path::new("/home")), Some(down(&["home"])));
+        assert_eq!(path_move(Path::new("/home/a"), Path::new("/")), Some(PathMove::Up(2)));
+        assert_eq!(path_move(Path::new("/home/a"), Path::new("/home/b")), None);
+    }
+
+    #[test]
+    fn unix_file_name_validation() {
+        assert!(validate_file_name("con").is_ok());
+        assert!(validate_file_name("a:b.txt").is_ok());
+        assert!(validate_file_name("trailing.").is_ok());
+        assert_eq!(validate_file_name("  "), Err(NameError::Empty));
+        assert_eq!(validate_file_name("a/b"), Err(NameError::BadChars));
+        assert_eq!(validate_file_name("."), Err(NameError::BadChars));
+        assert_eq!(validate_file_name(".."), Err(NameError::BadChars));
+        assert_eq!(
+            validate_file_name(&"x".repeat(NAME_MAX + 1)),
+            Err(NameError::TooLong)
+        );
     }
 }

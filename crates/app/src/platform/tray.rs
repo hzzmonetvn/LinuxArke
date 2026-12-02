@@ -8,6 +8,9 @@ pub(crate) use arke_platform::tray::TrayCommand;
 #[cfg(windows)]
 pub(crate) use super::windows::tray::{remove, set_takeover, set_update, set_visible};
 
+#[cfg(target_os = "linux")]
+pub(crate) use super::linux::tray::{install, remove, set_takeover, set_update, set_visible};
+
 /// Sets up the command receiver (once); the icon is shown separately with [`set_visible`]. UI
 /// thread.
 #[cfg(windows)]

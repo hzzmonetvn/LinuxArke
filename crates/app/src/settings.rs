@@ -737,6 +737,7 @@ pub(crate) enum Language {
     De,
     Es,
     PtBr,
+    Vi,
 }
 
 impl Language {
@@ -754,6 +755,7 @@ impl Language {
             Self::De => "de".into(),
             Self::Es => "es".into(),
             Self::PtBr => "pt-BR".into(),
+            Self::Vi => "vi".into(),
         }
     }
 }
@@ -1189,7 +1191,7 @@ impl Default for Settings {
             external_copy: String::new(),
             double_click_up: false,
             folder_sizes: true,
-            hide_dotfiles: false,
+            hide_dotfiles: cfg!(unix),
             show_protected: false,
             single_click: false,
             point_to_select: true,

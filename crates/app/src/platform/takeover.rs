@@ -43,3 +43,10 @@ pub(crate) use super::windows::folder_handler::{
     describe as describe_registration, follow_registration, restore_cli,
     shell_allowed as registration_allowed,
 };
+
+#[cfg(target_os = "linux")]
+pub(crate) use super::linux::takeover::{
+    KeyHook, Linger as ShowInFolder, Watcher, catch_show_in_folder, describe_registration,
+    follow_registration, forward_until_idle, is_server_start_arg, key_skips_handler,
+    registration_allowed, restore_cli, serve,
+};

@@ -59,6 +59,7 @@ pub(crate) fn open(
             } else {
                 gpui::WindowBackgroundAppearance::Opaque
             },
+            app_id: Some("arke".into()),
             ..Default::default()
         },
         move |window, cx| {

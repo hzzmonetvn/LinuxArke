@@ -144,11 +144,10 @@ fn common_dir(git: &Path) -> PathBuf {
 }
 
 fn main() {
-    // Arke uses Windows APIs throughout: say so up front instead of failing deep in the build.
-    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
+    let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+    if target_os != "windows" && target_os != "linux" {
         println!(
-            "cargo::error=Arke builds for Windows only for now. See \"Will there be a Linux or \
-             macOS version?\" in the README: https://github.com/Koimsurai/Arke#faq"
+            "cargo::error=Arke builds for Windows and Linux only. Target {target_os} is not supported."
         );
         return;
     }

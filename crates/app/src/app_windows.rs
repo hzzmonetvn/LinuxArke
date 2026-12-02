@@ -376,6 +376,9 @@ fn open_workspace_window(
             } else {
                 gpui::WindowBackgroundAppearance::Opaque
             },
+            app_id: Some("arke".into()),
+            window_decorations: cfg!(target_os = "linux")
+                .then_some(gpui::WindowDecorations::Client),
             ..Default::default()
         },
         move |window, cx| {

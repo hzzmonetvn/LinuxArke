@@ -22,7 +22,11 @@ use crate::assets::Icon;
 // --- Type ---
 
 /// Default UI font.
+#[cfg(windows)]
 pub const DEFAULT_UI_FONT: &str = "Segoe UI Variable Text";
+/// Default UI font.
+#[cfg(not(windows))]
+pub const DEFAULT_UI_FONT: &str = ".SystemUIFont";
 
 /// User-selected UI font (`None` if unchanged).
 static FONT: parking_lot::RwLock<Option<gpui::SharedString>> = parking_lot::RwLock::new(None);
@@ -99,7 +103,11 @@ pub const FW_STRONG: FontWeight = FontWeight::SEMIBOLD;
 /// Monospace text in the interface: a host key's fingerprint, a text file's preview, the log in
 /// a report. Windows Terminal and Visual Studio install it; DirectWrite falls back to another
 /// monospace font where it is missing.
+#[cfg(windows)]
 pub const MONO_FONT: &str = "Cascadia Mono";
+/// Monospace text in the interface.
+#[cfg(not(windows))]
+pub const MONO_FONT: &str = "monospace";
 
 // --- Interface scale ---
 

@@ -60,6 +60,37 @@ const WATCH_EVERY: Duration = Duration::from_secs(1);
 /// the seek bar); frames alone never render it.
 const POSITION_STEP: f64 = 0.25;
 
+#[cfg(windows)]
+use gpui::SharedTexture;
+
+#[cfg(not(windows))]
+#[derive(Clone, Debug)]
+struct SharedTexture {
+    id: u64,
+    handles: Arc<[u64]>,
+    current: Arc<AtomicUsize>,
+    width: u32,
+    height: u32,
+}
+
+#[cfg(not(windows))]
+impl PartialEq for SharedTexture {
+    fn eq(&self, other: &Self) -> bool {
+        self.id == other.id
+    }
+}
+
+#[cfg(not(windows))]
+impl Eq for SharedTexture {}
+
+#[cfg(not(windows))]
+impl SharedTexture {
+    #[cfg(test)]
+    fn current_index(&self) -> usize {
+        self.current.load(Ordering::Acquire)
+    }
+}
+
 /// The id of the next ring of textures (a video that changes size gets a new ring).
 static NEXT_RING: AtomicU64 = AtomicU64::new(1);
 
@@ -119,9 +150,9 @@ enum Status {
 }
 
 struct Playback {
-    texture: gpui::SharedTexture,
+    texture: SharedTexture,
     /// The ring the picture moved to after a size change, drawn from its first frame on.
-    next_ring: Option<gpui::SharedTexture>,
+    next_ring: Option<SharedTexture>,
     /// A frame has arrived; until then the poster frame stays.
     shown: bool,
     position: f64,
@@ -190,8 +221,8 @@ fn clock(seconds: f64) -> String {
 }
 
 /// A new ring of textures from a host's handles; its first frame is texture 0.
-fn ring(handles: Vec<u64>, width: u32, height: u32) -> gpui::SharedTexture {
-    gpui::SharedTexture {
+fn ring(handles: Vec<u64>, width: u32, height: u32) -> SharedTexture {
+    SharedTexture {
         id: NEXT_RING.fetch_add(1, Ordering::Relaxed),
         handles: Arc::from(handles),
         current: Arc::new(AtomicUsize::new(0)),
@@ -751,11 +782,14 @@ impl PreviewPane {
         if !play.shown {
             return None;
         }
+        #[cfg(windows)]
         let picture = gpui::surface(play.texture.clone())
             .absolute()
             .top_0()
             .left_0()
             .size_full();
+        #[cfg(not(windows))]
+        let picture = div().absolute().top_0().left_0().size_full();
         let controls = (view.controls.shown || view.controls.fading)
             .then(|| self.video_controls(view, play, cx))
             .map(|bar| {

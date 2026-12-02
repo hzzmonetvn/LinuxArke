@@ -14,6 +14,11 @@ fn user_agent() -> String {
 pub(crate) fn get_text(url: &str, headers: &[&str]) -> Result<String, HttpError> {
     super::windows::http::get_text(&user_agent(), url, headers)
 }
+/// GETs `url` and returns the body as text.
+#[cfg(target_os = "linux")]
+pub(crate) fn get_text(url: &str, headers: &[&str]) -> Result<String, HttpError> {
+    super::linux::http::get_text(&user_agent(), url, headers)
+}
 
 /// [`get_text`] through the HTTP proxy `proxy` (`host:port`) when given.
 #[cfg(windows)]
@@ -23,6 +28,15 @@ pub(crate) fn get_text_via(
     proxy: Option<&str>,
 ) -> Result<String, HttpError> {
     super::windows::http::get_text_via(&user_agent(), url, headers, proxy)
+}
+/// [`get_text`] through the HTTP proxy `proxy` (`host:port`) when given.
+#[cfg(target_os = "linux")]
+pub(crate) fn get_text_via(
+    url: &str,
+    headers: &[&str],
+    proxy: Option<&str>,
+) -> Result<String, HttpError> {
+    super::linux::http::get_text_via(&user_agent(), url, headers, proxy)
 }
 
 /// GETs `url` into `file`, continuing after what the file already holds (a download stopped
@@ -36,4 +50,16 @@ pub(crate) fn get_resumed_via(
     proxy: Option<&str>,
 ) -> Result<(), HttpError> {
     super::windows::http::get_resumed_via(&user_agent(), url, file, progress, proxy)
+}
+/// GETs `url` into `file`, continuing after what the file already holds (a download stopped
+/// earlier). `progress(done, total)` counts the whole file and returns `false` to stop
+/// ([`HttpError::Stopped`]). Through the HTTP proxy `proxy` (`host:port`) when given.
+#[cfg(target_os = "linux")]
+pub(crate) fn get_resumed_via(
+    url: &str,
+    file: &mut std::fs::File,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    proxy: Option<&str>,
+) -> Result<(), HttpError> {
+    super::linux::http::get_resumed_via(&user_agent(), url, file, progress, proxy)
 }

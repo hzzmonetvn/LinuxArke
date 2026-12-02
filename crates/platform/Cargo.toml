@@ -24,7 +24,11 @@ thiserror.workspace = true
 # The temp folders of `test-support`
 tempfile = { workspace = true, optional = true }
 
-# Only the Windows layer exists so far (`windows.rs`); Linux and macOS will add theirs beside it.
+# Only the Windows layer exists so far (`windows.rs`); Linux (`linux.rs`) sits beside it.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+percent-encoding.workspace = true
+
 [target.'cfg(windows)'.dependencies]
 windows-core.workspace = true
 # Packaged apps' manifests, for which items their context menu commands are for (#278)

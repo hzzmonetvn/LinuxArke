@@ -33,16 +33,22 @@ pub(crate) mod tray;
 pub(crate) use arke_platform::{disc, error, menu_handler, paths, types};
 #[cfg(windows)]
 pub(crate) mod windows;
+#[cfg(target_os = "linux")]
+pub(crate) mod linux;
 
 /// The operating system's [`crate::shell::Shell`].
 #[cfg(windows)]
 pub(crate) use windows::WinShell as SystemShell;
+#[cfg(target_os = "linux")]
+pub(crate) use linux::LinuxShell as SystemShell;
 
 /// Files a drop or the clipboard stands for that aren't on disk yet (an Outlook attachment, a
 /// browser image, files in a zip folder, #206), read from their source while the drop is handled
 /// and written out on a background thread (`platform/src/windows/virtual_drop.rs`).
 #[cfg(windows)]
 pub(crate) use windows::virtual_drop::VirtualDrop;
+#[cfg(target_os = "linux")]
+pub(crate) use linux::VirtualDrop;
 
 /// The system's handle to dropped or copied data, which a [`VirtualDrop`] is taken from
 /// (Windows: an `IDataObject`). Only the fake shell of the tests holds one.

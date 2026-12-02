@@ -27,16 +27,40 @@ use std::sync::OnceLock;
 /// The folder name under each root.
 pub const APP_DIR: &str = "Arke";
 
-/// `%APPDATA%` itself (the roaming profile), for what lives outside Arke's folder, like the
-/// Start menu shortcuts.
-pub fn roaming_root() -> Option<PathBuf> {
-    std::env::var_os("APPDATA").map(PathBuf::from)
+#[cfg(not(windows))]
+fn non_empty_env(name: &str) -> Option<PathBuf> {
+    std::env::var_os(name)
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
 }
 
-/// `%LOCALAPPDATA%` itself, for what lives outside Arke's folder, like other programs'
-/// install folders.
+/// `%APPDATA%` itself (on Unix: `APPDATA`, `XDG_CONFIG_HOME`, or `~/.config`), for what lives
+/// outside Arke's folder, like shortcuts.
+pub fn roaming_root() -> Option<PathBuf> {
+    #[cfg(windows)]
+    {
+        std::env::var_os("APPDATA").map(PathBuf::from)
+    }
+    #[cfg(not(windows))]
+    {
+        non_empty_env("APPDATA")
+            .or_else(|| non_empty_env("XDG_CONFIG_HOME"))
+            .or_else(|| non_empty_env("HOME").map(|h| h.join(".config")))
+    }
+}
+
+/// `%LOCALAPPDATA%` itself (on Unix: `LOCALAPPDATA`, `XDG_DATA_HOME`, or `~/.local/share`).
 pub(crate) fn local_root() -> Option<PathBuf> {
-    std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
+    #[cfg(windows)]
+    {
+        std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
+    }
+    #[cfg(not(windows))]
+    {
+        non_empty_env("LOCALAPPDATA")
+            .or_else(|| non_empty_env("XDG_DATA_HOME"))
+            .or_else(|| non_empty_env("HOME").map(|h| h.join(".local/share")))
+    }
 }
 
 /// The folder next to `arke.exe` that holds everything in portable mode.
@@ -140,14 +164,24 @@ pub fn updates_dir() -> Option<PathBuf> {
 }
 
 /// `%LOCALAPPDATA%\Arke\bin-usage`: the recycle bin usage records.
+#[cfg(any(windows, test))]
 pub(crate) fn bin_usage_dir() -> Option<PathBuf> {
     local_file("bin-usage")
 }
 
-/// `%TEMP%\Arke\remote`: where remote files are downloaded to. Always has a value (the temp
-/// folder falls back to the Windows folder).
+/// `%TEMP%\Arke\remote`: where remote files are downloaded to. Always has a value.
 pub fn remote_cache_dir() -> PathBuf {
-    std::env::temp_dir().join(APP_DIR).join("remote")
+    #[cfg(windows)]
+    {
+        std::env::temp_dir().join(APP_DIR).join("remote")
+    }
+    #[cfg(not(windows))]
+    {
+        non_empty_env("TEMP")
+            .unwrap_or_else(std::env::temp_dir)
+            .join(APP_DIR)
+            .join("remote")
+    }
 }
 
 #[cfg(test)]
@@ -217,6 +251,6 @@ mod tests {
 
     #[test]
     fn remote_downloads_go_to_the_temp_folder() {
-        assert!(remote_cache_dir().ends_with(r"Arke\remote"));
+        assert!(remote_cache_dir().ends_with(Path::new(APP_DIR).join("remote")));
     }
 }

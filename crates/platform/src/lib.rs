@@ -28,6 +28,8 @@ pub mod paths;
 pub mod takeover;
 pub mod tray;
 pub mod types;
+#[cfg(target_os = "linux")]
+pub mod linux;
 #[cfg(windows)]
 pub mod windows;
 

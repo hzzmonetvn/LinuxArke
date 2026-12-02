@@ -215,3 +215,34 @@ pub(crate) use super::windows::update_jump_list;
 // What the system calls a file type, and the icon it registered for it
 #[cfg(windows)]
 pub(crate) use super::windows::dragimage::{registered_default_icon, registered_type_name};
+
+#[cfg(target_os = "linux")]
+pub(crate) use super::linux::pipe::{
+    Listener, ask, listen, process_exe, quit_resident_of, resident_exists, send, serve,
+};
+
+#[cfg(target_os = "linux")]
+pub(crate) use super::linux::{
+    ElevationPlan, LinuxNetProbe as SystemNetProbe, RELAUNCHED_ARG, SearchServiceJournal,
+    SystemPortable, SystemSecrets, VideoEvent, VideoOpenRequest, VideoOpened, VideoPlayer,
+    allow_foreground, as_background_helper, attach_parent_console, background_work_ok,
+    before_quit, bring_to_front, cap_working_set, clipboard_thread, clock, close_shared_handle,
+    cloud_files_available, connection_metered, current_user_sid, dos_device, double_click_time,
+    drive_seeks, drop_allows, drop_for_shell, drop_marshaled_on_folder, drop_thread,
+    dropped_with_right_button, eject_with_shell_verb, elevation_plan, end_with_arke, file_in_use,
+    fixed_drive_roots, has_visible_window, is_network_path, is_shell_drop, is_virtual_drop,
+    keyboard_cues_always, label_app_window, lift_working_set_cap, lower_io_priority,
+    make_video_thumbnail, memory_use, mouse_hover_time, move_window, network_drive_roots, on_crash,
+    open_in_explorer, os_str_to_wide, os_string_from_wide, pointer_is_touch_or_pen,
+    precise_video_timer, process_running, raw_command_line, read_media_details,
+    refresh_ui_settings, registered_default_icon, registered_type_name,
+    remembered_redirection_policy, render_pdf_page, restart_unguarded, restore_window,
+    run_elevated, run_helper, run_on_file_op_thread, search_service_installed,
+    search_service_profiles, search_service_version, serve_window_requests,
+    set_background_priority, set_dark_frame, set_fast_copy, set_fast_recycle,
+    set_memory_priority_low, set_thread_background_priority, show_drop_effect, shutting_down,
+    start_unelevated, supports_mica, sync_ui_settings, system_accent, system_display_locale,
+    take_taskbar_identity, take_virtual_drop, text_locale, trim_working_set, ui_locale,
+    update_jump_list, user_locale_name, wait_for_process, warm_up_recycle_bin, watch_drives,
+    webdav_transport, windows_front_to_back, windows_version, without_any_console, without_console,
+};

@@ -1,18 +1,26 @@
-//! Windows side of menus in their own windows (`popup.rs`): the monitors' work areas and scales,
-//! moving a popup window, and letting the mouse through one that is fading out.
+//! Platform side of menus in their own windows (`popup.rs`): the monitors' work areas and
+//! scales, moving a popup window, and letting the mouse through one that is fading out.
 
+#[cfg(windows)]
 use windows::Win32::Foundation::{HWND, LPARAM, RECT};
+#[cfg(windows)]
 use windows::Win32::Graphics::Gdi::{
     EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITORINFO,
 };
+#[cfg(windows)]
 use windows::Win32::UI::HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI};
+#[cfg(windows)]
 use windows::Win32::UI::WindowsAndMessaging::{
     SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOZORDER, SWP_SHOWWINDOW, SetWindowPos,
 };
+#[cfg(windows)]
 use windows::core::BOOL;
 
-use crate::popup::{Monitor, ScreenRect};
+#[cfg(windows)]
+use crate::popup::Monitor;
+use crate::popup::ScreenRect;
 
+#[cfg(windows)]
 #[cfg_attr(
     any(test, feature = "test-support"),
     expect(dead_code, reason = "tests place menus on monitors of their own")
@@ -27,6 +35,7 @@ const fn screen_rect(rect: RECT) -> ScreenRect {
 }
 
 /// Every monitor with its work area (the screen minus the taskbar and docked bars) and scale.
+#[cfg(windows)]
 #[cfg_attr(
     any(test, feature = "test-support"),
     expect(dead_code, reason = "tests place menus on monitors of their own")
@@ -66,6 +75,7 @@ pub(crate) fn monitors() -> Vec<Monitor> {
 /// Puts popup window `hwnd` at `frame` (physical screen pixels) and shows it, without activating
 /// it. Run from a task, not while GPUI is drawing or dispatching: the window answers the move
 /// right away.
+#[cfg(windows)]
 pub(crate) fn move_popup(hwnd: isize, frame: ScreenRect) {
     // SAFETY: a stale handle only makes the call fail.
     let moved = unsafe {
@@ -86,6 +96,13 @@ pub(crate) fn move_popup(hwnd: isize, frame: ScreenRect) {
 }
 
 /// Lets the mouse through popup window `hwnd` to Arke's window below it (a menu fading out).
+#[cfg(windows)]
 pub(crate) fn pass_mouse_through(hwnd: isize) {
     gpui_windows::set_popup_mouse_passthrough(hwnd, true);
 }
+
+#[cfg(not(windows))]
+pub(crate) fn move_popup(_hwnd: isize, _frame: ScreenRect) {}
+
+#[cfg(not(windows))]
+pub(crate) fn pass_mouse_through(_hwnd: isize) {}

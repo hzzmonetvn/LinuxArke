@@ -299,7 +299,7 @@ impl PopupState {
         }
         self.moved_to.set(Some(to));
         // Onto a monitor with another scale: drawn again, it gets that monitor's size.
-        let monitor = monitor_at(&monitors(), to.at.0, to.at.1);
+        let monitor = monitor_at(&monitors(cx), to.at.0, to.at.1);
         if monitor != self.monitor.get() {
             self.monitor.set(monitor);
             self.group.refresh(cx);
@@ -441,6 +441,17 @@ impl PopupState {
             cx.foreground_executor()
                 .spawn(async move { crate::win_popup::move_popup(hwnd, frame) })
                 .detach();
+        } else {
+            #[cfg(not(windows))]
+            if let Some(handle) = self.window.get() {
+                let target_size = size(
+                    bounds.size.width + px(SHADOW_X * 2.),
+                    bounds.size.height + px(SHADOW_TOP + SHADOW_BOTTOM),
+                );
+                cx.defer(move |cx| {
+                    let _ = handle.update(cx, |_, window, _| window.resize(target_size));
+                });
+            }
         }
         self.group.refresh(cx);
     }
@@ -469,7 +480,7 @@ pub fn open(
     cx: &mut App,
 ) -> Option<Rc<PopupState>> {
     let monitor = match &anchor {
-        Anchor::At(x, y) => monitor_at(&monitors(), *x, *y),
+        Anchor::At(x, y) => monitor_at(&monitors(cx), *x, *y),
         // A control across two monitors: the one with the edge the list lines up with, where
         // it can stay lined up, not the one its left edge happens to be on.
         Anchor::Below {
@@ -481,10 +492,94 @@ pub fn open(
             } else {
                 control.left
             };
-            monitor_at(&monitors(), x, i32::midpoint(control.top, control.bottom))
+            monitor_at(
+                &monitors(cx),
+                x,
+                i32::midpoint(control.top, control.bottom),
+            )
         }
         Anchor::Beside { parent, .. } => parent.upgrade()?.monitor.get(),
     };
+    let work = monitor.work;
+    let (origin, owner_scale) = owner
+        .update(cx, |_, window, _| {
+            (window.bounds().origin, window.scale_factor())
+        })
+        .ok()?;
+    #[cfg(not(windows))]
+    let (popup_parent, anchor_rect, popup_anchor, popup_gravity, popup_offset) = match &anchor {
+        Anchor::At(x, y) => (
+            owner,
+            Bounds::new(
+                point(
+                    px(*x as f32 / owner_scale) - origin.x,
+                    px(*y as f32 / owner_scale) - origin.y,
+                ),
+                size(px(1.), px(1.)),
+            ),
+            PopupAnchor::TopLeft,
+            PopupGravity::BottomRight,
+            point(px(-SHADOW_X), px(-SHADOW_TOP)),
+        ),
+        Anchor::Below {
+            control,
+            align_right,
+        } => {
+            let rect = Bounds::new(
+                point(
+                    px(control.left as f32 / owner_scale) - origin.x,
+                    px(control.top as f32 / owner_scale) - origin.y,
+                ),
+                size(
+                    px((control.width().max(1)) as f32 / owner_scale),
+                    px((control.height().max(1)) as f32 / owner_scale),
+                ),
+            );
+            if *align_right {
+                (
+                    owner,
+                    rect,
+                    PopupAnchor::BottomRight,
+                    PopupGravity::BottomLeft,
+                    point(px(SHADOW_X), px(DROP_GAP - SHADOW_TOP)),
+                )
+            } else {
+                (
+                    owner,
+                    rect,
+                    PopupAnchor::BottomLeft,
+                    PopupGravity::BottomRight,
+                    point(px(-SHADOW_X), px(DROP_GAP - SHADOW_TOP)),
+                )
+            }
+        }
+        Anchor::Beside { parent, row, pad } => {
+            let parent_state = parent.upgrade()?;
+            let popup_parent = parent_state.window.get().unwrap_or(owner);
+            let rect = row().unwrap_or_else(|| Bounds::new(Point::default(), size(px(1.), px(1.))));
+            (
+                popup_parent,
+                rect,
+                PopupAnchor::TopRight,
+                PopupGravity::BottomRight,
+                point(px(-OVERLAP - SHADOW_X), -*pad - px(SHADOW_TOP)),
+            )
+        }
+    };
+    #[cfg(windows)]
+    let (popup_parent, anchor_rect, popup_anchor, popup_gravity, popup_offset) = (
+        owner,
+        Bounds::new(
+            point(
+                px(work.left as f32 / owner_scale) - origin.x,
+                px(work.top as f32 / owner_scale) - origin.y,
+            ),
+            Size::default(),
+        ),
+        PopupAnchor::TopLeft,
+        PopupGravity::BottomRight,
+        Point::default(),
+    );
     let state = Rc::new(PopupState {
         anchor,
         monitor: Cell::new(monitor),
@@ -498,19 +593,6 @@ pub fn open(
     });
     // Made hidden over the monitor's work area, where it gets that monitor's scale, and large
     // enough for the panel's natural size; its first frame fits and places it, and shows it.
-    let work = monitor.work;
-    let (origin, owner_scale) = owner
-        .update(cx, |_, window, _| {
-            (window.bounds().origin, window.scale_factor())
-        })
-        .ok()?;
-    let anchor_rect = Bounds::new(
-        point(
-            px(work.left as f32 / owner_scale) - origin.x,
-            px(work.top as f32 / owner_scale) - origin.y,
-        ),
-        Size::default(),
-    );
     let start = size(
         px((work.width() as f32 / monitor.scale).min(START_W)),
         px(work.height() as f32 / monitor.scale),
@@ -519,14 +601,21 @@ pub fn open(
         window_bounds: Some(WindowBounds::Windowed(Bounds::new(Point::default(), start))),
         titlebar: None,
         focus: false,
-        show: false,
+        show: cfg!(not(windows)),
         kind: WindowKind::AnchoredPopup(PopupOptions {
-            parent: owner,
+            parent: popup_parent,
             anchor_rect,
-            anchor: PopupAnchor::TopLeft,
-            gravity: PopupGravity::BottomRight,
-            constraint_adjustment: PopupConstraintAdjustment::empty(),
-            offset: Point::default(),
+            anchor: popup_anchor,
+            gravity: popup_gravity,
+            constraint_adjustment: if cfg!(windows) {
+                PopupConstraintAdjustment::empty()
+            } else {
+                PopupConstraintAdjustment::FLIP_X
+                    | PopupConstraintAdjustment::FLIP_Y
+                    | PopupConstraintAdjustment::SLIDE_X
+                    | PopupConstraintAdjustment::SLIDE_Y
+            },
+            offset: popup_offset,
             grab: false,
         }),
         is_movable: false,
@@ -856,9 +945,35 @@ fn hwnd_of(window: &Window) -> Option<isize> {
     }
 }
 
-#[cfg(not(any(test, feature = "test-support")))]
-fn monitors() -> Vec<Monitor> {
+#[cfg(all(windows, not(any(test, feature = "test-support"))))]
+fn monitors(_cx: &App) -> Vec<Monitor> {
     crate::win_popup::monitors()
+}
+
+#[cfg(all(not(windows), not(any(test, feature = "test-support"))))]
+fn monitors(cx: &App) -> Vec<Monitor> {
+    cx.displays()
+        .into_iter()
+        .map(|d| {
+            let bounds = d.bounds();
+            let work = d.visible_bounds();
+            Monitor {
+                bounds: ScreenRect::new(
+                    f32::from(bounds.origin.x).round() as i32,
+                    f32::from(bounds.origin.y).round() as i32,
+                    f32::from(bounds.size.width).round() as i32,
+                    f32::from(bounds.size.height).round() as i32,
+                ),
+                work: ScreenRect::new(
+                    f32::from(work.origin.x).round() as i32,
+                    f32::from(work.origin.y).round() as i32,
+                    f32::from(work.size.width).round() as i32,
+                    f32::from(work.size.height).round() as i32,
+                ),
+                scale: 1.,
+            }
+        })
+        .collect()
 }
 
 #[cfg(any(test, feature = "test-support"))]
@@ -877,7 +992,7 @@ pub fn set_test_monitors(monitors: Vec<Monitor>) {
 }
 
 #[cfg(any(test, feature = "test-support"))]
-fn monitors() -> Vec<Monitor> {
+fn monitors(_cx: &App) -> Vec<Monitor> {
     TEST_MONITORS.with_borrow(Clone::clone)
 }
 

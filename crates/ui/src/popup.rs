@@ -420,7 +420,17 @@ impl PopupState {
         let Some((panel, left)) = self.target(bounds.size) else {
             return;
         };
-        if self.placed.get() == Some(panel) && self.left.get() == left {
+        #[cfg(not(windows))]
+        let target_size = size(
+            bounds.size.width + px(SHADOW_X * 2.),
+            bounds.size.height + px(SHADOW_TOP + SHADOW_BOTTOM),
+        );
+        #[cfg(not(windows))]
+        let needs_resize = (window.bounds().size.width - target_size.width).abs() > px(1.)
+            || (window.bounds().size.height - target_size.height).abs() > px(1.);
+        #[cfg(windows)]
+        let needs_resize = false;
+        if self.placed.get() == Some(panel) && self.left.get() == left && !needs_resize {
             return;
         }
         let scale = self.monitor.get().scale;
@@ -443,11 +453,7 @@ impl PopupState {
                 .detach();
         } else {
             #[cfg(not(windows))]
-            if let Some(handle) = self.window.get() {
-                let target_size = size(
-                    bounds.size.width + px(SHADOW_X * 2.),
-                    bounds.size.height + px(SHADOW_TOP + SHADOW_BOTTOM),
-                );
+            if needs_resize && let Some(handle) = self.window.get() {
                 cx.defer(move |cx| {
                     let _ = handle.update(cx, |_, window, _| window.resize(target_size));
                 });
@@ -599,10 +605,14 @@ pub fn open(
             px(work.height() as f32 / monitor.scale),
         )
     } else {
-        // On Wayland the `xdg_popup` is shown immediately at `start` size before `drawn()` resizes
-        // it: starting at full monitor height causes `xdg_positioner` SLIDE_Y to clamp the menu
-        // to y = 0. Start at 1x1 so the anchor point stays intact until `window.resize()` runs.
-        size(px(1.), px(1.))
+        // On Wayland the `xdg_popup` is shown immediately at `start` size before `drawn()` can
+        // reposition it (and `resize()` before the first `configure` is ignored). Starting at a
+        // compact visible size avoids `1x1` invisibility and avoids full-height `SLIDE_Y` clamping
+        // the popup to `y = 0`.
+        size(
+            px((work.width() as f32 / monitor.scale).min(260.)),
+            px((work.height() as f32 / monitor.scale).min(220.)),
+        )
     };
     let options = WindowOptions {
         window_bounds: Some(WindowBounds::Windowed(Bounds::new(Point::default(), start))),

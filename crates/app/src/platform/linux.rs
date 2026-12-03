@@ -390,6 +390,10 @@ impl Shell for LinuxShell {
         arke_platform::linux::drives::eject_drive(root).map_err(ShellError::from)
     }
 
+    fn choose_app(&self, path: &Path, _owner: Option<WindowRef>) -> Result<(), ShellError> {
+        arke_platform::linux::open::choose_app(path).map_err(ShellError::from)
+    }
+
     fn open_terminal(&self, dir: &Path) -> Result<(), ShellError> {
         arke_platform::linux::open::open_terminal(dir).map_err(ShellError::from)
     }

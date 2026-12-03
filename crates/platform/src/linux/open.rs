@@ -11,7 +11,11 @@ use crate::error::PlatformError;
 use crate::types::FileDetails;
 
 fn spawn_detached(cmd: &mut Command) -> Result<(), PlatformError> {
-    cmd.stdin(Stdio::null())
+    cmd.env_remove("APPIMAGE")
+        .env_remove("APPDIR")
+        .env_remove("ARGV0")
+        .env_remove("OWD")
+        .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .spawn()
@@ -19,11 +23,134 @@ fn spawn_detached(cmd: &mut Command) -> Result<(), PlatformError> {
         .map_err(PlatformError::Io)
 }
 
-/// Opens `path` with the user's default application (`xdg-open`).
+fn is_executable_file(path: &Path) -> bool {
+    use std::os::unix::fs::PermissionsExt as _;
+    std::fs::metadata(path)
+        .is_ok_and(|m| m.is_file() && (m.permissions().mode() & 0o111 != 0))
+}
+
+fn is_elf_binary(path: &Path) -> bool {
+    use std::io::Read as _;
+    let Ok(mut file) = std::fs::File::open(path) else {
+        return false;
+    };
+    let mut magic = [0_u8; 4];
+    file.read_exact(&mut magic).is_ok() && magic == *b"\x7fELF"
+}
+
+fn is_appimage_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("appimage"))
+}
+
+fn is_desktop_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("desktop"))
+}
+
+fn launch_desktop_file(desktop: &Path, arg: Option<&Path>) -> Result<(), PlatformError> {
+    if find_in_path("gio") {
+        let mut cmd = Command::new("gio");
+        cmd.arg("launch").arg(desktop);
+        if let Some(file) = arg {
+            cmd.arg(file);
+        }
+        return spawn_detached(&mut cmd);
+    }
+    let text = std::fs::read_to_string(desktop).map_err(PlatformError::Io)?;
+    let exec_line = text
+        .lines()
+        .find_map(|l| l.strip_prefix("Exec="))
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .ok_or(PlatformError::Unsupported)?;
+    let mut parts = exec_line
+        .split_whitespace()
+        .filter(|tok| !matches!(*tok, "%u" | "%U" | "%f" | "%F" | "%i" | "%c" | "%k"));
+    let Some(prog) = parts.next() else {
+        return Err(PlatformError::Unsupported);
+    };
+    let mut cmd = Command::new(prog.trim_matches('"'));
+    for p in parts {
+        cmd.arg(p.trim_matches('"'));
+    }
+    if let Some(file) = arg {
+        cmd.arg(file);
+    }
+    spawn_detached(&mut cmd)
+}
+
+/// Opens `path` with the user's default application (`xdg-open`), or launches `.AppImage` /
+/// `.desktop` / ELF executables directly.
 pub fn open_path(path: &Path) -> Result<(), PlatformError> {
+    if is_desktop_file(path) {
+        return launch_desktop_file(path, None);
+    }
+    if is_executable_file(path) && (is_appimage_file(path) || is_elf_binary(path)) {
+        let mut cmd = Command::new(path);
+        return spawn_detached(&mut cmd);
+    }
     let mut cmd = Command::new("xdg-open");
     cmd.arg(path);
     spawn_detached(&mut cmd)
+}
+
+/// Shows an "Open with" application chooser for `path` and launches `path` with the chosen app.
+pub fn choose_app(path: &Path) -> Result<(), PlatformError> {
+    for bin in ["kopenwithdialog", "kopenwithdialog6"] {
+        if find_in_path(bin) {
+            let mut cmd = Command::new(bin);
+            cmd.arg(path);
+            return spawn_detached(&mut cmd);
+        }
+    }
+    let picked = if find_in_path("kdialog") {
+        let start_dir = if Path::new("/usr/share/applications").is_dir() {
+            "/usr/share/applications"
+        } else {
+            "/"
+        };
+        let out = Command::new("kdialog")
+            .args([
+                "--title",
+                "Open with",
+                "--getopenfilename",
+                start_dir,
+                "*.desktop|Applications\n*|All files",
+            ])
+            .output()
+            .map_err(PlatformError::Io)?;
+        if !out.status.success() {
+            return Ok(());
+        }
+        String::from_utf8_lossy(&out.stdout).trim().to_owned()
+    } else if find_in_path("zenity") {
+        let out = Command::new("zenity")
+            .args([
+                "--file-selection",
+                "--title=Open with",
+                "--filename=/usr/share/applications/",
+            ])
+            .output()
+            .map_err(PlatformError::Io)?;
+        if !out.status.success() {
+            return Ok(());
+        }
+        String::from_utf8_lossy(&out.stdout).trim().to_owned()
+    } else {
+        return Err(PlatformError::Unsupported);
+    };
+    if picked.is_empty() {
+        return Ok(());
+    }
+    let chosen = PathBuf::from(picked);
+    if is_desktop_file(&chosen) {
+        launch_desktop_file(&chosen, Some(path))
+    } else {
+        run_with_files(&chosen, &[path.to_path_buf()])
+    }
 }
 
 /// Reveals `path` in the system's file manager (`dbus-send` FileManager1 or parent via `xdg-open`).
@@ -215,5 +342,19 @@ pub fn file_details(path: &Path) -> FileDetails {
     FileDetails {
         accessed: meta.accessed().ok(),
         size_on_disk: Some(meta.blocks().saturating_mul(512)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn detects_appimage_and_desktop_extensions() {
+        assert!(is_appimage_file(Path::new("/tmp/Arke-x86_64.AppImage")));
+        assert!(is_appimage_file(Path::new("/tmp/tool.appimage")));
+        assert!(!is_appimage_file(Path::new("/tmp/readme.txt")));
+        assert!(is_desktop_file(Path::new("/tmp/app.desktop")));
+        assert!(!is_desktop_file(Path::new("/tmp/app.sh")));
     }
 }

@@ -593,10 +593,17 @@ pub fn open(
     });
     // Made hidden over the monitor's work area, where it gets that monitor's scale, and large
     // enough for the panel's natural size; its first frame fits and places it, and shows it.
-    let start = size(
-        px((work.width() as f32 / monitor.scale).min(START_W)),
-        px(work.height() as f32 / monitor.scale),
-    );
+    let start = if cfg!(windows) {
+        size(
+            px((work.width() as f32 / monitor.scale).min(START_W)),
+            px(work.height() as f32 / monitor.scale),
+        )
+    } else {
+        // On Wayland the `xdg_popup` is shown immediately at `start` size before `drawn()` resizes
+        // it: starting at full monitor height causes `xdg_positioner` SLIDE_Y to clamp the menu
+        // to y = 0. Start at 1x1 so the anchor point stays intact until `window.resize()` runs.
+        size(px(1.), px(1.))
+    };
     let options = WindowOptions {
         window_bounds: Some(WindowBounds::Windowed(Bounds::new(Point::default(), start))),
         titlebar: None,

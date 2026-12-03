@@ -2,12 +2,20 @@
 //! mount-table watching.
 
 use std::collections::{HashMap, HashSet};
+use std::io::BufRead as _;
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
+use std::sync::LazyLock;
+
+use parking_lot::Mutex;
 
 use crate::DriveEvent;
 use crate::error::EjectError;
 use crate::types::VolumeInfo;
+
+/// Removable devices explicitly ejected during this session; cleared when unplugged.
+static EJECTED_DEVICES: LazyLock<Mutex<HashSet<String>>> =
+    LazyLock::new(|| Mutex::new(HashSet::new()));
 
 /// A mounted drive or network share suitable for display and drive queries.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -37,6 +45,9 @@ struct LsblkEntry {
     model: Option<String>,
     removable: bool,
     tran: Option<String>,
+    dev_type: String,
+    fs_type: Option<String>,
+    mounted: bool,
 }
 
 const PSEUDO_FS: &[&str] = &[
@@ -53,6 +64,7 @@ const PSEUDO_FS: &[&str] = &[
     "fuse.gvfsd-fuse",
     "fuse.lxcfs",
     "fuse.portal",
+    "fuse.squashfuse",
     "fusectl",
     "hugetlbfs",
     "mqueue",
@@ -144,7 +156,7 @@ fn read_lsblk() -> HashMap<String, LsblkEntry> {
             "-J",
             "-b",
             "-o",
-            "NAME,PATH,LABEL,RM,TRAN,HOTPLUG,MODEL",
+            "NAME,PATH,TYPE,FSTYPE,LABEL,RM,TRAN,HOTPLUG,MODEL,MOUNTPOINT",
         ])
         .output()
     else {
@@ -209,6 +221,21 @@ fn collect_lsblk_node(
     let disk = parent_disk
         .map(str::to_owned)
         .unwrap_or_else(|| path.clone());
+    let dev_type = node
+        .get("type")
+        .and_then(|v| v.as_str())
+        .unwrap_or_default()
+        .to_owned();
+    let fs_type = node
+        .get("fstype")
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned);
+    let mounted = node
+        .get("mountpoint")
+        .and_then(|v| v.as_str())
+        .is_some_and(|s| !s.trim().is_empty());
     if !path.is_empty() {
         out.insert(
             path,
@@ -218,6 +245,9 @@ fn collect_lsblk_node(
                 model: model.clone(),
                 removable: rm,
                 tran: tran.clone(),
+                dev_type,
+                fs_type,
+                mounted,
             },
         );
     }
@@ -245,17 +275,67 @@ fn is_system_submount(mp: &Path) -> bool {
         || s.starts_with("/snap/")
 }
 
+fn is_appimage_mount(fs_type: &str, mp: &Path) -> bool {
+    if !fs_type.starts_with("fuse.") {
+        return false;
+    }
+    mp.starts_with("/tmp/.mount_")
+        || mp
+            .file_name()
+            .is_some_and(|n| n.to_string_lossy().starts_with(".mount_"))
+}
+
+/// Mounts unmounted removable/USB partitions via `udisksctl` unless the user ejected them.
+fn mount_unmounted_removable(lsblk: &HashMap<String, LsblkEntry>) -> bool {
+    {
+        let mut ejected = EJECTED_DEVICES.lock();
+        ejected.retain(|dev| lsblk.contains_key(dev));
+    }
+    let mut mounted_any = false;
+    for (dev, entry) in lsblk {
+        let is_usb_or_rm = entry.removable || entry.tran.as_deref() == Some("usb");
+        let is_mountable_fs = entry
+            .fs_type
+            .as_deref()
+            .is_some_and(|fs| fs != "swap" && fs != "crypto_LUKS");
+        if !is_usb_or_rm
+            || entry.mounted
+            || !is_mountable_fs
+            || !matches!(entry.dev_type.as_str(), "part" | "disk")
+        {
+            continue;
+        }
+        if EJECTED_DEVICES.lock().contains(dev) {
+            continue;
+        }
+        let ok = Command::new("udisksctl")
+            .args(["mount", "-b", dev, "--no-user-interaction"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .is_ok_and(|s| s.success());
+        if ok {
+            mounted_any = true;
+        }
+    }
+    mounted_any
+}
+
 /// Lists mounted drives and network shares visible to the user.
 pub fn mounted_drives() -> Vec<MountedDrive> {
+    let mut lsblk = read_lsblk();
+    if mount_unmounted_removable(&lsblk) {
+        lsblk = read_lsblk();
+    }
     let Ok(text) = std::fs::read_to_string("/proc/self/mountinfo") else {
         return Vec::new();
     };
-    let lsblk = read_lsblk();
     let mounts = parse_mountinfo_text(&text);
     let mut by_source: HashMap<String, RawMount> = HashMap::new();
     let mut order: Vec<String> = Vec::new();
     for m in mounts {
-        if PSEUDO_FS.contains(&m.fs_type.as_str()) {
+        if PSEUDO_FS.contains(&m.fs_type.as_str()) || is_appimage_mount(&m.fs_type, &m.mount_point) {
             continue;
         }
         if m.mount_point != Path::new("/") && is_system_submount(&m.mount_point) {
@@ -477,6 +557,7 @@ pub fn eject_drive(root: &Path) -> Result<(), EjectError> {
             .output();
         match unmount {
             Ok(out) if out.status.success() => {
+                EJECTED_DEVICES.lock().insert(m.source);
                 if let Some(disk) = m.parent_disk.as_deref() {
                     let _ = Command::new("udisksctl")
                         .args(["power-off", "-b", disk])
@@ -512,8 +593,33 @@ pub fn eject_drive(root: &Path) -> Result<(), EjectError> {
     }
 }
 
-/// Watches `/proc/self/mountinfo` for mount/unmount events using `poll(POLLPRI | POLLERR)`.
+/// Watches `/proc/self/mountinfo` for mount/unmount events using `poll(POLLPRI | POLLERR)`,
+/// and `udevadm monitor` for newly plugged USB block devices.
 pub fn start_watch(tx: flume::Sender<DriveEvent>) {
+    let udev_tx = tx.clone();
+    crate::spawn_thread("drive-udev", move || {
+        let Ok(mut child) = Command::new("udevadm")
+            .args(["monitor", "--udev", "--subsystem-match=block"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+        else {
+            return;
+        };
+        let Some(stdout) = child.stdout.take() else {
+            return;
+        };
+        for line in std::io::BufReader::new(stdout).lines().map_while(Result::ok) {
+            if line.contains("UDEV")
+                && (line.contains(" add ") || line.contains(" remove ") || line.contains(" change "))
+                && udev_tx.send(DriveEvent::Changed).is_err()
+            {
+                let _ = child.kill();
+                return;
+            }
+        }
+    });
     crate::spawn_thread("drive-watch", move || {
         use std::os::fd::AsRawFd as _;
         let Ok(file) = std::fs::File::open("/proc/self/mountinfo") else {
@@ -567,5 +673,21 @@ mod tests {
         assert_eq!(parsed[1].mount_point, PathBuf::from("/run/media/me/New Volume"));
         assert_eq!(parsed[1].fs_type, "ntfs3");
         assert_eq!(parsed[1].source, "/dev/sdb1");
+    }
+
+    #[test]
+    fn filters_appimage_fuse_mounts() {
+        assert!(is_appimage_mount(
+            "fuse.Ghost-Downloader-v4.6.1-Linux-x86_64.AppImage",
+            Path::new("/tmp/.mount_Ghost-FoHCeJ")
+        ));
+        assert!(is_appimage_mount(
+            "fuse.squashfuse",
+            Path::new("/tmp/.mount_QDiskremp103")
+        ));
+        assert!(!is_appimage_mount(
+            "fuseblk",
+            Path::new("/run/media/me/New Volume")
+        ));
     }
 }

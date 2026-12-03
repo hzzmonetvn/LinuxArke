@@ -343,7 +343,11 @@ pub fn set_desktop_entry(path: &Path, on: bool, autostart: bool) -> std::io::Res
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
     }
-    let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("arke"));
+    let exe = std::env::var_os("APPIMAGE")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+        .or_else(|| std::env::current_exe().ok())
+        .unwrap_or_else(|| PathBuf::from("arke"));
     let exec = if autostart {
         format!("{} --background", exe.display())
     } else {

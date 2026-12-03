@@ -120,12 +120,46 @@ jobs:
           (cd release-assets && sha256sum arke-linux-x86_64.tar.gz > arke-linux-x86_64.tar.gz.sha256)
           ls -lh release-assets
 
+      - name: Package Linux AppImage
+        run: |
+          mkdir -p Arke.AppDir/usr/bin \
+                   Arke.AppDir/usr/share/applications \
+                   Arke.AppDir/usr/share/icons/hicolor/scalable/apps \
+                   Arke.AppDir/usr/share/icons/hicolor/96x96/apps
+          cp target/release-fast/arke Arke.AppDir/usr/bin/arke
+          chmod +x Arke.AppDir/usr/bin/arke
+          cp crates/app/assets/brand/arke.svg Arke.AppDir/usr/share/icons/hicolor/scalable/apps/arke.svg
+          cp crates/app/assets/brand/arke.svg Arke.AppDir/arke.svg
+          cp crates/app/assets/brand/arke-96.png Arke.AppDir/usr/share/icons/hicolor/96x96/apps/arke.png
+          ln -sf arke.svg Arke.AppDir/.DirIcon
+          cp dist-linux/arke.desktop Arke.AppDir/arke.desktop
+          cp dist-linux/arke.desktop Arke.AppDir/usr/share/applications/arke.desktop
+
+          cat > Arke.AppDir/AppRun <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+          exec "$HERE/usr/bin/arke" "$@"
+          EOF
+          chmod +x Arke.AppDir/AppRun
+
+          curl -fsSL -o appimagetool.AppImage \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool.AppImage
+          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool.AppImage --no-appstream \
+            Arke.AppDir release-assets/Arke-x86_64.AppImage
+          chmod +x release-assets/Arke-x86_64.AppImage
+          (cd release-assets && sha256sum Arke-x86_64.AppImage > Arke-x86_64.AppImage.sha256)
+          ls -lh release-assets
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: arke-linux-x86_64
           path: |
             release-assets/arke-linux-x86_64.tar.gz
             release-assets/arke-linux-x86_64.tar.gz.sha256
+            release-assets/Arke-x86_64.AppImage
+            release-assets/Arke-x86_64.AppImage.sha256
           if-no-files-found: error
           retention-days: 14
 

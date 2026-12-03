@@ -377,6 +377,7 @@ fn open_workspace_window(
                 gpui::WindowBackgroundAppearance::Opaque
             },
             app_id: Some("arke".into()),
+            icon: crate::brand::window_icon(),
             window_decorations: cfg!(target_os = "linux")
                 .then_some(gpui::WindowDecorations::Client),
             ..Default::default()

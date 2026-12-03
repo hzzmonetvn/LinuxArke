@@ -60,6 +60,7 @@ pub(crate) fn open(
                 gpui::WindowBackgroundAppearance::Opaque
             },
             app_id: Some("arke".into()),
+            icon: crate::brand::window_icon(),
             ..Default::default()
         },
         move |window, cx| {

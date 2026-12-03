@@ -63,7 +63,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            pkg-config cmake \
+            pkg-config cmake librsvg2-bin \
             libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev \
             libxcb1-dev libxcb-xkb-dev libxcb-shape0-dev libxcb-xfixes0-dev \
             libx11-dev libfontconfig1-dev libfreetype-dev libssl-dev \
@@ -83,6 +83,9 @@ jobs:
           cp target/release-fast/arke dist-linux/arke
           chmod +x dist-linux/arke
           cp crates/app/assets/brand/arke.svg dist-linux/arke.svg
+          cp crates/app/assets/brand/arke-32.png dist-linux/arke-32.png
+          cp crates/app/assets/brand/arke-96.png dist-linux/arke-96.png
+          rsvg-convert -w 256 -h 256 crates/app/assets/brand/arke.svg -o dist-linux/arke-256.png
 
           cat > dist-linux/arke.desktop <<'EOF'
           [Desktop Entry]
@@ -101,13 +104,26 @@ jobs:
           #!/usr/bin/env bash
           set -euo pipefail
           DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+          ICON_ROOT="$HOME/.local/share/icons/hicolor"
           mkdir -p "$HOME/.local/bin" \
                    "$HOME/.local/share/applications" \
-                   "$HOME/.local/share/icons/hicolor/scalable/apps"
+                   "$ICON_ROOT/32x32/apps" \
+                   "$ICON_ROOT/96x96/apps" \
+                   "$ICON_ROOT/256x256/apps" \
+                   "$ICON_ROOT/scalable/apps"
           install -m 0755 "$DIR/arke" "$HOME/.local/bin/arke"
-          install -m 0644 "$DIR/arke.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/arke.svg"
+          install -m 0644 "$DIR/arke-32.png" "$ICON_ROOT/32x32/apps/arke.png"
+          install -m 0644 "$DIR/arke-96.png" "$ICON_ROOT/96x96/apps/arke.png"
+          install -m 0644 "$DIR/arke-256.png" "$ICON_ROOT/256x256/apps/arke.png"
+          install -m 0644 "$DIR/arke.svg" "$ICON_ROOT/scalable/apps/arke.svg"
+          if [ ! -f "$ICON_ROOT/index.theme" ] && [ -f /usr/share/icons/hicolor/index.theme ]; then
+            install -m 0644 /usr/share/icons/hicolor/index.theme "$ICON_ROOT/index.theme"
+          fi
           sed "s|^Exec=.*|Exec=$HOME/.local/bin/arke %U|" "$DIR/arke.desktop" \
             > "$HOME/.local/share/applications/arke.desktop"
+          if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -f -t "$ICON_ROOT" || true
+          fi
           if command -v update-desktop-database >/dev/null 2>&1; then
             update-desktop-database "$HOME/.local/share/applications" || true
           fi
@@ -116,7 +132,8 @@ jobs:
           chmod +x dist-linux/install.sh
 
           mkdir -p release-assets
-          tar -C dist-linux -czf release-assets/arke-linux-x86_64.tar.gz arke arke.svg arke.desktop install.sh
+          tar -C dist-linux -czf release-assets/arke-linux-x86_64.tar.gz \
+            arke arke.svg arke-32.png arke-96.png arke-256.png arke.desktop install.sh
           (cd release-assets && sha256sum arke-linux-x86_64.tar.gz > arke-linux-x86_64.tar.gz.sha256)
           ls -lh release-assets
 
@@ -125,13 +142,17 @@ jobs:
           mkdir -p Arke.AppDir/usr/bin \
                    Arke.AppDir/usr/share/applications \
                    Arke.AppDir/usr/share/icons/hicolor/scalable/apps \
-                   Arke.AppDir/usr/share/icons/hicolor/96x96/apps
+                   Arke.AppDir/usr/share/icons/hicolor/32x32/apps \
+                   Arke.AppDir/usr/share/icons/hicolor/96x96/apps \
+                   Arke.AppDir/usr/share/icons/hicolor/256x256/apps
           cp target/release-fast/arke Arke.AppDir/usr/bin/arke
           chmod +x Arke.AppDir/usr/bin/arke
           cp crates/app/assets/brand/arke.svg Arke.AppDir/usr/share/icons/hicolor/scalable/apps/arke.svg
-          cp crates/app/assets/brand/arke.svg Arke.AppDir/arke.svg
+          cp crates/app/assets/brand/arke-32.png Arke.AppDir/usr/share/icons/hicolor/32x32/apps/arke.png
           cp crates/app/assets/brand/arke-96.png Arke.AppDir/usr/share/icons/hicolor/96x96/apps/arke.png
-          ln -sf arke.svg Arke.AppDir/.DirIcon
+          cp dist-linux/arke-256.png Arke.AppDir/usr/share/icons/hicolor/256x256/apps/arke.png
+          cp dist-linux/arke-256.png Arke.AppDir/arke.png
+          cp dist-linux/arke-256.png Arke.AppDir/.DirIcon
           cp dist-linux/arke.desktop Arke.AppDir/arke.desktop
           cp dist-linux/arke.desktop Arke.AppDir/usr/share/applications/arke.desktop
 

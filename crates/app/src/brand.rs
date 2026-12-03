@@ -13,9 +13,19 @@ static SMALL: LazyLock<Arc<Image>> =
     LazyLock::new(|| png(include_bytes!("../assets/brand/arke-32.png")));
 static LARGE: LazyLock<Arc<Image>> =
     LazyLock::new(|| png(include_bytes!("../assets/brand/arke-96.png")));
+static WINDOW_ICON: LazyLock<Option<Arc<image::RgbaImage>>> = LazyLock::new(|| {
+    image::load_from_memory(include_bytes!("../assets/brand/arke-96.png"))
+        .ok()
+        .map(|decoded| Arc::new(decoded.into_rgba8()))
+});
 
 fn png(bytes: &'static [u8]) -> Arc<Image> {
     Arc::new(Image::from_bytes(ImageFormat::Png, bytes.to_vec()))
+}
+
+/// Decoded RGBA window icon (used by X11 `_NET_WM_ICON` via `WindowOptions::icon`).
+pub(crate) fn window_icon() -> Option<Arc<image::RgbaImage>> {
+    WINDOW_ICON.clone()
 }
 
 /// Sidebar mark: 16 px, centered on the sidebar's icon column (the Home row and the tree icons

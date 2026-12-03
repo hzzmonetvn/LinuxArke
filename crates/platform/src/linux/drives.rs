@@ -308,13 +308,23 @@ fn mount_unmounted_removable(lsblk: &HashMap<String, LsblkEntry>) -> bool {
         if EJECTED_DEVICES.lock().contains(dev) {
             continue;
         }
-        let ok = Command::new("udisksctl")
+        let mut ok = Command::new("udisksctl")
             .args(["mount", "-b", dev, "--no-user-interaction"])
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status()
             .is_ok_and(|s| s.success());
+        if !ok && entry.fs_type.as_deref() == Some("ntfs") {
+            // Dirty NTFS volumes often fail under kernel `ntfs3` unless mounted via `-t ntfs`.
+            ok = Command::new("udisksctl")
+                .args(["mount", "-b", dev, "-t", "ntfs", "--no-user-interaction"])
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()
+                .is_ok_and(|s| s.success());
+        }
         if ok {
             mounted_any = true;
         }

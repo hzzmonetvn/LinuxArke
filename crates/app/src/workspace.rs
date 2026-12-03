@@ -668,23 +668,7 @@ impl Workspace {
 }
 
 fn home() -> PathBuf {
-    #[cfg(windows)]
-    let env = std::env::var_os("USERPROFILE");
-    #[cfg(not(windows))]
-    let env = std::env::var_os("HOME");
-    env.filter(|v| !v.is_empty()).map_or_else(
-        || {
-            #[cfg(windows)]
-            {
-                PathBuf::from("C:\\")
-            }
-            #[cfg(not(windows))]
-            {
-                PathBuf::from("/")
-            }
-        },
-        PathBuf::from,
-    )
+    crate::app_windows::home_folder()
 }
 
 /// Window drag area (the system handles double click to maximize); right click opens Arke's window menu.

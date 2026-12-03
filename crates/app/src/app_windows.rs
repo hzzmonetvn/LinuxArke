@@ -116,7 +116,23 @@ pub(crate) fn bring_to_front(window: &gpui::Window, explorer_thread: Option<u32>
 
 /// The user profile folder (string handling only).
 pub(crate) fn home_folder() -> PathBuf {
-    std::env::var_os("USERPROFILE").map_or_else(|| PathBuf::from("C:\\"), PathBuf::from)
+    #[cfg(windows)]
+    let env = std::env::var_os("USERPROFILE");
+    #[cfg(not(windows))]
+    let env = std::env::var_os("HOME");
+    env.filter(|v| !v.is_empty()).map_or_else(
+        || {
+            #[cfg(windows)]
+            {
+                PathBuf::from("C:\\")
+            }
+            #[cfg(not(windows))]
+            {
+                PathBuf::from("/")
+            }
+        },
+        PathBuf::from,
+    )
 }
 
 pub(crate) fn open_explorer(

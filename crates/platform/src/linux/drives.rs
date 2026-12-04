@@ -13,8 +13,11 @@ use crate::DriveEvent;
 use crate::error::EjectError;
 use crate::types::VolumeInfo;
 
-/// Removable devices explicitly ejected during this session; cleared when unplugged.
+/// Removable devices explicitly ejected or already auto-mount-attempted in this plug session.
+/// Cleared automatically when the device disappears from `lsblk` (unplugged).
 static EJECTED_DEVICES: LazyLock<Mutex<HashSet<String>>> =
+    LazyLock::new(|| Mutex::new(HashSet::new()));
+static ATTEMPTED_MOUNTS: LazyLock<Mutex<HashSet<String>>> =
     LazyLock::new(|| Mutex::new(HashSet::new()));
 
 /// A mounted drive or network share suitable for display and drive queries.
@@ -285,11 +288,13 @@ fn is_appimage_mount(fs_type: &str, mp: &Path) -> bool {
             .is_some_and(|n| n.to_string_lossy().starts_with(".mount_"))
 }
 
-/// Mounts unmounted removable/USB partitions via `udisksctl` unless the user ejected them.
+/// Mounts unmounted removable/USB partitions via `udisksctl` once per plug-in, unless ejected.
 fn mount_unmounted_removable(lsblk: &HashMap<String, LsblkEntry>) -> bool {
     {
         let mut ejected = EJECTED_DEVICES.lock();
         ejected.retain(|dev| lsblk.contains_key(dev));
+        let mut attempted = ATTEMPTED_MOUNTS.lock();
+        attempted.retain(|dev| lsblk.contains_key(dev));
     }
     let mut mounted_any = false;
     for (dev, entry) in lsblk {
@@ -305,7 +310,7 @@ fn mount_unmounted_removable(lsblk: &HashMap<String, LsblkEntry>) -> bool {
         {
             continue;
         }
-        if EJECTED_DEVICES.lock().contains(dev) {
+        if EJECTED_DEVICES.lock().contains(dev) || !ATTEMPTED_MOUNTS.lock().insert(dev.clone()) {
             continue;
         }
         let mut ok = Command::new("udisksctl")
@@ -316,23 +321,15 @@ fn mount_unmounted_removable(lsblk: &HashMap<String, LsblkEntry>) -> bool {
             .status()
             .is_ok_and(|s| s.success());
         if !ok && entry.fs_type.as_deref() == Some("ntfs") {
-            // Dirty or hibernated NTFS volumes often fail under default `ntfs3` rw; try `-t ntfs`
-            // and fall back to read-only (`-o ro`) so the user can still browse the drive.
-            for args in [
-                &["mount", "-b", dev.as_str(), "-t", "ntfs", "--no-user-interaction"][..],
-                &["mount", "-b", dev.as_str(), "-o", "ro", "--no-user-interaction"][..],
-            ] {
-                ok = Command::new("udisksctl")
-                    .args(args)
-                    .stdin(Stdio::null())
-                    .stdout(Stdio::null())
-                    .stderr(Stdio::null())
-                    .status()
-                    .is_ok_and(|s| s.success());
-                if ok {
-                    break;
-                }
-            }
+            // Dirty/hibernated NTFS volumes fail under default rw `ntfs3`; try `-o ro` once so
+            // the user can still read files without spamming udev/udisks2.
+            ok = Command::new("udisksctl")
+                .args(["mount", "-b", dev, "-o", "ro", "--no-user-interaction"])
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()
+                .is_ok_and(|s| s.success());
         }
         if ok {
             mounted_any = true;
@@ -631,7 +628,7 @@ pub fn start_watch(tx: flume::Sender<DriveEvent>) {
         };
         for line in std::io::BufReader::new(stdout).lines().map_while(Result::ok) {
             if line.contains("UDEV")
-                && (line.contains(" add ") || line.contains(" remove ") || line.contains(" change "))
+                && (line.contains(" add ") || line.contains(" remove "))
                 && udev_tx.send(DriveEvent::Changed).is_err()
             {
                 let _ = child.kill();

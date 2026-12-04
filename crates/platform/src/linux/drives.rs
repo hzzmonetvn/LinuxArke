@@ -316,14 +316,23 @@ fn mount_unmounted_removable(lsblk: &HashMap<String, LsblkEntry>) -> bool {
             .status()
             .is_ok_and(|s| s.success());
         if !ok && entry.fs_type.as_deref() == Some("ntfs") {
-            // Dirty NTFS volumes often fail under kernel `ntfs3` unless mounted via `-t ntfs`.
-            ok = Command::new("udisksctl")
-                .args(["mount", "-b", dev, "-t", "ntfs", "--no-user-interaction"])
-                .stdin(Stdio::null())
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status()
-                .is_ok_and(|s| s.success());
+            // Dirty or hibernated NTFS volumes often fail under default `ntfs3` rw; try `-t ntfs`
+            // and fall back to read-only (`-o ro`) so the user can still browse the drive.
+            for args in [
+                &["mount", "-b", dev.as_str(), "-t", "ntfs", "--no-user-interaction"][..],
+                &["mount", "-b", dev.as_str(), "-o", "ro", "--no-user-interaction"][..],
+            ] {
+                ok = Command::new("udisksctl")
+                    .args(args)
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .status()
+                    .is_ok_and(|s| s.success());
+                if ok {
+                    break;
+                }
+            }
         }
         if ok {
             mounted_any = true;

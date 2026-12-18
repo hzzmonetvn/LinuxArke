@@ -188,7 +188,7 @@ path.placeholder:
   fr: "Saisissez un chemin, par ex. C:\\Windows ou %USERPROFILE%"
   ko: "경로 입력(예: C:\\Windows, %USERPROFILE%)"
   th: "พิมพ์พาธ เช่น C:\\Windows หรือ %USERPROFILE%"
-  vi: "Nhập đường dẫn, ví dụ C:\Windows hoặc %USERPROFILE%"
+  vi: "Nhập đường dẫn, ví dụ C:\\Windows hoặc %USERPROFILE%"
 filter.placeholder:
   en: Search (Ctrl+F)
   zh-TW: 搜尋（Ctrl+F）

@@ -4349,7 +4349,7 @@ settings.copy_path_quoted:
   fr: "Entre guillemets (C:\\a\\b)"
   ko: "따옴표 포함 (C:\\a\\b)"
   th: "ในเครื่องหมายคำพูด (C:\\a\\b)"
-  vi: "Trong ngoặc kép (C:\a\b)"
+  vi: "Trong ngoặc kép (C:\\a\\b)"
 settings.copy_path_plain:
   en: Plain (C:\a\b)
   zh-TW: 不加引號（C:\a\b）
@@ -4362,7 +4362,7 @@ settings.copy_path_plain:
   fr: "Sans guillemets (C:\\a\\b)"
   ko: "따옴표 없음 (C:\\a\\b)"
   th: "แบบธรรมดา (C:\\a\\b)"
-  vi: "Thuần (C:\a\b)"
+  vi: "Thuần (C:\\a\\b)"
 settings.copy_path_slash:
   en: With / (C:/a/b)
   zh-TW: 使用 /（C:/a/b）

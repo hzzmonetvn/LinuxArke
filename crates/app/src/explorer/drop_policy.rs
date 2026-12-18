@@ -2438,7 +2438,7 @@ mod tests {
             Label::NoTarget,
         ];
         for locale in [
-            "en", "zh-TW", "zh-CN", "de", "es", "pt-BR", "ja", "ru", "fr", "ko", "th",
+            "en", "zh-TW", "zh-CN", "de", "es", "pt-BR", "ja", "ru", "fr", "ko", "th", "vi",
         ] {
             for label in labels {
                 let key = label.key();

@@ -4,7 +4,7 @@
 /// The locale of Arke's for a system locale name (`zh-HK`, `de-AT`, `pt_PT`): Traditional
 /// Chinese ones (TW, HK, MO, Hant) map to zh-TW, other Chinese ones (CN, SG, Hans, plain zh) to
 /// zh-CN, Japanese, German, Spanish and Portuguese ones to ja, de, es and pt-BR, Russian, French,
-/// Korean and Thai ones to ru, fr, ko and th, everything else to English.
+/// Korean, Thai and Vietnamese ones to ru, fr, ko, th and vi, everything else to English.
 pub(crate) fn locale_for(system: &str) -> &'static str {
     let lower = system.to_ascii_lowercase();
     // Traditional first: "zh-Hant-CN" style names would otherwise look Simplified.
@@ -35,6 +35,8 @@ pub(crate) fn locale_for(system: &str) -> &'static str {
         "ko"
     } else if is_language(&lower, "th") {
         "th"
+    } else if is_language(&lower, "vi") {
+        "vi"
     } else {
         "en"
     }

@@ -235,7 +235,7 @@ mod access_tests {
     use super::*;
 
     const LOCALES: [&str; 11] = [
-        "en", "zh-TW", "zh-CN", "de", "es", "pt-BR", "ja", "ru", "fr", "ko", "th",
+        "en", "zh-TW", "zh-CN", "de", "es", "pt-BR", "ja", "ru", "fr", "ko", "th", "vi",
     ];
 
     /// No key for these: every letter of their words was taken by something they share a menu

@@ -178,7 +178,7 @@ fn the_progress_toast_gives_the_time_left_and_speed_a_line_of_their_own(cx: &mut
 
     let mut wrong = Vec::new();
     for locale in [
-        "en", "zh-TW", "zh-CN", "de", "es", "pt-BR", "ja", "ru", "fr", "ko", "th",
+        "en", "zh-TW", "zh-CN", "de", "es", "pt-BR", "ja", "ru", "fr", "ko", "th", "vi",
     ] {
         rust_i18n::set_locale(locale);
         set_done(&view, cx, 1_226);

@@ -18,6 +18,7 @@ window.minimize:
   fr: "Réduire"
   ko: "최소화"
   th: "ย่อเล็กสุด"
+  vi: Thu nhỏ
 window.maximize:
   en: Maximize
   zh-TW: 最大化
@@ -30,6 +31,7 @@ window.maximize:
   fr: "Agrandir"
   ko: "최대화"
   th: "ขยายใหญ่สุด"
+  vi: Phóng to
 window.restore:
   en: Restore
   zh-TW: 還原
@@ -42,6 +44,7 @@ window.restore:
   fr: "Restaurer"
   ko: "이전 크기로"
   th: "คืนค่า"
+  vi: Khôi phục
 window.close:
   en: Close window
   zh-TW: 關閉視窗
@@ -55,6 +58,7 @@ window.close:
   ko: "창 닫기"
   th: "ปิดหน้าต่าง"
 # ─── Context bar
+  vi: Đóng cửa sổ
 ctx.paste:
   en: Paste
   zh-TW: 貼上
@@ -67,6 +71,7 @@ ctx.paste:
   fr: "Coller"
   ko: "붙여넣기"
   th: "วาง"
+  vi: Dán
 ctx.new_folder:
   en: New folder
   zh-TW: "新增資料夾"
@@ -79,6 +84,7 @@ ctx.new_folder:
   fr: "Nouveau dossier"
   ko: "새 폴더"
   th: "โฟลเดอร์ใหม่"
+  vi: Thư mục mới
 ctx.new_folder_tip:
   en: New folder (Ctrl+Shift+N)
   zh-TW: 新增資料夾（Ctrl+Shift+N）
@@ -91,6 +97,7 @@ ctx.new_folder_tip:
   fr: "Nouveau dossier (Ctrl+Shift+N)"
   ko: "새 폴더 (Ctrl+Shift+N)"
   th: "โฟลเดอร์ใหม่ (Ctrl+Shift+N)"
+  vi: Thư mục mới (Ctrl+Shift+N)
 ctx.view_details:
   en: Details (Ctrl+Shift+6)
   zh-TW: 詳細資料（Ctrl+Shift+6）
@@ -103,6 +110,7 @@ ctx.view_details:
   fr: "Détails (Ctrl+Shift+6)"
   ko: "자세히 (Ctrl+Shift+6)"
   th: "รายละเอียด (Ctrl+Shift+6)"
+  vi: Chi tiết (Ctrl+Shift+6)
 ctx.view_icons:
   en: Large icons (Ctrl+Shift+2)
   zh-TW: 大圖示（Ctrl+Shift+2）
@@ -115,6 +123,7 @@ ctx.view_icons:
   fr: "Grandes icônes (Ctrl+Shift+2)"
   ko: "큰 아이콘 (Ctrl+Shift+2)"
   th: "ไอคอนขนาดใหญ่ (Ctrl+Shift+2)"
+  vi: Biểu tượng lớn (Ctrl+Shift+2)
 ctx.view_icons_xl:
   en: Extra large icons (Ctrl+Shift+1)
   zh-TW: 超大圖示（Ctrl+Shift+1）
@@ -127,6 +136,7 @@ ctx.view_icons_xl:
   fr: "Très grandes icônes (Ctrl+Shift+1)"
   ko: "아주 큰 아이콘 (Ctrl+Shift+1)"
   th: "ไอคอนขนาดใหญ่พิเศษ (Ctrl+Shift+1)"
+  vi: Biểu tượng cực lớn (Ctrl+Shift+1)
 ctx.view_icons_medium:
   en: Medium icons (Ctrl+Shift+3)
   zh-TW: 中圖示（Ctrl+Shift+3）
@@ -139,6 +149,7 @@ ctx.view_icons_medium:
   fr: "Icônes moyennes (Ctrl+Shift+3)"
   ko: "보통 아이콘 (Ctrl+Shift+3)"
   th: "ไอคอนขนาดกลาง (Ctrl+Shift+3)"
+  vi: Biểu tượng vừa (Ctrl+Shift+3)
 ctx.view_icons_small:
   en: Small icons (Ctrl+Shift+4)
   zh-TW: 小圖示（Ctrl+Shift+4）
@@ -151,6 +162,7 @@ ctx.view_icons_small:
   fr: "Petites icônes (Ctrl+Shift+4)"
   ko: "작은 아이콘 (Ctrl+Shift+4)"
   th: "ไอคอนขนาดเล็ก (Ctrl+Shift+4)"
+  vi: Biểu tượng nhỏ (Ctrl+Shift+4)
 ctx.view_icons_custom:
   en: "Icons, %{px} px"
   zh-TW: "圖示，%{px} px"
@@ -163,6 +175,7 @@ ctx.view_icons_custom:
   fr: "Icônes, %{px} px"
   ko: "아이콘, %{px}px"
   th: "ไอคอน %{px} px"
+  vi: "Biểu tượng, %{px} px"
 ctx.split_on:
   en: "Split into two panes"
   zh-TW: "分割成兩個窗格"
@@ -175,6 +188,7 @@ ctx.split_on:
   fr: "Diviser en deux volets"
   ko: "창 2개로 나누기"
   th: "แยกเป็นสองบานหน้าต่าง"
+  vi: Chia đôi khung
 ctx.split_off:
   en: "Back to one pane"
   zh-TW: "取消分割"
@@ -187,6 +201,7 @@ ctx.split_off:
   fr: "Revenir à un seul volet"
   ko: "창 1개로 되돌리기"
   th: "กลับเป็นบานหน้าต่างเดียว"
+  vi: Quay lại một khung
 menu.set_background:
   en: Set as Arke background
   zh-TW: "設為 Arke 背景"
@@ -199,6 +214,7 @@ menu.set_background:
   fr: "Définir comme arrière-plan d'Arke"
   ko: "Arke 배경으로 설정"
   th: "ตั้งเป็นพื้นหลังของ Arke"
+  vi: Đặt làm hình nền Arke
 menu.import_settings:
   en: Import as Arke settings
   zh-TW: 匯入 Arke 設定
@@ -211,6 +227,7 @@ menu.import_settings:
   fr: "Importer comme paramètres d'Arke"
   ko: "Arke 설정으로 가져오기"
   th: "นำเข้าเป็นการตั้งค่าของ Arke"
+  vi: Nhập làm cài đặt Arke
 openwith.title:
   en: Open with
   zh-TW: 「以…開啟」的程式
@@ -223,6 +240,7 @@ openwith.title:
   fr: "Ouvrir avec"
   ko: "연결 프로그램"
   th: "เปิดด้วย"
+  vi: Mở bằng
 openwith.placeholder:
   en: Path to a program (.exe) to add
   zh-TW: "要加入的程式路徑（.exe）"
@@ -235,6 +253,7 @@ openwith.placeholder:
   fr: "Chemin d'un programme (.exe) à ajouter"
   ko: "추가할 프로그램(.exe)의 경로"
   th: "พาธของโปรแกรม (.exe) ที่จะเพิ่ม"
+  vi: Đường dẫn đến chương trình (.exe) cần thêm
 openwith.add:
   en: Add another program
   zh-TW: 加入其他程式
@@ -247,6 +266,7 @@ openwith.add:
   fr: "Ajouter un autre programme"
   ko: "다른 프로그램 추가"
   th: "เพิ่มโปรแกรมอื่น"
+  vi: Thêm chương trình khác
 openwith.pick_title:
   en: Choose a program
   zh-TW: 選擇程式
@@ -259,6 +279,7 @@ openwith.pick_title:
   fr: "Choisir un programme"
   ko: "프로그램 선택"
   th: "เลือกโปรแกรม"
+  vi: Chọn chương trình
 openwith.filter:
   en: Programs
   zh-TW: 程式
@@ -271,6 +292,7 @@ openwith.filter:
   fr: "Programmes"
   ko: "프로그램"
   th: "โปรแกรม"
+  vi: Chương trình
 openwith.remove:
   en: Remove
   zh-TW: 移除
@@ -283,6 +305,7 @@ openwith.remove:
   fr: "Supprimer"
   ko: "제거"
   th: "เอาออก"
+  vi: Gỡ bỏ
 menu.open_terminal:
   en: "Open in Terminal"
   zh-TW: "在終端機開啟"
@@ -295,6 +318,7 @@ menu.open_terminal:
   fr: "Ouvrir dans Terminal"
   ko: "터미널에서 열기"
   th: "เปิดใน Terminal"
+  vi: Mở trong Terminal
 menu.fit_column:
   en: Size column to fit
   zh-TW: 調整此欄寬度以符合內容
@@ -307,6 +331,7 @@ menu.fit_column:
   fr: "Ajuster la colonne au contenu"
   ko: "열 너비를 내용에 맞추기"
   th: "ปรับขนาดคอลัมน์นี้ให้พอดี"
+  vi: "Vừa chiều rộng cột"
 menu.fit_columns:
   en: Size all columns to fit
   zh-TW: 調整所有欄位寬度以符合內容
@@ -319,6 +344,7 @@ menu.fit_columns:
   fr: "Ajuster toutes les colonnes au contenu"
   ko: "모든 열 너비를 내용에 맞추기"
   th: "ปรับขนาดทุกคอลัมน์ให้พอดี"
+  vi: "Vừa chiều rộng tất cả cột"
 menu.reset_column_order:
   en: Reset column order
   zh-TW: 重設欄位順序
@@ -332,6 +358,7 @@ menu.reset_column_order:
   ko: "열 순서 초기화"
   th: "รีเซ็ตลำดับคอลัมน์"
 # ─── Grouping: "Group by" under "Sort by" and in the sort flyout, a group header's menu (#402, #489)
+  vi: Đặt lại thứ tự cột
 menu.group_by:
   en: Group by
   zh-TW: 分組依據
@@ -344,6 +371,7 @@ menu.group_by:
   fr: "Grouper par"
   ko: "그룹화 기준"
   th: "จัดกลุ่มตาม"
+  vi: "Nhóm theo"
 menu.group_none:
   en: None
   zh-TW: 不分組
@@ -356,6 +384,7 @@ menu.group_none:
   fr: "Aucun"
   ko: "없음"
   th: "ไม่มี"
+  vi: Không có
 menu.group_same_as_sort:
   en: Same as sort
   zh-TW: 跟排序相同
@@ -368,6 +397,7 @@ menu.group_same_as_sort:
   fr: "Comme le tri"
   ko: "정렬과 같게"
   th: "เหมือนการเรียงลำดับ"
+  vi: "Giống sắp xếp"
 menu.folders_own_group:
   en: Folders as their own group
   zh-TW: 資料夾自成一組
@@ -380,6 +410,7 @@ menu.folders_own_group:
   fr: "Dossiers dans un groupe à part"
   ko: "폴더를 별도 그룹으로"
   th: "แยกโฟลเดอร์เป็นกลุ่มของตัวเอง"
+  vi: "Thư mục thành nhóm riêng"
 menu.collapse_all_groups:
   en: Collapse all groups
   zh-TW: 摺疊所有分組
@@ -392,6 +423,7 @@ menu.collapse_all_groups:
   fr: "Réduire tous les groupes"
   ko: "모든 그룹 접기"
   th: "ยุบทุกกลุ่ม"
+  vi: "Thu gọn tất cả nhóm"
 menu.expand_all_groups:
   en: Expand all groups
   zh-TW: 展開所有分組
@@ -405,6 +437,7 @@ menu.expand_all_groups:
   ko: "모든 그룹 펼치기"
   th: "ขยายทุกกลุ่ม"
 # ─── Context menu
+  vi: "Mở rộng tất cả nhóm"
 menu.new:
   en: New
   zh-TW: 新增
@@ -417,6 +450,7 @@ menu.new:
   fr: "Nouveau"
   ko: "새로 만들기"
   th: "ใหม่"
+  vi: Mới
 menu.new_folder:
   en: New folder
   zh-TW: 新增資料夾
@@ -429,6 +463,7 @@ menu.new_folder:
   fr: "Nouveau dossier"
   ko: "새 폴더"
   th: "โฟลเดอร์ใหม่"
+  vi: Thư mục mới
 menu.new_sub_folder:
   en: Folder
   zh-TW: 資料夾
@@ -441,6 +476,7 @@ menu.new_sub_folder:
   fr: "Dossier"
   ko: "폴더"
   th: "โฟลเดอร์"
+  vi: Thư mục
 menu.new_shortcut:
   en: Shortcut
   zh-TW: 捷徑
@@ -453,6 +489,7 @@ menu.new_shortcut:
   fr: "Raccourci"
   ko: "바로 가기"
   th: "ทางลัด"
+  vi: Shortcut
 menu.new_file_in:
   en: "New file…"
   zh-TW: "新增檔案…"
@@ -465,6 +502,7 @@ menu.new_file_in:
   fr: "Nouveau fichier…"
   ko: "새 파일…"
   th: "ไฟล์ใหม่…"
+  vi: Tệp mới…
 menu.new_folder_in:
   en: "New folder…"
   zh-TW: "新增資料夾…"
@@ -477,6 +515,7 @@ menu.new_folder_in:
   fr: "Nouveau dossier…"
   ko: "새 폴더…"
   th: "โฟลเดอร์ใหม่…"
+  vi: Thư mục mới…
 menu.search_in_folder:
   en: "Search in this folder"
   zh-TW: "在此資料夾中搜尋"
@@ -489,6 +528,7 @@ menu.search_in_folder:
   fr: "Rechercher dans ce dossier"
   ko: "이 폴더에서 검색"
   th: "ค้นหาในโฟลเดอร์นี้"
+  vi: Tìm kiếm trong thư mục này
 menu.copy_relative_path:
   en: "Copy relative path"
   zh-TW: "複製相對路徑"
@@ -501,6 +541,7 @@ menu.copy_relative_path:
   fr: "Copier le chemin relatif"
   ko: "상대 경로 복사"
   th: "คัดลอกพาธสัมพัทธ์"
+  vi: Sao chép đường dẫn tương đối
 menu.paste:
   en: Paste
   zh-TW: 貼上
@@ -513,6 +554,7 @@ menu.paste:
   fr: "Coller"
   ko: "붙여넣기"
   th: "วาง"
+  vi: Dán
 menu.view_details:
   en: Details
   zh-TW: 詳細資料
@@ -525,6 +567,7 @@ menu.view_details:
   fr: "Détails"
   ko: "자세히"
   th: "รายละเอียด"
+  vi: Chi tiết
 menu.view_icons:
   en: Large icons
   zh-TW: 大圖示
@@ -537,6 +580,7 @@ menu.view_icons:
   fr: "Grandes icônes"
   ko: "큰 아이콘"
   th: "ไอคอนขนาดใหญ่"
+  vi: Biểu tượng lớn
 menu.view_icons_xl:
   en: Extra large icons
   zh-TW: 超大圖示
@@ -549,6 +593,7 @@ menu.view_icons_xl:
   fr: "Très grandes icônes"
   ko: "아주 큰 아이콘"
   th: "ไอคอนขนาดใหญ่พิเศษ"
+  vi: Biểu tượng rất lớn
 menu.view_icons_medium:
   en: Medium icons
   zh-TW: 中圖示
@@ -561,6 +606,7 @@ menu.view_icons_medium:
   fr: "Icônes moyennes"
   ko: "보통 아이콘"
   th: "ไอคอนขนาดกลาง"
+  vi: Biểu tượng vừa
 menu.view_icons_small:
   en: Small icons
   zh-TW: 小圖示
@@ -573,6 +619,7 @@ menu.view_icons_small:
   fr: "Petites icônes"
   ko: "작은 아이콘"
   th: "ไอคอนขนาดเล็ก"
+  vi: Biểu tượng nhỏ
 menu.view:
   en: View
   zh-TW: 檢視
@@ -585,6 +632,7 @@ menu.view:
   fr: "Affichage"
   ko: "보기"
   th: "มุมมอง"
+  vi: Xem
 menu.refresh:
   en: Refresh
   zh-TW: 重新整理
@@ -597,6 +645,7 @@ menu.refresh:
   fr: "Actualiser"
   ko: "새로 고침"
   th: "รีเฟรช"
+  vi: Làm mới
 menu.copy_path:
   en: Copy path
   zh-TW: 複製路徑
@@ -609,6 +658,7 @@ menu.copy_path:
   fr: "Copier le chemin"
   ko: "경로 복사"
   th: "คัดลอกเป็นพาธ"
+  vi: Sao chép đường dẫn
 menu.open_in_explorer:
   en: Open in Windows File Explorer
   zh-TW: 在 Windows 檔案總管中開啟
@@ -621,6 +671,7 @@ menu.open_in_explorer:
   fr: "Ouvrir dans l'Explorateur de fichiers Windows"
   ko: "Windows 파일 탐색기에서 열기"
   th: "เปิดใน File Explorer ของ Windows"
+  vi: "Mở trong Windows File Explorer"
 menu.reveal_in_explorer:
   en: Show in Windows File Explorer
   zh-TW: 在 Windows 檔案總管中顯示
@@ -633,6 +684,7 @@ menu.reveal_in_explorer:
   fr: "Afficher dans l'Explorateur de fichiers Windows"
   ko: "Windows 파일 탐색기에서 표시"
   th: "แสดงใน File Explorer ของ Windows"
+  vi: "Hiện trong Windows File Explorer"
 menu.open_in_file_manager:
   en: Open in File Manager
   zh-TW: 在檔案管理員中開啟
@@ -645,6 +697,7 @@ menu.open_in_file_manager:
   fr: "Ouvrir dans le gestionnaire de fichiers"
   ko: "파일 관리자에서 열기"
   th: "เปิดในตัวจัดการไฟล์"
+  vi: "Mở trong Trình quản lý tệp"
 menu.reveal_in_file_manager:
   en: Show in File Manager
   zh-TW: 在檔案管理員中顯示
@@ -657,6 +710,7 @@ menu.reveal_in_file_manager:
   fr: "Afficher dans le gestionnaire de fichiers"
   ko: "파일 관리자에서 표시"
   th: "แสดงในตัวจัดการไฟล์"
+  vi: "Hiện trong Trình quản lý tệp"
 menu.scripts:
   en: Scripts
   zh-TW: 命令稿
@@ -669,6 +723,7 @@ menu.scripts:
   fr: Scripts
   ko: "스크립트"
   th: "สคริปต์"
+  vi: "Tập lệnh"
 menu.open:
   en: Open
   zh-TW: 開啟
@@ -681,6 +736,7 @@ menu.open:
   fr: "Ouvrir"
   ko: "열기"
   th: "เปิด"
+  vi: Mở
 menu.open_in_new_tab:
   en: Open in new tab
   zh-TW: 在新分頁開啟
@@ -693,6 +749,7 @@ menu.open_in_new_tab:
   fr: "Ouvrir dans un nouvel onglet"
   ko: "새 탭에서 열기"
   th: "เปิดในแท็บใหม่"
+  vi: Mở trong tab mới
 menu.ctrl_click:
   en: Ctrl+click
   zh-TW: Ctrl+按一下
@@ -705,6 +762,7 @@ menu.ctrl_click:
   fr: "Ctrl+clic"
   ko: "Ctrl+클릭"
   th: "Ctrl+คลิก"
+  vi: Ctrl+click
 menu.extract_to:
   en: "Extract to “%{name}\\”"
   zh-TW: 解壓縮到「%{name}\」
@@ -717,6 +775,7 @@ menu.extract_to:
   fr: "Extraire vers « %{name}\\ »"
   ko: "“%{name}\\”에 압축 풀기"
   th: "แตกไฟล์ไปที่ “%{name}\\”"
+  vi: "Giải nén vào “%{name}\\”"
 menu.extract_each:
   en: Extract each to its own folder
   zh-TW: 分別解壓縮到各自的資料夾
@@ -729,6 +788,7 @@ menu.extract_each:
   fr: "Extraire chacun dans son propre dossier"
   ko: "각각 별도의 폴더에 압축 풀기"
   th: "แตกไฟล์แต่ละไฟล์ไปยังโฟลเดอร์ของตัวเอง"
+  vi: Giải nén từng tệp vào thư mục riêng
 menu.extract_here:
   en: Extract here
   zh-TW: 解壓縮到此處
@@ -741,6 +801,7 @@ menu.extract_here:
   fr: "Extraire ici"
   ko: "여기에 압축 풀기"
   th: "แตกไฟล์ที่นี่"
+  vi: Giải nén tại đây
 menu.cut:
   en: Cut
   zh-TW: 剪下
@@ -753,6 +814,7 @@ menu.cut:
   fr: "Couper"
   ko: "잘라내기"
   th: "ตัด"
+  vi: Cắt
 menu.copy:
   en: Copy
   zh-TW: 複製
@@ -765,6 +827,7 @@ menu.copy:
   fr: "Copier"
   ko: "복사"
   th: "คัดลอก"
+  vi: Sao chép
 menu.rename:
   en: Rename
   zh-TW: 重新命名
@@ -777,6 +840,7 @@ menu.rename:
   fr: "Renommer"
   ko: "이름 바꾸기"
   th: "เปลี่ยนชื่อ"
+  vi: Đổi tên
 menu.delete:
   en: Delete
   zh-TW: 刪除
@@ -789,6 +853,7 @@ menu.delete:
   fr: "Supprimer"
   ko: "삭제"
   th: "ลบ"
+  vi: Xóa
 menu.select_all:
   en: Select all
   zh-TW: 全選
@@ -801,6 +866,7 @@ menu.select_all:
   fr: "Tout sélectionner"
   ko: "모두 선택"
   th: "เลือกทั้งหมด"
+  vi: Chọn tất cả
 menu.move_to_new_folder:
   en: Move to new folder
   zh-TW: 移到新資料夾
@@ -813,6 +879,7 @@ menu.move_to_new_folder:
   fr: "Déplacer vers un nouveau dossier"
   ko: "새 폴더로 이동"
   th: "ย้ายไปยังโฟลเดอร์ใหม่"
+  vi: Chuyển vào thư mục mới
 menu.copy_to_other_pane:
   en: Copy to other pane
   zh-TW: 複製到另一個窗格
@@ -825,6 +892,7 @@ menu.copy_to_other_pane:
   fr: "Copier vers l'autre volet"
   ko: "다른 창으로 복사"
   th: "คัดลอกไปยังอีกบานหน้าต่าง"
+  vi: Sao chép sang khung kia
 menu.move_to_other_pane:
   en: Move to other pane
   zh-TW: 移到另一個窗格
@@ -837,6 +905,7 @@ menu.move_to_other_pane:
   fr: "Déplacer vers l'autre volet"
   ko: "다른 창으로 이동"
   th: "ย้ายไปยังอีกบานหน้าต่าง"
+  vi: Di chuyển sang khung kia
 menu.new_text_file:
   en: New text document
   zh-TW: 新增文字文件
@@ -849,6 +918,7 @@ menu.new_text_file:
   fr: "Nouveau document texte"
   ko: "새 텍스트 문서"
   th: "เอกสารข้อความใหม่"
+  vi: Tài liệu văn bản mới
 menu.more_options:
   en: More options
   zh-TW: 更多選項
@@ -861,6 +931,7 @@ menu.more_options:
   fr: "Plus d'options"
   ko: "추가 옵션"
   th: "ตัวเลือกเพิ่มเติม"
+  vi: Tùy chọn khác
 menu.choose_app:
   en: Open with…
   zh-TW: 開啟檔案的方式…
@@ -875,6 +946,7 @@ menu.choose_app:
   th: "เปิดด้วย…"
 # A file's "Open with" submenu (#821): the apps for its type, then "Choose another app", as in
 # File Explorer.
+  vi: Mở bằng…
 menu.open_with_menu:
   en: Open with
   zh-TW: 開啟檔案的方式
@@ -887,6 +959,7 @@ menu.open_with_menu:
   fr: "Ouvrir avec"
   ko: "연결 프로그램"
   th: "เปิดด้วย"
+  vi: Mở bằng
 menu.choose_another_app:
   en: Choose another app
   zh-TW: 選擇其他應用程式
@@ -899,6 +972,7 @@ menu.choose_another_app:
   fr: "Choisir une autre application"
   ko: "다른 앱 선택"
   th: "เลือกแอปอื่น"
+  vi: "Chọn ứng dụng khác"
 menu.open_file_location:
   en: Open file location
   zh-TW: 開啟檔案位置
@@ -911,6 +985,7 @@ menu.open_file_location:
   fr: "Ouvrir l'emplacement du fichier"
   ko: "파일 위치 열기"
   th: "เปิดตำแหน่งไฟล์"
+  vi: Mở vị trí tệp
 menu.remove_recent:
   en: Remove from recent files
   zh-TW: 從最近使用的檔案中移除
@@ -923,6 +998,7 @@ menu.remove_recent:
   fr: "Supprimer des fichiers récents"
   ko: "최근 파일에서 제거"
   th: "เอาออกจากไฟล์ล่าสุด"
+  vi: "Xóa khỏi tệp gần đây"
 menu.open_file_location_new_tab:
   en: Open file location in new tab
   zh-TW: 在新分頁開啟檔案位置
@@ -935,6 +1011,7 @@ menu.open_file_location_new_tab:
   fr: "Ouvrir l'emplacement du fichier dans un nouvel onglet"
   ko: "새 탭에서 파일 위치 열기"
   th: "เปิดตำแหน่งไฟล์ในแท็บใหม่"
+  vi: "Mở vị trí tệp trong thẻ mới"
 menu.go_to_link_target:
   en: Go to link target
   zh-TW: 前往連結目標
@@ -947,6 +1024,7 @@ menu.go_to_link_target:
   fr: "Aller à la cible du lien"
   ko: "링크 대상으로 이동"
   th: "ไปยังเป้าหมายของลิงก์"
+  vi: Đi tới đích liên kết
 menu.keep_on_device:
   en: Always keep on this device
   zh-TW: 一律保留在此裝置
@@ -959,6 +1037,7 @@ menu.keep_on_device:
   fr: "Toujours conserver sur cet appareil"
   ko: "항상 이 장치에 유지"
   th: "เก็บไว้ในอุปกรณ์นี้เสมอ"
+  vi: Luôn giữ trên thiết bị này
 menu.free_up_space:
   en: Free up space
   zh-TW: 釋放空間
@@ -971,6 +1050,7 @@ menu.free_up_space:
   fr: "Libérer de l'espace"
   ko: "공간 확보"
   th: "เพิ่มพื้นที่ว่าง"
+  vi: Giải phóng dung lượng
 menu.pin_hint:
   en: Click a command's pin to keep it in the menu
   zh-TW: 按命令旁的圖釘可固定到主選單
@@ -983,6 +1063,7 @@ menu.pin_hint:
   fr: "Cliquez sur l'épingle d'une commande pour la garder dans le menu"
   ko: "명령의 핀을 클릭하면 메뉴에 유지됩니다"
   th: "คลิกหมุดของคำสั่งเพื่อเก็บไว้ในเมนู"
+  vi: Nhấp vào biểu tượng ghim của lệnh để giữ trong menu
 menu.pin_tip:
   en: Pin a command to keep it at the top, ready without waiting
   zh-TW: 按圖釘，這個指令會排到最上面，而且不用等讀取
@@ -995,6 +1076,7 @@ menu.pin_tip:
   fr: "Épinglez une commande pour la garder en haut, prête sans attendre"
   ko: "명령을 고정하면 맨 위에 두고 기다리지 않고 바로 사용할 수 있습니다"
   th: "ปักหมุดคำสั่งไว้ด้านบนเพื่อใช้ได้ทันทีโดยไม่ต้องรอ"
+  vi: "Ghim lệnh để giữ ở trên cùng, sẵn sàng dùng ngay không cần chờ"
 menu.pin_tip_ok:
   en: Got it
   zh-TW: 知道了
@@ -1007,6 +1089,7 @@ menu.pin_tip_ok:
   fr: "Compris"
   ko: "확인"
   th: "เข้าใจแล้ว"
+  vi: "Đã hiểu"
 menu.reading_others:
   en: Reading other programs' items…
   zh-TW: 正在讀取其他程式的項目…
@@ -1019,6 +1102,7 @@ menu.reading_others:
   fr: "Lecture des éléments des autres programmes…"
   ko: "다른 프로그램의 항목을 읽는 중…"
   th: "กำลังอ่านรายการของโปรแกรมอื่น…"
+  vi: "Đang đọc mục từ ứng dụng khác…"
 menu.pin_command:
   en: Pin to the main menu
   zh-TW: 釘到主選單
@@ -1031,6 +1115,7 @@ menu.pin_command:
   fr: "Épingler au menu principal"
   ko: "주 메뉴에 고정"
   th: "ปักหมุดในเมนูหลัก"
+  vi: Ghim vào menu chính
 menu.unpin_command:
   en: Unpin from the main menu
   zh-TW: 從主選單取消釘選
@@ -1043,6 +1128,7 @@ menu.unpin_command:
   fr: "Désépingler du menu principal"
   ko: "주 메뉴에서 고정 해제"
   th: "เลิกปักหมุดจากเมนูหลัก"
+  vi: Bỏ ghim khỏi menu chính
 menu.host_start_failed:
   en: "Couldn't load the Windows menu: %{error}"
   zh-TW: "無法載入 Windows 選單：%{error}"
@@ -1055,6 +1141,7 @@ menu.host_start_failed:
   fr: "Impossible de charger le menu Windows : %{error}"
   ko: "Windows 메뉴를 불러올 수 없습니다: %{error}"
   th: "โหลดเมนู Windows ไม่สำเร็จ: %{error}"
+  vi: "Không thể tải menu Windows: %{error}"
 jumplist.recent:
   en: Recent
   zh-TW: 最近
@@ -1067,6 +1154,7 @@ jumplist.recent:
   fr: "Récents"
   ko: "최근 항목"
   th: "ล่าสุด"
+  vi: Gần đây
 tray.open:
   en: New window
   zh-TW: 開新視窗
@@ -1079,6 +1167,7 @@ tray.open:
   fr: "Nouvelle fenêtre"
   ko: "새 창"
   th: "หน้าต่างใหม่"
+  vi: Cửa sổ mới
 tray.takeover:
   en: Open folders in Arke
   zh-TW: 用 Arke 開啟資料夾
@@ -1091,6 +1180,7 @@ tray.takeover:
   fr: "Ouvrir les dossiers dans Arke"
   ko: "Arke에서 폴더 열기"
   th: "เปิดโฟลเดอร์ใน Arke"
+  vi: Mở thư mục trong Arke
 tray.quit:
   en: Quit Arke
   zh-TW: 結束 Arke
@@ -1103,6 +1193,7 @@ tray.quit:
   fr: "Quitter Arke"
   ko: "Arke 종료"
   th: "ออกจาก Arke"
+  vi: Thoát Arke
 tray.update:
   en: "Update to Arke %{version}"
   zh-TW: "更新到 Arke %{version}"
@@ -1115,6 +1206,7 @@ tray.update:
   fr: "Mettre à jour vers Arke %{version}"
   ko: "Arke %{version}(으)로 업데이트"
   th: "อัปเดตเป็น Arke %{version}"
+  vi: "Cập nhật lên Arke %{version}"
 menu.host_blocked:
   en: "The Windows menu was blocked (usually by antivirus)"
   zh-TW: "Windows 選單遭到封鎖（通常是防毒軟體）"
@@ -1127,6 +1219,7 @@ menu.host_blocked:
   fr: "Le menu Windows a été bloqué (généralement par un antivirus)"
   ko: "Windows 메뉴가 차단되었습니다(대개 바이러스 백신 때문입니다)"
   th: "เมนู Windows ถูกบล็อก (มักเกิดจากโปรแกรมป้องกันไวรัส)"
+  vi: "Menu Windows đã bị chặn (thường do phần mềm diệt virus)"
 menu.host_gone:
   en: "The Windows menu closed; try again"
   zh-TW: "Windows 選單已關閉，請再試一次"
@@ -1139,6 +1232,7 @@ menu.host_gone:
   fr: "Le menu Windows s'est fermé ; réessayez"
   ko: "Windows 메뉴가 닫혔습니다. 다시 시도하세요"
   th: "เมนู Windows ปิดไปแล้ว ลองอีกครั้ง"
+  vi: "Menu Windows đã đóng; hãy thử lại"
 menu.host_timeout:
   en: "The Windows menu took too long"
   zh-TW: "Windows 選單回應逾時"
@@ -1151,6 +1245,7 @@ menu.host_timeout:
   fr: "Le menu Windows a mis trop de temps"
   ko: "Windows 메뉴에서 시간이 너무 오래 걸렸습니다"
   th: "เมนู Windows ใช้เวลานานเกินไป"
+  vi: "Menu Windows phản hồi quá lâu"
 menu.load_failed:
   en: "Couldn't read: %{error}"
   zh-TW: 讀取失敗：%{error}
@@ -1163,6 +1258,7 @@ menu.load_failed:
   fr: "Lecture impossible : %{error}"
   ko: "읽을 수 없습니다: %{error}"
   th: "อ่านไม่สำเร็จ: %{error}"
+  vi: "Không thể đọc: %{error}"
 menu.thread_start_failed:
   en: "Couldn't load the Windows menu"
   zh-TW: "無法載入 Windows 選單"
@@ -1175,6 +1271,7 @@ menu.thread_start_failed:
   fr: "Impossible de charger le menu Windows"
   ko: "Windows 메뉴를 불러올 수 없습니다"
   th: "โหลดเมนู Windows ไม่สำเร็จ"
+  vi: "Không thể tải menu Windows"
 menu.thread_gone:
   en: "The Windows menu closed"
   zh-TW: "Windows 選單已關閉"
@@ -1187,6 +1284,7 @@ menu.thread_gone:
   fr: "Le menu Windows s'est fermé"
   ko: "Windows 메뉴가 닫혔습니다"
   th: "เมนู Windows ปิดไปแล้ว"
+  vi: "Menu Windows đã đóng"
 menu.thread_no_reply:
   en: "The Windows menu isn't responding"
   zh-TW: "Windows 選單沒有回應"
@@ -1199,6 +1297,7 @@ menu.thread_no_reply:
   fr: "Le menu Windows ne répond pas"
   ko: "Windows 메뉴가 응답하지 않습니다"
   th: "เมนู Windows ไม่ตอบสนอง"
+  vi: "Menu Windows không phản hồi"
 menu.expired:
   en: This menu has expired; open it again
   zh-TW: 這個選單已經失效，請重新開啟
@@ -1211,6 +1310,7 @@ menu.expired:
   fr: "Ce menu a expiré ; rouvrez-le"
   ko: "이 메뉴는 만료되었습니다. 다시 여세요"
   th: "เมนูนี้หมดอายุแล้ว เปิดใหม่อีกครั้ง"
+  vi: Menu này đã hết hạn; hãy mở lại
 menu.loading:
   en: Loading…
   zh-TW: 載入中…
@@ -1223,6 +1323,7 @@ menu.loading:
   fr: "Chargement…"
   ko: "로드하는 중…"
   th: "กำลังโหลด…"
+  vi: Đang tải…
 menu.no_more_options:
   en: No other options
   zh-TW: 沒有其他選項
@@ -1235,6 +1336,7 @@ menu.no_more_options:
   fr: "Aucune autre option"
   ko: "다른 옵션이 없습니다"
   th: "ไม่มีตัวเลือกอื่น"
+  vi: Không có tùy chọn khác
 menu.submenu_empty:
   en: (Empty)
   zh-TW: （空的）
@@ -1247,6 +1349,7 @@ menu.submenu_empty:
   fr: "(Vide)"
   ko: "(비어 있음)"
   th: "(ว่างเปล่า)"
+  vi: (Trống)
 menu.copy_address:
   en: Copy address
   zh-TW: 複製位址
@@ -1259,6 +1362,7 @@ menu.copy_address:
   fr: "Copier l'adresse"
   ko: "주소 복사"
   th: "คัดลอกที่อยู่"
+  vi: Sao chép địa chỉ
 menu.copy_as_path:
   en: Copy as path
   zh-TW: 複製為路徑
@@ -1271,6 +1375,7 @@ menu.copy_as_path:
   fr: "Copier en tant que chemin"
   ko: "경로로 복사"
   th: "คัดลอกเป็นพาธ"
+  vi: Sao chép dưới dạng đường dẫn
 menu.edit_address:
   en: Edit address
   zh-TW: 編輯位址
@@ -1283,6 +1388,7 @@ menu.edit_address:
   fr: "Modifier l'adresse"
   ko: "주소 편집"
   th: "แก้ไขที่อยู่"
+  vi: Chỉnh sửa địa chỉ
 menu.clear_history:
   en: "Clear history"
   zh-TW: "清除瀏覽記錄"
@@ -1295,6 +1401,7 @@ menu.clear_history:
   fr: "Effacer l'historique"
   ko: "기록 지우기"
   th: "ล้างประวัติ"
+  vi: Xóa lịch sử
 menu.undo:
   en: Undo
   zh-TW: 復原
@@ -1307,6 +1414,7 @@ menu.undo:
   fr: "Annuler"
   ko: "실행 취소"
   th: "เลิกทำ"
+  vi: Hoàn tác
 menu.undo_op:
   en: "Undo %{op}"
   zh-TW: "復原「%{op}」"
@@ -1319,6 +1427,7 @@ menu.undo_op:
   fr: "Annuler %{op}"
   ko: "%{op} 실행 취소"
   th: "เลิกทำ%{op}"
+  vi: "Hoàn tác %{op}"
 menu.open_new_window:
   en: Open in new window
   zh-TW: 在新視窗開啟
@@ -1331,6 +1440,7 @@ menu.open_new_window:
   fr: "Ouvrir dans une nouvelle fenêtre"
   ko: "새 창에서 열기"
   th: "เปิดในหน้าต่างใหม่"
+  vi: Mở trong cửa sổ mới
 menu.open_in_split:
   en: Open in split pane
   zh-TW: 在分割窗格開啟
@@ -1343,6 +1453,7 @@ menu.open_in_split:
   fr: "Ouvrir dans le volet divisé"
   ko: "분할 창에서 열기"
   th: "เปิดในบานหน้าต่างที่แยก"
+  vi: "Mở trong khung chia đôi"
 menu.format_drive:
   en: Format…
   zh-TW: 格式化…
@@ -1355,6 +1466,7 @@ menu.format_drive:
   fr: "Formater…"
   ko: "포맷…"
   th: "ฟอร์แมต…"
+  vi: Định dạng…
 menu.disk_cleanup:
   en: Disk Cleanup
   zh-TW: 磁碟清理
@@ -1367,6 +1479,7 @@ menu.disk_cleanup:
   fr: "Nettoyage de disque"
   ko: "디스크 정리"
   th: "ล้างข้อมูลบนดิสก์"
+  vi: Dọn dẹp ổ đĩa
 menu.properties:
   en: Properties
   zh-TW: 內容
@@ -1379,6 +1492,7 @@ menu.properties:
   fr: "Propriétés"
   ko: "속성"
   th: "คุณสมบัติ"
+  vi: Thuộc tính
 menu.open_with:
   en: "Open with %{name}"
   zh-TW: "以 %{name} 開啟"
@@ -1391,6 +1505,7 @@ menu.open_with:
   fr: "Ouvrir avec %{name}"
   ko: "%{name}(으)로 열기"
   th: "เปิดด้วย %{name}"
+  vi: "Mở bằng %{name}"
 menu.compress:
   en: "Compress to “%{name}”"
   zh-TW: "壓縮成「%{name}」"
@@ -1404,6 +1519,7 @@ menu.compress:
   ko: "“%{name}”(으)로 압축"
   th: "บีบอัดเป็น “%{name}”"
 # ─── Drag and drop
+  vi: "Nén thành “%{name}”"
 dnd.items_one:
   en: "1 item"
   zh-TW: "%{count} 個項目"
@@ -1416,6 +1532,7 @@ dnd.items_one:
   fr: "1 élément"
   ko: "항목 1개"
   th: "1 รายการ"
+  vi: "1 mục"
 dnd.items_other:
   en: "%{count} items"
   zh-TW: "%{count} 個項目"
@@ -1428,6 +1545,7 @@ dnd.items_other:
   fr: "%{count} éléments"
   ko: "항목 %{count}개"
   th: "%{count} รายการ"
+  vi: "%{count} mục"
 dnd.menu_move:
   en: Move to %{dest}
   zh-TW: 移動到「%{dest}」
@@ -1440,6 +1558,7 @@ dnd.menu_move:
   fr: "Déplacer vers %{dest}"
   ko: "%{dest}(으)로 이동"
   th: "ย้ายไปที่ %{dest}"
+  vi: "Di chuyển tới %{dest}"
 dnd.menu_copy:
   en: Copy to %{dest}
   zh-TW: 複製到「%{dest}」
@@ -1452,6 +1571,7 @@ dnd.menu_copy:
   fr: "Copier vers %{dest}"
   ko: "%{dest}(으)로 복사"
   th: "คัดลอกไปที่ %{dest}"
+  vi: "Sao chép tới %{dest}"
 dnd.menu_shortcut:
   en: Create shortcuts here
   zh-TW: 在這裡建立捷徑
@@ -1464,6 +1584,7 @@ dnd.menu_shortcut:
   fr: "Créer des raccourcis ici"
   ko: "여기에 바로 가기 만들기"
   th: "สร้างทางลัดที่นี่"
+  vi: Tạo shortcut tại đây
 dnd.menu_cancel:
   en: Cancel
   zh-TW: 取消
@@ -1476,6 +1597,7 @@ dnd.menu_cancel:
   fr: "Annuler"
   ko: "취소"
   th: "ยกเลิก"
+  vi: Hủy
 dnd.shortcut_name:
   en: "%{name} - Shortcut"
   zh-TW: "%{name} - 捷徑"
@@ -1488,6 +1610,7 @@ dnd.shortcut_name:
   fr: "%{name} - Raccourci"
   ko: "%{name} - 바로 가기"
   th: "%{name} - ทางลัด"
+  vi: "%{name} - Shortcut"
 dnd.link_name:
   en: "Link to %{name}"
   zh-TW: "%{name} 的連結"
@@ -1500,6 +1623,7 @@ dnd.link_name:
   fr: "Lien vers %{name}"
   ko: "%{name}에 대한 링크"
   th: "ลิงก์ไปยัง %{name}"
+  vi: "Liên kết tới %{name}"
 dnd.shortcut_failed:
   en: "Couldn't create the shortcut: %{error}"
   zh-TW: 無法建立捷徑：%{error}
@@ -1512,6 +1636,7 @@ dnd.shortcut_failed:
   fr: "Impossible de créer le raccourci : %{error}"
   ko: "바로 가기를 만들 수 없습니다: %{error}"
   th: "สร้างทางลัดไม่สำเร็จ: %{error}"
+  vi: "Không thể tạo shortcut: %{error}"
 dnd.keys:
   en: "Ctrl copy · Shift move · Alt choose"
   zh-TW: "Ctrl 複製 · Shift 移動 · Alt 選擇"
@@ -1524,6 +1649,7 @@ dnd.keys:
   fr: "Ctrl copier · Shift déplacer · Alt choisir"
   ko: "Ctrl: 복사 · Shift: 이동 · Alt: 선택"
   th: "Ctrl คัดลอก · Shift ย้าย · Alt เลือก"
+  vi: Ctrl sao chép · Shift di chuyển · Alt chọn
 dnd.keys_delete:
   en: "Shift delete permanently · Alt choose"
   zh-TW: "Shift 永久刪除 · Alt 選擇"
@@ -1536,6 +1662,7 @@ dnd.keys_delete:
   fr: "Shift supprimer définitivement · Alt choisir"
   ko: "Shift: 영구 삭제 · Alt: 선택"
   th: "Shift ลบถาวร · Alt เลือก"
+  vi: Shift xóa vĩnh viễn · Alt chọn
 dnd.will_ask:
   en: "Release to choose an action"
   zh-TW: "放開後選擇要做什麼"
@@ -1548,6 +1675,7 @@ dnd.will_ask:
   fr: "Relâchez pour choisir une action"
   ko: "놓으면 작업을 선택할 수 있습니다"
   th: "ปล่อยเพื่อเลือกการดำเนินการ"
+  vi: Thả ra để chọn thao tác
 dnd.no_target:
   en: Drag onto a folder
   zh-TW: 拖到資料夾上
@@ -1560,6 +1688,7 @@ dnd.no_target:
   fr: "Faites glisser sur un dossier"
   ko: "폴더 위로 끌어 놓으세요"
   th: "ลากไปวางบนโฟลเดอร์"
+  vi: Kéo vào một thư mục
 dnd.open_with:
   en: Open with %{dest}
   zh-TW: 以「%{dest}」開啟
@@ -1573,6 +1702,7 @@ dnd.open_with:
   ko: "%{dest}(으)로 열기"
   th: "เปิดด้วย %{dest}"
 # ─── Preview
+  vi: "Mở bằng %{dest}"
 ctx.preview:
   en: "Preview pane (Space for quick look)"
   zh-TW: "預覽窗格（空白鍵快速預覽）"
@@ -1586,6 +1716,7 @@ ctx.preview:
   ko: "미리 보기 창 (Space: 빠른 미리 보기)"
   th: "บานหน้าต่างแสดงตัวอย่าง (Space เพื่อดูด่วน)"
 # ─── Photo wall (#289)
+  vi: Khung xem trước (nhấn Space để Quick Look)
 ctx.view_photos:
   en: "Photos (Ctrl+Shift+9)"
   zh-TW: "相片（Ctrl+Shift+9）"
@@ -1599,6 +1730,7 @@ ctx.view_photos:
   ko: "사진 (Ctrl+Shift+9)"
   th: "รูปภาพ (Ctrl+Shift+9)"
 # ─── List view (#364)
+  vi: "Ảnh (Ctrl+Shift+9)"
 ctx.view_list:
   en: "List (Ctrl+Shift+5)"
   zh-TW: "清單（Ctrl+Shift+5）"
@@ -1612,6 +1744,7 @@ ctx.view_list:
   ko: "목록 (Ctrl+Shift+5)"
   th: "รายการ (Ctrl+Shift+5)"
 # ─── Columns view
+  vi: "Danh sách (Ctrl+Shift+5)"
 ctx.view_columns:
   en: "Columns"
   zh-TW: "分欄檢視"
@@ -1624,6 +1757,7 @@ ctx.view_columns:
   fr: "Colonnes"
   ko: "열"
   th: "คอลัมน์"
+  vi: Cột
 menu.redo_op:
   en: "Redo %{op}"
   zh-TW: "重做「%{op}」"
@@ -1637,6 +1771,7 @@ menu.redo_op:
   ko: "%{op} 다시 실행"
   th: "ทำซ้ำ%{op}"
 # ─── Shelf
+  vi: "Làm lại %{op}"
 menu.add_to_shelf:
   en: Add to shelf
   zh-TW: 加到暫存架
@@ -1653,6 +1788,7 @@ menu.add_to_shelf:
 # first such letter in the matching menu.* label (the key names are in the access_tests of
 # explorer/menu/access.rs); Chinese and Japanese write it after the text, as "(C)". "-" is no key.
 # Within one menu level every letter must differ (a unit test checks it for each language).
+  vi: Thêm vào kệ tạm
 access.open:
   en: "O"
   zh-TW: "O"
@@ -1665,6 +1801,7 @@ access.open:
   fr: "O"
   ko: "O"
   th: "O"
+  vi: M
 access.open_tab:
   en: "B"
   zh-TW: "B"
@@ -1677,6 +1814,7 @@ access.open_tab:
   fr: "G"
   ko: "B"
   th: "B"
+  vi: B
 access.new:
   en: "W"
   zh-TW: "W"
@@ -1689,6 +1827,7 @@ access.new:
   fr: "N"
   ko: "W"
   th: "W"
+  vi: I
 access.new_folder:
   en: "N"
   zh-TW: "N"
@@ -1701,6 +1840,7 @@ access.new_folder:
   fr: "N"
   ko: "N"
   th: "N"
+  vi: M
 access.new_sub_folder:
   en: "F"
   zh-TW: "F"
@@ -1713,6 +1853,7 @@ access.new_sub_folder:
   fr: "D"
   ko: "F"
   th: "F"
+  vi: M
 access.new_shortcut:
   en: "S"
   zh-TW: "S"
@@ -1725,6 +1866,7 @@ access.new_shortcut:
   fr: "R"
   ko: "S"
   th: "S"
+  vi: K
 access.new_text:
   en: "T"
   zh-TW: "T"
@@ -1737,6 +1879,7 @@ access.new_text:
   fr: "N"
   ko: "T"
   th: "T"
+  vi: T
 access.new_file_in:
   en: "N"
   zh-TW: "N"
@@ -1749,6 +1892,7 @@ access.new_file_in:
   fr: "F"
   ko: "N"
   th: "N"
+  vi: T
 access.new_folder_in:
   en: "F"
   zh-TW: "F"
@@ -1761,6 +1905,7 @@ access.new_folder_in:
   fr: "D"
   ko: "F"
   th: "F"
+  vi: M
 access.search_folder:
   en: "S"
   zh-TW: "S"
@@ -1773,6 +1918,7 @@ access.search_folder:
   fr: "H"
   ko: "S"
   th: "S"
+  vi: K
 access.fav_add:
   en: "Q"
   zh-TW: "Q"
@@ -1785,6 +1931,7 @@ access.fav_add:
   fr: "F"
   ko: "Q"
   th: "Q"
+  vi: "Q"
 access.fav_remove:
   en: "Q"
   zh-TW: "Q"
@@ -1800,6 +1947,7 @@ access.fav_remove:
 # The same rows in a file's menu (#348), whose own rows take other letters: "Set as background"
 # is A in German and F in Portuguese and French. In French every letter of "Retirer des favoris"
 # is taken by a file's rows, so it has none.
+  vi: "Q"
 access.fav_file_add:
   en: "Q"
   zh-TW: "Q"
@@ -1812,6 +1960,7 @@ access.fav_file_add:
   fr: "U"
   ko: "Q"
   th: "Q"
+  vi: "Q"
 access.fav_file_remove:
   en: "Q"
   zh-TW: "Q"
@@ -1824,6 +1973,7 @@ access.fav_file_remove:
   fr: "-"
   ko: "Q"
   th: "Q"
+  vi: "Q"
 access.terminal:
   en: "T"
   zh-TW: "T"
@@ -1836,6 +1986,7 @@ access.terminal:
   fr: "T"
   ko: "T"
   th: "T"
+  vi: E
 access.extract_to:
   en: "T"
   zh-TW: "T"
@@ -1848,6 +1999,7 @@ access.extract_to:
   fr: "T"
   ko: "T"
   th: "T"
+  vi: T
 access.extract_each:
   en: "T"
   zh-TW: "T"
@@ -1860,6 +2012,7 @@ access.extract_each:
   fr: "T"
   ko: "T"
   th: "T"
+  vi: T
 access.extract_here:
   en: "E"
   zh-TW: "E"
@@ -1872,6 +2025,7 @@ access.extract_here:
   fr: "E"
   ko: "E"
   th: "E"
+  vi: G
 access.set_bg:
   en: "S"
   zh-TW: "S"
@@ -1884,6 +2038,7 @@ access.set_bg:
   fr: "F"
   ko: "S"
   th: "S"
+  vi: A
 access.import:
   en: "S"
   zh-TW: "S"
@@ -1896,6 +2051,7 @@ access.import:
   fr: "T"
   ko: "S"
   th: "S"
+  vi: K
 access.compress:
   en: "P"
   zh-TW: "P"
@@ -1908,6 +2064,7 @@ access.compress:
   fr: "M"
   ko: "P"
   th: "P"
+  vi: N
 access.move_new:
   en: "F"
   zh-TW: "F"
@@ -1920,6 +2077,7 @@ access.move_new:
   fr: "D"
   ko: "F"
   th: "F"
+  vi: O
 access.new_window:
   en: "E"
   zh-TW: "E"
@@ -1932,6 +2090,7 @@ access.new_window:
   fr: "E"
   ko: "E"
   th: "E"
+  vi: G
 access.open_split:
   en: "S"
   zh-TW: "S"
@@ -1944,6 +2103,7 @@ access.open_split:
   fr: "D"
   ko: "S"
   th: "S"
+  vi: K
 access.hide_place:
   en: "H"
   zh-TW: "H"
@@ -1956,6 +2116,7 @@ access.hide_place:
   fr: "A"
   ko: "H"
   th: "H"
+  vi: H
 access.link:
   en: "G"
   zh-TW: "G"
@@ -1968,6 +2129,7 @@ access.link:
   fr: "B"
   ko: "G"
   th: "G"
+  vi: C
 access.file_location:
   en: "E"
   zh-TW: "E"
@@ -1980,6 +2142,7 @@ access.file_location:
   fr: "H"
   ko: "E"
   th: "E"
+  vi: G
 access.choose_app:
   en: "H"
   zh-TW: "H"
@@ -1993,6 +2156,7 @@ access.choose_app:
   ko: "H"
   th: "H"
 # "Choose another app" in a file's "Open with" submenu (#821), C as in File Explorer.
+  vi: H
 access.choose_other:
   en: "C"
   zh-TW: "C"
@@ -2005,6 +2169,7 @@ access.choose_other:
   fr: "C"
   ko: "C"
   th: "C"
+  vi: C
 access.shelf:
   en: "L"
   zh-TW: "L"
@@ -2017,6 +2182,7 @@ access.shelf:
   fr: "L"
   ko: "L"
   th: "L"
+  vi: V
 access.copy_path:
   en: "A"
   zh-TW: "A"
@@ -2029,6 +2195,7 @@ access.copy_path:
   fr: "P"
   ko: "A"
   th: "A"
+  vi: A
 access.copy_rel:
   en: "V"
   zh-TW: "V"
@@ -2041,6 +2208,7 @@ access.copy_rel:
   fr: "A"
   ko: "V"
   th: "V"
+  vi: D
 access.reveal:
   en: "X"
   zh-TW: "X"
@@ -2056,6 +2224,7 @@ access.reveal:
 # access.reveal on Linux, where the row names the desktop's file manager: a letter of those words
 # that no other row of the file menus has. English, German and French have none left and keep
 # File Explorer's X after the text, as "Add to favorites" keeps its Q.
+  vi: "X"
 access.reveal_linux:
   en: "X"
   zh-TW: "X"
@@ -2068,6 +2237,7 @@ access.reveal_linux:
   fr: "X"
   ko: "X"
   th: "X"
+  vi: "X"
 access.props:
   en: "R"
   zh-TW: "R"
@@ -2080,6 +2250,7 @@ access.props:
   fr: "R"
   ko: "R"
   th: "R"
+  vi: T
 access.more:
   en: "I"
   zh-TW: "I"
@@ -2092,6 +2263,7 @@ access.more:
   fr: "I"
   ko: "I"
   th: "I"
+  vi: Y
 access.keep:
   en: "K"
   zh-TW: "K"
@@ -2104,6 +2276,7 @@ access.keep:
   fr: "J"
   ko: "K"
   th: "K"
+  vi: R
 access.free:
   en: "U"
   zh-TW: "U"
@@ -2116,6 +2289,7 @@ access.free:
   fr: "S"
   ko: "U"
   th: "U"
+  vi: L
 access.cut:
   en: "T"
   zh-TW: "T"
@@ -2128,6 +2302,7 @@ access.cut:
   fr: "U"
   ko: "T"
   th: "T"
+  vi: T
 access.copy:
   en: "C"
   zh-TW: "C"
@@ -2142,6 +2317,7 @@ access.copy:
   th: "C"
 # "Copy" in a sidebar folder's menu (D#774): a row there, apart from the list's Copy button, so
 # its letter is clear of the rows it shows with ("Move to the tiles" is K in German).
+  vi: C
 access.copy_item:
   en: "C"
   zh-TW: "C"
@@ -2154,6 +2330,7 @@ access.copy_item:
   fr: "C"
   ko: "C"
   th: "C"
+  vi: C
 access.select_all:
   en: "A"
   zh-TW: "A"
@@ -2166,6 +2343,7 @@ access.select_all:
   fr: "T"
   ko: "A"
   th: "A"
+  vi: A
 access.rename:
   en: "M"
   zh-TW: "M"
@@ -2178,6 +2356,7 @@ access.rename:
   fr: "M"
   ko: "M"
   th: "M"
+  vi: I
 access.delete:
   en: "D"
   zh-TW: "D"
@@ -2190,6 +2369,7 @@ access.delete:
   fr: "S"
   ko: "D"
   th: "D"
+  vi: X
 access.paste:
   en: "P"
   zh-TW: "P"
@@ -2202,6 +2382,7 @@ access.paste:
   fr: "L"
   ko: "P"
   th: "P"
+  vi: D
 access.undo:
   en: "U"
   zh-TW: "U"
@@ -2214,6 +2395,7 @@ access.undo:
   fr: "U"
   ko: "U"
   th: "U"
+  vi: H
 access.undo_op:
   en: "U"
   zh-TW: "U"
@@ -2226,6 +2408,7 @@ access.undo_op:
   fr: "U"
   ko: "U"
   th: "U"
+  vi: H
 access.redo_op:
   en: "D"
   zh-TW: "D"
@@ -2238,6 +2421,7 @@ access.redo_op:
   fr: "B"
   ko: "D"
   th: "D"
+  vi: L
 access.refresh:
   en: "E"
   zh-TW: "E"
@@ -2250,6 +2434,7 @@ access.refresh:
   fr: "S"
   ko: "E"
   th: "E"
+  vi: M
 access.open_explorer:
   en: "X"
   zh-TW: "X"
@@ -2263,6 +2448,7 @@ access.open_explorer:
   ko: "X"
   th: "X"
 # access.open_explorer on Linux, as access.reveal_linux.
+  vi: "X"
 access.open_explorer_linux:
   en: "F"
   zh-TW: "X"
@@ -2275,6 +2461,7 @@ access.open_explorer_linux:
   fr: "H"
   ko: "X"
   th: "X"
+  vi: M
 access.view:
   en: "V"
   zh-TW: "V"
@@ -2287,6 +2474,7 @@ access.view:
   fr: "A"
   ko: "V"
   th: "V"
+  vi: X
 access.view_details:
   en: "D"
   zh-TW: "D"
@@ -2299,6 +2487,7 @@ access.view_details:
   fr: "D"
   ko: "D"
   th: "D"
+  vi: T
 access.view_icons:
   en: "I"
   zh-TW: "I"
@@ -2311,6 +2500,7 @@ access.view_icons:
   fr: "I"
   ko: "I"
   th: "I"
+  vi: I
 access.view_list:
   en: "L"
   zh-TW: "L"
@@ -2323,6 +2513,7 @@ access.view_list:
   fr: "L"
   ko: "L"
   th: "L"
+  vi: V
 access.view_columns:
   en: "C"
   zh-TW: "C"
@@ -2335,6 +2526,7 @@ access.view_columns:
   fr: "C"
   ko: "C"
   th: "C"
+  vi: C
 access.view_photos:
   en: "P"
   zh-TW: "P"
@@ -2347,6 +2539,7 @@ access.view_photos:
   fr: "P"
   ko: "P"
   th: "P"
+  vi: N
 access.sort_by:
   en: "O"
   zh-TW: "O"
@@ -2359,6 +2552,7 @@ access.sort_by:
   fr: "E"
   ko: "O"
   th: "O"
+  vi: O
 access.asc:
   en: "A"
   zh-TW: "A"
@@ -2371,6 +2565,7 @@ access.asc:
   fr: "A"
   ko: "A"
   th: "A"
+  vi: T
 access.desc:
   en: "D"
   zh-TW: "D"
@@ -2383,6 +2578,7 @@ access.desc:
   fr: "D"
   ko: "D"
   th: "D"
+  vi: D
 access.copy_address:
   en: "A"
   zh-TW: "A"
@@ -2395,6 +2591,7 @@ access.copy_address:
   fr: "A"
   ko: "A"
   th: "A"
+  vi: A
 access.copy_as_path:
   en: "C"
   zh-TW: "C"
@@ -2407,6 +2604,7 @@ access.copy_as_path:
   fr: "C"
   ko: "C"
   th: "C"
+  vi: S
 access.edit_address:
   en: "E"
   zh-TW: "E"
@@ -2419,6 +2617,7 @@ access.edit_address:
   fr: "M"
   ko: "E"
   th: "E"
+  vi: C
 access.clear_history:
   en: "H"
   zh-TW: "H"
@@ -2431,6 +2630,7 @@ access.clear_history:
   fr: "H"
   ko: "H"
   th: "H"
+  vi: H
 access.fit_col:
   en: "S"
   zh-TW: "S"
@@ -2443,6 +2643,7 @@ access.fit_col:
   fr: "C"
   ko: "S"
   th: "S"
+  vi: K
 access.fit_cols:
   en: "A"
   zh-TW: "F"
@@ -2455,6 +2656,7 @@ access.fit_cols:
   fr: "A"
   ko: "F"
   th: "F"
+  vi: A
 access.reset_cols:
   en: "R"
   zh-TW: "R"
@@ -2467,6 +2669,7 @@ access.reset_cols:
   fr: "R"
   ko: "R"
   th: "R"
+  vi: T
 access.drop_move:
   en: "M"
   zh-TW: "M"
@@ -2479,6 +2682,7 @@ access.drop_move:
   fr: "D"
   ko: "M"
   th: "M"
+  vi: D
 access.drop_copy:
   en: "C"
   zh-TW: "C"
@@ -2491,6 +2695,7 @@ access.drop_copy:
   fr: "C"
   ko: "C"
   th: "C"
+  vi: C
 access.drop_shortcut:
   en: "S"
   zh-TW: "S"
@@ -2503,6 +2708,7 @@ access.drop_shortcut:
   fr: "R"
   ko: "S"
   th: "S"
+  vi: S
 access.drop_recycle:
   en: "R"
   zh-TW: "R"
@@ -2515,6 +2721,7 @@ access.drop_recycle:
   fr: "B"
   ko: "R"
   th: "R"
+  vi: R
 access.drop_delete:
   en: "D"
   zh-TW: "D"
@@ -2527,6 +2734,7 @@ access.drop_delete:
   fr: "S"
   ko: "D"
   th: "D"
+  vi: V
 access.drop_cancel:
   en: "A"
   zh-TW: "A"
@@ -2539,6 +2747,7 @@ access.drop_cancel:
   fr: "A"
   ko: "A"
   th: "A"
+  vi: H
 access.sync:
   en: "N"
   zh-TW: "N"
@@ -2551,6 +2760,7 @@ access.sync:
   fr: "Y"
   ko: "N"
   th: "N"
+  vi: U
 access.compare:
   en: "M"
   zh-TW: "M"
@@ -2563,6 +2773,7 @@ access.compare:
   fr: "C"
   ko: "M"
   th: "M"
+  vi: S
 access.move_list:
   en: "L"
   zh-TW: "L"
@@ -2575,6 +2786,7 @@ access.move_list:
   fr: "L"
   ko: "L"
   th: "L"
+  vi: V
 access.move_tiles:
   en: "V"
   zh-TW: "V"
@@ -2587,6 +2799,7 @@ access.move_tiles:
   fr: "V"
   ko: "V"
   th: "V"
+  vi: D
 access.disconnect:
   en: "D"
   zh-TW: "D"
@@ -2599,6 +2812,7 @@ access.disconnect:
   fr: "D"
   ko: "D"
   th: "D"
+  vi: X
 access.eject:
   en: "E"
   zh-TW: "E"
@@ -2611,6 +2825,7 @@ access.eject:
   fr: "E"
   ko: "E"
   th: "E"
+  vi: G
 access.format:
   en: "O"
   zh-TW: "O"
@@ -2623,6 +2838,7 @@ access.format:
   fr: "O"
   ko: "O"
   th: "O"
+  vi: M
 access.cleanup:
   en: "C"
   zh-TW: "C"
@@ -2635,6 +2851,7 @@ access.cleanup:
   fr: "N"
   ko: "C"
   th: "C"
+  vi: C
 access.search_net:
   en: "P"
   zh-TW: "P"
@@ -2647,6 +2864,7 @@ access.search_net:
   fr: "C"
   ko: "P"
   th: "P"
+  vi: N
 access.forget:
   en: "H"
   zh-TW: "H"
@@ -2659,6 +2877,7 @@ access.forget:
   fr: "S"
   ko: "H"
   th: "H"
+  vi: H
 access.secure:
   en: "S"
   zh-TW: "S"
@@ -2671,6 +2890,7 @@ access.secure:
   fr: "U"
   ko: "S"
   th: "S"
+  vi: K
 access.pin_tab:
   en: "P"
   zh-TW: "P"
@@ -2683,6 +2903,7 @@ access.pin_tab:
   fr: "P"
   ko: "P"
   th: "P"
+  vi: N
 access.dup_tab:
   en: "D"
   zh-TW: "D"
@@ -2695,6 +2916,7 @@ access.dup_tab:
   fr: "D"
   ko: "D"
   th: "D"
+  vi: X
 access.close_tab:
   en: "C"
   zh-TW: "C"
@@ -2707,6 +2929,7 @@ access.close_tab:
   fr: "T"
   ko: "C"
   th: "C"
+  vi: C
 access.close_others:
   en: "O"
   zh-TW: "O"
@@ -2719,6 +2942,7 @@ access.close_others:
   fr: "A"
   ko: "O"
   th: "O"
+  vi: M
 access.close_all:
   en: "T"
   zh-TW: "T"
@@ -2731,6 +2955,7 @@ access.close_all:
   fr: "S"
   ko: "T"
   th: "T"
+  vi: T
 access.close_right:
   en: "L"
   zh-TW: "L"
@@ -2743,6 +2968,7 @@ access.close_right:
   fr: "I"
   ko: "L"
   th: "L"
+  vi: V
 access.close_dups:
   en: "U"
   zh-TW: "U"
@@ -2755,6 +2981,7 @@ access.close_dups:
   fr: "U"
   ko: "U"
   th: "U"
+  vi: L
 access.rename_tab:
   en: "M"
   zh-TW: "M"
@@ -2767,6 +2994,7 @@ access.rename_tab:
   fr: "M"
   ko: "M"
   th: "M"
+  vi: I
 access.reopen_tab:
   en: "R"
   zh-TW: "R"
@@ -2779,6 +3007,7 @@ access.reopen_tab:
   fr: "R"
   ko: "R"
   th: "R"
+  vi: T
 access.unsplit:
   en: "B"
   zh-TW: "B"
@@ -2791,6 +3020,7 @@ access.unsplit:
   fr: "V"
   ko: "B"
   th: "B"
+  vi: B
 access.close_side:
   en: "S"
   zh-TW: "S"
@@ -2803,6 +3033,7 @@ access.close_side:
   fr: "C"
   ko: "S"
   th: "S"
+  vi: K
 access.save_ws:
   en: "W"
   zh-TW: "W"
@@ -2815,6 +3046,7 @@ access.save_ws:
   fr: "E"
   ko: "W"
   th: "W"
+  vi: I
 access.win_min:
   en: "M"
   zh-TW: "M"
@@ -2827,6 +3059,7 @@ access.win_min:
   fr: "D"
   ko: "M"
   th: "M"
+  vi: I
 access.win_max:
   en: "A"
   zh-TW: "A"
@@ -2839,6 +3072,7 @@ access.win_max:
   fr: "A"
   ko: "A"
   th: "A"
+  vi: A
 access.win_restore:
   en: "E"
   zh-TW: "E"
@@ -2851,6 +3085,7 @@ access.win_restore:
   fr: "S"
   ko: "E"
   th: "E"
+  vi: G
 access.win_close:
   en: "C"
   zh-TW: "C"
@@ -2863,6 +3098,7 @@ access.win_close:
   fr: "F"
   ko: "C"
   th: "C"
+  vi: C
 access.settings:
   en: "S"
   zh-TW: "S"
@@ -2876,6 +3112,7 @@ access.settings:
   ko: "S"
   th: "S"
 # The Recycle Bin's menu (#844): Delete permanently takes the key a folder's Delete has.
+  vi: K
 access.restore:
   en: "E"
   zh-TW: "E"
@@ -2888,6 +3125,7 @@ access.restore:
   fr: "R"
   ko: "E"
   th: "E"
+  vi: G
 access.open_from:
   en: "O"
   zh-TW: "O"
@@ -2900,6 +3138,7 @@ access.open_from:
   fr: "O"
   ko: "O"
   th: "O"
+  vi: M
 access.purge:
   en: "D"
   zh-TW: "D"
@@ -2914,6 +3153,7 @@ access.purge:
   th: "D"
 # Cut in the bin's item menu (#739): its own key, since the file list's Cut key is taken there
 # in German by Open original location.
+  vi: X
 access.recycle_cut:
   en: "T"
   zh-TW: "T"
@@ -2927,6 +3167,7 @@ access.recycle_cut:
   ko: "T"
   th: "T"
 # The Recycle Bin row's menu in the sidebar (#679).
+  vi: T
 access.restore_all:
   en: "R"
   zh-TW: "R"
@@ -2939,6 +3180,7 @@ access.restore_all:
   fr: "T"
   ko: "R"
   th: "R"
+  vi: T
 access.empty_bin:
   en: "E"
   zh-TW: "E"
@@ -2951,3 +3193,4 @@ access.empty_bin:
   fr: "V"
   ko: "E"
   th: "E"
+  vi: G

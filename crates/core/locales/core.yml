@@ -12,6 +12,7 @@ type.folder:
   fr: "Dossier de fichiers"
   ko: "파일 폴더"
   th: "โฟลเดอร์"
+  vi: Thư mục
 type.folder_link:
   en: Folder shortcut
   zh-TW: 資料夾捷徑
@@ -24,6 +25,7 @@ type.folder_link:
   fr: "Raccourci de dossier"
   ko: "폴더 바로 가기"
   th: "ทางลัดโฟลเดอร์"
+  vi: Shortcut thư mục
 type.file:
   en: File
   zh-TW: 檔案
@@ -36,6 +38,7 @@ type.file:
   fr: "Fichier"
   ko: "파일"
   th: "ไฟล์"
+  vi: Tệp
 type.ext_file:
   en: "%{ext} File"
   zh-TW: "%{ext} 檔案"
@@ -48,6 +51,7 @@ type.ext_file:
   fr: "Fichier %{ext}"
   ko: "%{ext} 파일"
   th: "ไฟล์ %{ext}"
+  vi: "Tệp %{ext}"
 type.text:
   en: Text Document
   zh-TW: 文字文件
@@ -60,6 +64,7 @@ type.text:
   fr: "Document texte"
   ko: "텍스트 문서"
   th: "เอกสารข้อความ"
+  vi: Tài liệu văn bản
 type.markdown:
   en: Markdown Document
   zh-TW: Markdown 文件
@@ -72,6 +77,7 @@ type.markdown:
   fr: "Document Markdown"
   ko: "Markdown 문서"
   th: "เอกสาร Markdown"
+  vi: Tài liệu Markdown
 type.exe:
   en: Application
   zh-TW: 應用程式
@@ -84,6 +90,7 @@ type.exe:
   fr: "Application"
   ko: "응용 프로그램"
   th: "แอปพลิเคชัน"
+  vi: Ứng dụng
 type.msi:
   en: Windows Installer
   zh-TW: Windows 安裝程式
@@ -96,6 +103,7 @@ type.msi:
   fr: "Windows Installer"
   ko: "Windows Installer"
   th: "Windows Installer"
+  vi: Trình cài đặt Windows
 type.dll:
   en: Application Extension
   zh-TW: 應用程式擴充
@@ -108,6 +116,7 @@ type.dll:
   fr: "Extension de l'application"
   ko: "응용 프로그램 확장"
   th: "ส่วนขยายแอปพลิเคชัน"
+  vi: Phần mở rộng ứng dụng
 type.lnk:
   en: Shortcut
   zh-TW: 捷徑
@@ -120,6 +129,7 @@ type.lnk:
   fr: "Raccourci"
   ko: "바로 가기"
   th: "ทางลัด"
+  vi: Shortcut
 type.url:
   en: Internet Shortcut
   zh-TW: 網際網路捷徑
@@ -132,6 +142,7 @@ type.url:
   fr: "Raccourci Internet"
   ko: "인터넷 바로 가기"
   th: "ทางลัดอินเทอร์เน็ต"
+  vi: Shortcut Internet
 type.batch:
   en: Batch File
   zh-TW: 批次檔
@@ -144,6 +155,7 @@ type.batch:
   fr: "Fichier de commandes"
   ko: "배치 파일"
   th: "ไฟล์แบตช์"
+  vi: Tệp Batch
 type.ps1:
   en: PowerShell Script
   zh-TW: PowerShell 指令碼
@@ -156,6 +168,7 @@ type.ps1:
   fr: "Script PowerShell"
   ko: "PowerShell 스크립트"
   th: "สคริปต์ PowerShell"
+  vi: Script PowerShell
 type.zip:
   en: ZIP Archive
   zh-TW: ZIP 壓縮檔
@@ -168,6 +181,7 @@ type.zip:
   fr: "Archive ZIP"
   ko: "ZIP 압축 파일"
   th: "ไฟล์บีบอัด ZIP"
+  vi: Tệp nén ZIP
 type.7z:
   en: 7-Zip Archive
   zh-TW: 7-Zip 壓縮檔
@@ -180,6 +194,7 @@ type.7z:
   fr: "Archive 7-Zip"
   ko: "7-Zip 압축 파일"
   th: "ไฟล์บีบอัด 7-Zip"
+  vi: Tệp nén 7-Zip
 type.rar:
   en: RAR Archive
   zh-TW: RAR 壓縮檔
@@ -192,6 +207,7 @@ type.rar:
   fr: "Archive RAR"
   ko: "RAR 압축 파일"
   th: "ไฟล์บีบอัด RAR"
+  vi: Tệp nén RAR
 type.jpeg:
   en: JPEG Image
   zh-TW: JPEG 影像
@@ -204,6 +220,7 @@ type.jpeg:
   fr: "Image JPEG"
   ko: "JPEG 이미지"
   th: "รูปภาพ JPEG"
+  vi: Ảnh JPEG
 type.png:
   en: PNG Image
   zh-TW: PNG 影像
@@ -216,6 +233,7 @@ type.png:
   fr: "Image PNG"
   ko: "PNG 이미지"
   th: "รูปภาพ PNG"
+  vi: Ảnh PNG
 type.gif:
   en: GIF Image
   zh-TW: GIF 影像
@@ -228,6 +246,7 @@ type.gif:
   fr: "Image GIF"
   ko: "GIF 이미지"
   th: "รูปภาพ GIF"
+  vi: Ảnh GIF
 type.webp:
   en: WebP Image
   zh-TW: WebP 影像
@@ -240,6 +259,7 @@ type.webp:
   fr: "Image WebP"
   ko: "WebP 이미지"
   th: "รูปภาพ WebP"
+  vi: Ảnh WebP
 type.svg:
   en: SVG Image
   zh-TW: SVG 影像
@@ -252,6 +272,7 @@ type.svg:
   fr: "Image SVG"
   ko: "SVG 이미지"
   th: "รูปภาพ SVG"
+  vi: Ảnh SVG
 type.ico:
   en: Icon
   zh-TW: 圖示
@@ -264,6 +285,7 @@ type.ico:
   fr: "Icône"
   ko: "아이콘"
   th: "ไอคอน"
+  vi: Biểu tượng
 type.mp3:
   en: MP3 Audio
   zh-TW: MP3 音訊
@@ -276,6 +298,7 @@ type.mp3:
   fr: "Audio MP3"
   ko: "MP3 오디오"
   th: "เสียง MP3"
+  vi: Audio MP3
 type.wav:
   en: WAV Audio
   zh-TW: WAV 音訊
@@ -288,6 +311,7 @@ type.wav:
   fr: "Audio WAV"
   ko: "WAV 오디오"
   th: "เสียง WAV"
+  vi: Audio WAV
 type.flac:
   en: FLAC Audio
   zh-TW: FLAC 音訊
@@ -300,6 +324,7 @@ type.flac:
   fr: "Audio FLAC"
   ko: "FLAC 오디오"
   th: "เสียง FLAC"
+  vi: Audio FLAC
 type.mp4:
   en: MP4 Video
   zh-TW: MP4 影片
@@ -312,6 +337,7 @@ type.mp4:
   fr: "Vidéo MP4"
   ko: "MP4 비디오"
   th: "วิดีโอ MP4"
+  vi: Video MP4
 type.mkv:
   en: MKV Video
   zh-TW: MKV 影片
@@ -324,6 +350,7 @@ type.mkv:
   fr: "Vidéo MKV"
   ko: "MKV 비디오"
   th: "วิดีโอ MKV"
+  vi: Video MKV
 type.mov:
   en: QuickTime Video
   zh-TW: QuickTime 影片
@@ -336,6 +363,7 @@ type.mov:
   fr: "Vidéo QuickTime"
   ko: "QuickTime 비디오"
   th: "วิดีโอ QuickTime"
+  vi: Video QuickTime
 type.pdf:
   en: PDF Document
   zh-TW: PDF 文件
@@ -348,6 +376,7 @@ type.pdf:
   fr: "Document PDF"
   ko: "PDF 문서"
   th: "เอกสาร PDF"
+  vi: Tài liệu PDF
 type.word:
   en: Word Document
   zh-TW: Word 文件
@@ -360,6 +389,7 @@ type.word:
   fr: "Document Word"
   ko: "Word 문서"
   th: "เอกสาร Word"
+  vi: Tài liệu Word
 type.excel:
   en: Excel Spreadsheet
   zh-TW: Excel 試算表
@@ -372,6 +402,7 @@ type.excel:
   fr: "Feuille de calcul Excel"
   ko: "Excel 워크시트"
   th: "สเปรดชีต Excel"
+  vi: Bảng tính Excel
 type.powerpoint:
   en: PowerPoint Presentation
   zh-TW: PowerPoint 簡報
@@ -384,6 +415,7 @@ type.powerpoint:
   fr: "Présentation PowerPoint"
   ko: "PowerPoint 프레젠테이션"
   th: "งานนำเสนอ PowerPoint"
+  vi: Bản trình chiếu PowerPoint
 type.csv:
   en: CSV File
   zh-TW: CSV 檔案
@@ -396,6 +428,7 @@ type.csv:
   fr: "Fichier CSV"
   ko: "CSV 파일"
   th: "ไฟล์ CSV"
+  vi: Tệp CSV
 type.json:
   en: JSON File
   zh-TW: JSON 檔案
@@ -408,6 +441,7 @@ type.json:
   fr: "Fichier JSON"
   ko: "JSON 파일"
   th: "ไฟล์ JSON"
+  vi: Tệp JSON
 type.xml:
   en: XML File
   zh-TW: XML 檔案
@@ -420,6 +454,7 @@ type.xml:
   fr: "Fichier XML"
   ko: "XML 파일"
   th: "ไฟล์ XML"
+  vi: Tệp XML
 type.html:
   en: HTML Document
   zh-TW: HTML 文件
@@ -432,6 +467,7 @@ type.html:
   fr: "Document HTML"
   ko: "HTML 문서"
   th: "เอกสาร HTML"
+  vi: Tài liệu HTML
 type.rust:
   en: Rust Source
   zh-TW: Rust 原始碼
@@ -444,6 +480,7 @@ type.rust:
   fr: "Source Rust"
   ko: "Rust 소스"
   th: "ซอร์สโค้ด Rust"
+  vi: Mã nguồn Rust
 type.python:
   en: Python Source
   zh-TW: Python 原始碼
@@ -456,6 +493,7 @@ type.python:
   fr: "Source Python"
   ko: "Python 소스"
   th: "ซอร์สโค้ด Python"
+  vi: Mã nguồn Python
 type.javascript:
   en: JavaScript File
   zh-TW: JavaScript 檔案
@@ -468,6 +506,7 @@ type.javascript:
   fr: "Fichier JavaScript"
   ko: "JavaScript 파일"
   th: "ไฟล์ JavaScript"
+  vi: Tệp JavaScript
 type.typescript:
   en: TypeScript File
   zh-TW: TypeScript 檔案
@@ -480,6 +519,7 @@ type.typescript:
   fr: "Fichier TypeScript"
   ko: "TypeScript 파일"
   th: "ไฟล์ TypeScript"
+  vi: Tệp TypeScript
 type.toml:
   en: TOML File
   zh-TW: TOML 檔案
@@ -492,6 +532,7 @@ type.toml:
   fr: "Fichier TOML"
   ko: "TOML 파일"
   th: "ไฟล์ TOML"
+  vi: Tệp TOML
 type.yaml:
   en: YAML File
   zh-TW: YAML 檔案
@@ -504,6 +545,7 @@ type.yaml:
   fr: "Fichier YAML"
   ko: "YAML 파일"
   th: "ไฟล์ YAML"
+  vi: Tệp YAML
 type.iso:
   en: Disc Image
   zh-TW: 光碟映像檔
@@ -517,6 +559,7 @@ type.iso:
   ko: "디스크 이미지"
   th: "อิมเมจดิสก์"
 # ─── File name validation (path::validate_file_name)
+  vi: Ảnh đĩa ISO
 name.empty:
   en: The name can't be empty
   zh-TW: 名稱不能是空白
@@ -529,6 +572,7 @@ name.empty:
   fr: "Le nom ne peut pas être vide"
   ko: "이름을 비워 둘 수 없습니다"
   th: "ชื่อต้องไม่ว่างเปล่า"
+  vi: Tên không được để trống
 name.bad_chars:
   en: 'A name can''t contain any of these characters: \ / : * ? " < > |'
   zh-TW: '名稱不能包含下列字元：\ / : * ? " < > |'
@@ -541,6 +585,7 @@ name.bad_chars:
   fr: "Un nom ne peut contenir aucun des caractères suivants : \\ / : * ? \" < > |"
   ko: "이름에 다음 문자를 사용할 수 없습니다: \\ / : * ? \" < > |"
   th: 'ชื่อต้องไม่มีอักขระเหล่านี้: \ / : * ? " < > |'
+  vi: "Tên không thể chứa bất kỳ ký tự nào sau đây: \\ / : * ? \" < > |"
 name.trailing:
   en: A name can't end with a period or a space
   zh-TW: 名稱結尾不能是句點或空白
@@ -553,6 +598,7 @@ name.trailing:
   fr: "Un nom ne peut pas se terminer par un point ou un espace"
   ko: "이름은 마침표나 공백으로 끝날 수 없습니다"
   th: "ชื่อต้องไม่ลงท้ายด้วยจุดหรือช่องว่าง"
+  vi: Tên không được kết thúc bằng dấu chấm hoặc khoảng trắng
 name.too_long:
   en: The name is too long
   zh-TW: 名稱太長
@@ -565,6 +611,7 @@ name.too_long:
   fr: "Le nom est trop long"
   ko: "이름이 너무 깁니다"
   th: "ชื่อยาวเกินไป"
+  vi: Tên quá dài
 name.reserved:
   en: This name is reserved by Windows
   zh-TW: 這是 Windows 保留的名稱
@@ -578,6 +625,7 @@ name.reserved:
   ko: "이 이름은 Windows에서 예약되어 있습니다"
   th: "ชื่อนี้ถูกสงวนไว้โดย Windows"
 # ─── Listing errors (service)
+  vi: Tên này được Windows dành riêng
 io.internal:
   en: "Internal error (logged); please report it"
   zh-TW: 內部錯誤（已記錄），請回報
@@ -590,6 +638,7 @@ io.internal:
   fr: "Erreur interne (journalisée) ; merci de la signaler"
   ko: "내부 오류가 발생했습니다(로그에 기록됨). 보고해 주세요"
   th: "เกิดข้อผิดพลาดภายใน (บันทึกไว้แล้ว) โปรดรายงาน"
+  vi: Lỗi nội bộ (đã ghi log); vui lòng báo cáo lỗi
 io.not_found:
   en: This location can't be found
   zh-TW: 找不到這個位置
@@ -602,6 +651,7 @@ io.not_found:
   fr: "Cet emplacement est introuvable"
   ko: "이 위치를 찾을 수 없습니다"
   th: "ไม่พบตำแหน่งนี้"
+  vi: Không tìm thấy vị trí này
 io.denied:
   en: Access denied
   zh-TW: 沒有存取權限
@@ -614,6 +664,7 @@ io.denied:
   fr: "Accès refusé"
   ko: "액세스가 거부되었습니다"
   th: "การเข้าถึงถูกปฏิเสธ"
+  vi: Không có quyền truy cập
 io.not_dir:
   en: "This isn't a folder"
   zh-TW: 這不是資料夾
@@ -626,6 +677,7 @@ io.not_dir:
   fr: "Ce n'est pas un dossier"
   ko: "폴더가 아닙니다"
   th: "นี่ไม่ใช่โฟลเดอร์"
+  vi: Đây không phải là thư mục
 io.too_large:
   en: The file is too large
   zh-TW: 檔案太大
@@ -639,6 +691,7 @@ io.too_large:
   ko: "파일이 너무 큽니다"
   th: "ไฟล์ใหญ่เกินไป"
 # ─── Extraction (archive)
+  vi: Tệp quá lớn
 archive.folder_fallback:
   en: Extracted
   zh-TW: 解壓縮
@@ -651,6 +704,7 @@ archive.folder_fallback:
   fr: "Extrait"
   ko: "압축 해제됨"
   th: "แตกไฟล์แล้ว"
+  vi: Đã giải nén
 archive.exists:
   en: "%{path} already exists"
   zh-TW: "%{path} 已經存在"
@@ -663,6 +717,7 @@ archive.exists:
   fr: "%{path} existe déjà"
   ko: "%{path}이(가) 이미 있습니다"
   th: "มี %{path} อยู่แล้ว"
+  vi: "%{path} đã tồn tại"
 archive.zip_failed:
   en: "Couldn't create the zip file: %{error}"
   zh-TW: "無法建立 zip 檔：%{error}"
@@ -675,6 +730,7 @@ archive.zip_failed:
   fr: "Impossible de créer le fichier zip : %{error}"
   ko: "zip 파일을 만들 수 없습니다: %{error}"
   th: "สร้างไฟล์ zip ไม่ได้: %{error}"
+  vi: "Không thể tạo tệp zip: %{error}"
 archive.create_failed:
   en: "Couldn't create %{path}: %{error}"
   zh-TW: "無法建立 %{path}：%{error}"
@@ -687,6 +743,7 @@ archive.create_failed:
   fr: "Impossible de créer %{path} : %{error}"
   ko: "%{path}을(를) 만들 수 없습니다: %{error}"
   th: "สร้าง %{path} ไม่ได้: %{error}"
+  vi: "Không thể tạo %{path}: %{error}"
 archive.open_failed:
   en: "Couldn't open the archive: %{error}"
   zh-TW: "無法開啟壓縮檔：%{error}"
@@ -699,6 +756,7 @@ archive.open_failed:
   fr: "Impossible d'ouvrir l'archive : %{error}"
   ko: "압축 파일을 열 수 없습니다: %{error}"
   th: "เปิดไฟล์บีบอัดไม่ได้: %{error}"
+  vi: "Không thể mở tệp nén: %{error}"
 archive.write_failed:
   en: "Couldn't write %{path}: %{error}"
   zh-TW: "無法寫入 %{path}：%{error}"
@@ -711,6 +769,7 @@ archive.write_failed:
   fr: "Impossible d'écrire %{path} : %{error}"
   ko: "%{path}에 쓸 수 없습니다: %{error}"
   th: "เขียน %{path} ไม่ได้: %{error}"
+  vi: "Không thể ghi %{path}: %{error}"
 archive.read_failed:
   en: "Couldn't read the archive (%{name}): %{error}"
   zh-TW: "壓縮檔讀取失敗（%{name}）：%{error}"
@@ -723,6 +782,7 @@ archive.read_failed:
   fr: "Impossible de lire l'archive (%{name}) : %{error}"
   ko: "압축 파일(%{name})을 읽을 수 없습니다: %{error}"
   th: "อ่านไฟล์บีบอัด (%{name}) ไม่ได้: %{error}"
+  vi: "Không thể đọc tệp nén (%{name}): %{error}"
 archive.not_zip:
   en: "Not a valid zip file: %{error}"
   zh-TW: "不是有效的 zip 檔：%{error}"
@@ -735,6 +795,7 @@ archive.not_zip:
   fr: "Fichier zip non valide : %{error}"
   ko: "올바른 zip 파일이 아닙니다: %{error}"
   th: "ไม่ใช่ไฟล์ zip ที่ถูกต้อง: %{error}"
+  vi: "Không phải tệp zip hợp lệ: %{error}"
 archive.not_tar:
   en: "Not a valid tar file: %{error}"
   zh-TW: "不是有效的 tar 檔：%{error}"
@@ -747,6 +808,7 @@ archive.not_tar:
   fr: "Fichier tar non valide : %{error}"
   ko: "올바른 tar 파일이 아닙니다: %{error}"
   th: "ไม่ใช่ไฟล์ tar ที่ถูกต้อง: %{error}"
+  vi: "Không phải tệp tar hợp lệ: %{error}"
 archive.corrupt:
   en: "The archive is damaged: %{error}"
   zh-TW: "壓縮檔損毀：%{error}"
@@ -759,6 +821,7 @@ archive.corrupt:
   fr: "L'archive est endommagée : %{error}"
   ko: "압축 파일이 손상되었습니다: %{error}"
   th: "ไฟล์บีบอัดเสียหาย: %{error}"
+  vi: "Tệp nén bị hỏng: %{error}"
 archive.not_format:
   en: "Not a valid %{format} file: %{error}"
   zh-TW: "不是有效的 %{format} 檔：%{error}"
@@ -771,6 +834,7 @@ archive.not_format:
   fr: "Fichier %{format} non valide : %{error}"
   ko: "올바른 %{format} 파일이 아닙니다: %{error}"
   th: "ไม่ใช่ไฟล์ %{format} ที่ถูกต้อง: %{error}"
+  vi: "Không phải tệp %{format} hợp lệ: %{error}"
 archive.encrypted:
   en: This archive is password-protected
   zh-TW: 這個壓縮檔有密碼保護
@@ -783,6 +847,7 @@ archive.encrypted:
   fr: "Cette archive est protégée par mot de passe"
   ko: "이 압축 파일은 암호로 보호되어 있습니다"
   th: "ไฟล์บีบอัดนี้ป้องกันด้วยรหัสผ่าน"
+  vi: Tệp nén này được bảo vệ bằng mật khẩu
 archive.wrong_password:
   en: The password is incorrect
   zh-TW: 密碼不正確
@@ -795,6 +860,7 @@ archive.wrong_password:
   fr: "Le mot de passe est incorrect"
   ko: "암호가 올바르지 않습니다"
   th: "รหัสผ่านไม่ถูกต้อง"
+  vi: Mật khẩu không đúng
 archive.unsupported_method:
   en: "Compressed with %{method}, which Arke can't read"
   zh-TW: "以 %{method} 壓縮，Arke 無法讀取"
@@ -807,6 +873,7 @@ archive.unsupported_method:
   fr: "Compressé avec %{method}, qu'Arke ne peut pas lire"
   ko: "%{method}(으)로 압축되어 있어 Arke에서 읽을 수 없습니다"
   th: "บีบอัดด้วย %{method} ซึ่ง Arke อ่านไม่ได้"
+  vi: "Được nén bằng %{method}, định dạng mà Arke chưa hỗ trợ đọc"
 archive.system_missing:
   en: "Opening %{format} files needs Windows 11 version 23H2 or later"
   zh-TW: "開啟 %{format} 檔需要 Windows 11 23H2 以上版本"
@@ -819,6 +886,7 @@ archive.system_missing:
   fr: "L'ouverture des fichiers %{format} nécessite Windows 11 version 23H2 ou ultérieure"
   ko: "%{format} 파일을 열려면 Windows 11 버전 23H2 이상이 필요합니다"
   th: "การเปิดไฟล์ %{format} ต้องใช้ Windows 11 เวอร์ชัน 23H2 ขึ้นไป"
+  vi: "Mở tệp %{format} cần Windows 11 phiên bản 23H2 trở lên"
 archive.system_unsupported:
   en: "This version of Windows can't read this %{format} file (%{error}). The file may be damaged, or it may need Windows 11 version 23H2 or later."
   zh-TW: "這個 Windows 版本無法讀取這個 %{format} 檔（%{error}）。檔案可能已損毀，或需要 Windows 11 23H2 以上版本。"
@@ -831,6 +899,7 @@ archive.system_unsupported:
   fr: "Cette version de Windows ne peut pas lire ce fichier %{format} (%{error}). Le fichier est peut-être endommagé, ou il nécessite Windows 11 version 23H2 ou ultérieure."
   ko: "이 버전의 Windows에서는 이 %{format} 파일을 읽을 수 없습니다(%{error}). 파일이 손상되었거나 Windows 11 버전 23H2 이상이 필요할 수 있습니다."
   th: "Windows เวอร์ชันนี้อ่านไฟล์ %{format} นี้ไม่ได้ (%{error}) ไฟล์อาจเสียหาย หรืออาจต้องใช้ Windows 11 เวอร์ชัน 23H2 ขึ้นไป"
+  vi: "Phiên bản Windows này không đọc được tệp %{format} này (%{error}). Tệp có thể bị hỏng hoặc cần Windows 11 phiên bản 23H2 trở lên."
 archive.system_names:
   en: "This version of Windows can't handle some file names in this archive (characters outside the system language). Files before them were kept; Windows 11 version 23H2 or later can extract it all."
   zh-TW: "這個 Windows 版本無法處理壓縮檔裡的部分檔名（含系統語言以外的字元）。之前的檔案已保留；Windows 11 23H2 以上版本可以完整解壓縮。"
@@ -843,6 +912,7 @@ archive.system_names:
   fr: "Cette version de Windows ne peut pas gérer certains noms de fichiers de cette archive (caractères hors de la langue du système). Les fichiers qui les précèdent ont été conservés ; Windows 11 version 23H2 ou ultérieure peut tout extraire."
   ko: "이 버전의 Windows에서는 이 압축 파일의 일부 파일 이름(시스템 언어 외의 문자)을 처리할 수 없습니다. 그 앞의 파일은 유지되었으며, Windows 11 버전 23H2 이상에서는 모두 압축을 풀 수 있습니다."
   th: "Windows เวอร์ชันนี้จัดการชื่อไฟล์บางชื่อในไฟล์บีบอัดนี้ไม่ได้ (อักขระนอกภาษาของระบบ) ไฟล์ก่อนหน้านั้นยังคงอยู่ Windows 11 เวอร์ชัน 23H2 ขึ้นไปสามารถแตกไฟล์ได้ทั้งหมด"
+  vi: Phiên bản Windows này không xử lý được một số tên tệp trong tệp nén này (ký tự ngoài ngôn ngữ hệ thống). Các tệp trước đó đã được giữ lại; Windows 11 phiên bản 23H2 trở lên có thể giải nén toàn bộ.
 archive.tar_failed:
   en: "Windows' tar.exe failed: %{error}"
   zh-TW: "Windows 的 tar.exe 執行失敗：%{error}"
@@ -855,6 +925,7 @@ archive.tar_failed:
   fr: "Échec de tar.exe de Windows : %{error}"
   ko: "Windows의 tar.exe가 실패했습니다: %{error}"
   th: "tar.exe ของ Windows ล้มเหลว: %{error}"
+  vi: "tar.exe của Windows gặp lỗi: %{error}"
 archive.run_failed:
   en: "Couldn't run %{path}: %{error}"
   zh-TW: "無法執行 %{path}：%{error}"
@@ -867,6 +938,7 @@ archive.run_failed:
   fr: "Impossible d'exécuter %{path} : %{error}"
   ko: "%{path}을(를) 실행할 수 없습니다: %{error}"
   th: "เรียกใช้ %{path} ไม่ได้: %{error}"
+  vi: "Không thể chạy %{path}: %{error}"
 archive.needs_file:
   en: "%{format} archives can only be read from a file on disk"
   zh-TW: "%{format} 壓縮檔只能從磁碟上的檔案讀取"
@@ -879,6 +951,7 @@ archive.needs_file:
   fr: "Les archives %{format} ne peuvent être lues qu'à partir d'un fichier sur le disque"
   ko: "%{format} 압축 파일은 디스크에 있는 파일에서만 읽을 수 있습니다"
   th: "ไฟล์บีบอัด %{format} อ่านได้จากไฟล์บนดิสก์เท่านั้น"
+  vi: "Chỉ có thể đọc tệp nén %{format} từ một tệp trên ổ đĩa"
 archive.missing_part:
   en: "A part of this split archive is missing: %{name}"
   zh-TW: "這個分卷壓縮檔缺少一個部分：%{name}"
@@ -892,6 +965,7 @@ archive.missing_part:
   ko: "이 분할 압축 파일의 일부가 없습니다: %{name}"
   th: "ไฟล์บีบอัดแบบแบ่งส่วนนี้ขาดบางส่วน: %{name}"
 # ─── Date keywords for dm:… (English always works; these are the localized forms, comma-separated)
+  vi: "Thiếu một phần của tệp nén nhiều phần này: %{name}"
 query.dm.today:
   en: today
   zh-TW: 今天
@@ -904,6 +978,7 @@ query.dm.today:
   fr: "aujourdhui"
   ko: "오늘"
   th: "วันนี้"
+  vi: hômnay
 query.dm.yesterday:
   en: yesterday
   zh-TW: 昨天
@@ -916,6 +991,7 @@ query.dm.yesterday:
   fr: "hier"
   ko: "어제"
   th: "เมื่อวาน"
+  vi: hômqua
 query.dm.thisweek:
   en: thisweek
   zh-TW: 本週,這週
@@ -928,6 +1004,7 @@ query.dm.thisweek:
   fr: "cettesemaine"
   ko: "이번주,이번 주"
   th: "สัปดาห์นี้,อาทิตย์นี้"
+  vi: tuầnnày
 query.dm.thismonth:
   en: thismonth
   zh-TW: 本月,這個月
@@ -940,6 +1017,7 @@ query.dm.thismonth:
   fr: "cemois"
   ko: "이번달,이번 달"
   th: "เดือนนี้"
+  vi: thángnày
 query.dm.thisyear:
   en: thisyear
   zh-TW: 今年
@@ -953,6 +1031,7 @@ query.dm.thisyear:
   ko: "올해"
   th: "ปีนี้"
 # ─── Network locations (SMB)
+  vi: nămnày
 io.net_not_found:
   en: "Can't find the network path; check the server name and that the server is on"
   zh-TW: "找不到網路路徑，請檢查伺服器名稱並確認伺服器已開機"
@@ -965,6 +1044,7 @@ io.net_not_found:
   fr: "Chemin réseau introuvable ; vérifiez le nom du serveur et que le serveur est allumé"
   ko: "네트워크 경로를 찾을 수 없습니다. 서버 이름과 서버 전원을 확인하세요"
   th: "ไม่พบเส้นทางเครือข่าย ตรวจสอบชื่อเซิร์ฟเวอร์และว่าเซิร์ฟเวอร์เปิดอยู่"
+  vi: Không tìm thấy đường dẫn mạng; hãy kiểm tra tên máy chủ và đảm bảo máy chủ đang bật
 io.net_offline:
   en: "The server isn't responding; check your network or VPN connection"
   zh-TW: "伺服器沒有回應，請檢查網路或 VPN 連線"
@@ -977,6 +1057,7 @@ io.net_offline:
   fr: "Le serveur ne répond pas ; vérifiez votre connexion réseau ou VPN"
   ko: "서버가 응답하지 않습니다. 네트워크 또는 VPN 연결을 확인하세요"
   th: "เซิร์ฟเวอร์ไม่ตอบสนอง ตรวจสอบการเชื่อมต่อเครือข่ายหรือ VPN"
+  vi: Máy chủ không phản hồi; hãy kiểm tra mạng hoặc kết nối VPN
 io.net_no_share:
   en: The server has no shared folder with this name
   zh-TW: 伺服器上沒有這個共用資料夾
@@ -989,6 +1070,7 @@ io.net_no_share:
   fr: "Le serveur n'a aucun dossier partagé portant ce nom"
   ko: "서버에 이 이름의 공유 폴더가 없습니다"
   th: "เซิร์ฟเวอร์ไม่มีโฟลเดอร์ที่แชร์ชื่อนี้"
+  vi: Máy chủ không có thư mục chia sẻ nào mang tên này
 io.net_other_account:
   en: You're already connected to this server with a different account; disconnect it first
   zh-TW: "已經用其他帳戶連到這台伺服器，請先中斷該連線"
@@ -1001,6 +1083,7 @@ io.net_other_account:
   fr: "Vous êtes déjà connecté à ce serveur avec un autre compte ; déconnectez-le d'abord"
   ko: "이미 다른 계정으로 이 서버에 연결되어 있습니다. 먼저 연결을 끊으세요"
   th: "คุณเชื่อมต่อกับเซิร์ฟเวอร์นี้ด้วยบัญชีอื่นอยู่แล้ว ตัดการเชื่อมต่อก่อน"
+  vi: Bạn đã kết nối tới máy chủ này bằng tài khoản khác; hãy ngắt kết nối trước
 io.net_login:
   en: You need to sign in to this server
   zh-TW: 需要登入這台伺服器
@@ -1013,6 +1096,7 @@ io.net_login:
   fr: "Vous devez vous connecter à ce serveur"
   ko: "이 서버에 로그인해야 합니다"
   th: "คุณต้องลงชื่อเข้าใช้เซิร์ฟเวอร์นี้"
+  vi: Bạn cần đăng nhập vào máy chủ này
 io.net_account:
   en: The server didn't accept your account (password expired, account locked, or restricted)
   zh-TW: "伺服器不接受這個帳戶（密碼過期、帳戶遭鎖定或受限制）"
@@ -1025,6 +1109,7 @@ io.net_account:
   fr: "Le serveur n'a pas accepté votre compte (mot de passe expiré, compte verrouillé ou restreint)"
   ko: "서버가 계정을 허용하지 않았습니다(암호 만료, 계정 잠김 또는 제한)"
   th: "เซิร์ฟเวอร์ไม่ยอมรับบัญชีของคุณ (รหัสผ่านหมดอายุ บัญชีถูกล็อก หรือถูกจำกัด)"
+  vi: Máy chủ không chấp nhận tài khoản của bạn (mật khẩu hết hạn, tài khoản bị khóa hoặc bị hạn chế)
 io.net_denied:
   en: Access denied; you may need to sign in with another account
   zh-TW: "沒有存取權限，可能要用其他帳戶登入"
@@ -1037,6 +1122,7 @@ io.net_denied:
   fr: "Accès refusé ; vous devez peut-être vous connecter avec un autre compte"
   ko: "액세스가 거부되었습니다. 다른 계정으로 로그인해야 할 수 있습니다"
   th: "การเข้าถึงถูกปฏิเสธ คุณอาจต้องลงชื่อเข้าใช้ด้วยบัญชีอื่น"
+  vi: Truy cập bị từ chối; bạn có thể cần đăng nhập bằng tài khoản khác
 io.net_no_host:
   en: Can't find a server named %{server}
   zh-TW: 找不到名為 %{server} 的伺服器
@@ -1049,6 +1135,7 @@ io.net_no_host:
   fr: "Serveur nommé %{server} introuvable"
   ko: "%{server}(이)라는 서버를 찾을 수 없습니다"
   th: "ไม่พบเซิร์ฟเวอร์ชื่อ %{server}"
+  vi: "Không tìm thấy máy chủ có tên %{server}"
 io.net_down:
   en: Can't reach %{server} (it may be off, or the network or VPN is down)
   zh-TW: 連不到 %{server}（可能沒開機，或網路、VPN 斷了）
@@ -1061,3 +1148,4 @@ io.net_down:
   fr: "Impossible d'atteindre %{server} (il est peut-être éteint, ou le réseau ou le VPN est coupé)"
   ko: "%{server}에 연결할 수 없습니다(전원이 꺼져 있거나 네트워크 또는 VPN이 중단되었을 수 있습니다)"
   th: "เข้าถึง %{server} ไม่ได้ (อาจปิดอยู่ หรือเครือข่ายหรือ VPN ใช้งานไม่ได้)"
+  vi: "Không thể truy cập %{server} (máy chủ có thể đã tắt, hoặc mạng/VPN bị gián đoạn)"
